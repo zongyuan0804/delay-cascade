@@ -1,520 +1,621 @@
 {
  "shape": {
-  "legs": 7001619.0,
-  "operated": 6898743.0,
-  "cancelled": 102876.0,
-  "diverted": 19258.0,
-  "carriers": 14.0,
-  "airports": 352.0,
-  "tails": 6133.0,
-  "rotations": 1775460.0,
-  "no_tail": 12501.0,
-  "no_tail_operated": 0.0,
-  "linked": 5123283.0,
-  "station_mismatch": 128175.0,
-  "long_sit_breaks": 1561298.0,
-  "overlapping_legs": 90129.0,
-  "max_dep_delay": 4352.0,
-  "dep_delay_10h_plus": 10341.0,
-  "early_share": 0.5820163267482038,
-  "median_dep_delay": -2.0,
-  "p95_dep_delay": 90.0,
-  "median_sched_turn": 56.0,
-  "median_actual_turn": 63.0,
-  "share_turns_under_15_slack": 0.33342233876207894,
-  "avg_legs_per_rotation": 3.8856087999729647
+  "legs": 236187896.0,
+  "operated": 231812911.0,
+  "cancelled": 4374985.0,
+  "diverted": 557488.0,
+  "carriers": 34.0,
+  "airports": 439.0,
+  "tails": 20121.0,
+  "rotations": 46924795.0,
+  "no_tail": 39018558.0,
+  "no_tail_operated": 36826489.0,
+  "linked": 148061626.0,
+  "station_mismatch": 3363024.0,
+  "long_sit_breaks": 41493947.0,
+  "overlapping_legs": 2506847.0,
+  "max_dep_delay": 4413.0,
+  "dep_delay_10h_plus": 96648.0,
+  "early_share": 0.4716712793338025,
+  "median_dep_delay": 0.0,
+  "p95_dep_delay": 60.0,
+  "median_sched_turn": 50.0,
+  "median_actual_turn": 53.0,
+  "share_turns_under_15_slack": 0.3178660890837441,
+  "avg_legs_per_rotation": 4.155296171245927
  },
  "causes": {
-  "carrier": 36326377.0,
-  "weather": 7108714.0,
-  "nas": 24483761.0,
-  "security": 152802.0,
-  "late_aircraft": 43862971.0
+  "carrier": 570168627.0,
+  "weather": 98087091.0,
+  "nas": 441125204.0,
+  "security": 3091178.0,
+  "late_aircraft": 693444603.0
  },
  "cause_share": {
-  "carrier": 0.3245320829010684,
-  "weather": 0.06350773051680836,
-  "nas": 0.21873268436821938,
-  "security": 0.0013651003878379902,
-  "late_aircraft": 0.3918624018260659
+  "carrier": 0.31572255024433427,
+  "weather": 0.054314294140508874,
+  "nas": 0.2442666393567323,
+  "security": 0.0017116946727747276,
+  "late_aircraft": 0.38398482158564984
  },
  "check_vs_bts": {
-  "n": 1171183.0,
-  "corr": 0.8432077525689439,
-  "minutes_ratio": 0.9808543814323233,
-  "flag_agreement": 0.8449046818473287
+  "n": 30461265.0,
+  "corr": 0.880961581921649,
+  "minutes_ratio": 1.1492344181652967,
+  "flag_agreement": 0.8523303734338469
  },
  "ask_twice_duckdb": {
   "departures": 27088.0,
-  "mean_inherited": 9.4402
+  "mean_inherited": 9.4438
  },
  "ask_twice_spark": {
   "departures": 27088,
-  "mean_inherited": 9.4402
+  "mean_inherited": 9.4438
  },
  "af_overall": {
-  "cascades": 1166355.0,
-  "af": 0.1686841334188265,
-  "share_propagating": 0.20300423113031624,
-  "downstream_min": 12863377.0,
-  "root_min": 76257184.0,
-  "share_last_leg": 0.3590750671965225
+  "cascades": 26827854.0,
+  "af": 0.19290194909124145,
+  "share_propagating": 0.2202915298405903,
+  "downstream_min": 270000829.0,
+  "root_min": 1399679113.0,
+  "share_last_leg": 0.34172002725227296
  },
  "buffer": [
   {
    "b": "<45",
    "o": 0.0,
-   "n": 153016,
-   "af": 0.6600952243165844,
-   "p_prop": 0.5715415381398024
+   "n": 6542631,
+   "af": 0.6325847121770032,
+   "p_prop": 0.558405632229603
   },
   {
    "b": "45\u201360",
    "o": 45.0,
-   "n": 224406,
-   "af": 0.463407459619255,
-   "p_prop": 0.41241321533292336
+   "n": 4670209,
+   "af": 0.35616814304811995,
+   "p_prop": 0.32906985533195626
   },
   {
    "b": "60\u201390",
    "o": 60.0,
-   "n": 218664,
-   "af": 0.23303307346501298,
-   "p_prop": 0.20628910108659862
+   "n": 3625067,
+   "af": 0.17474591802083272,
+   "p_prop": 0.15441673215970905
   },
   {
    "b": "90\u2013120",
    "o": 90.0,
-   "n": 48745,
-   "af": 0.13794577049211815,
-   "p_prop": 0.11496563750128218
+   "n": 964934,
+   "af": 0.0970643757733778,
+   "p_prop": 0.08401299985283968
   },
   {
    "b": "120+",
    "o": 120.0,
-   "n": 102715,
-   "af": 0.05839415688876677,
-   "p_prop": 0.05899819889986857
+   "n": 1857398,
+   "af": 0.03979183016975754,
+   "p_prop": 0.04244862974978976
   }
  ],
  "hour": [
   {
+   "h": 0,
+   "n": 165632,
+   "af": 0.011396798055950392,
+   "legs_after": 1.1871437886398764
+  },
+  {
+   "h": 1,
+   "n": 26518,
+   "af": 0.03899041122884595,
+   "legs_after": 3.445508711064183
+  },
+  {
+   "h": 2,
+   "n": 6171,
+   "af": 0.027791613758655284,
+   "legs_after": 3.2275157997083133
+  },
+  {
+   "h": 3,
+   "n": 3438,
+   "af": 0.05816495986714641,
+   "legs_after": 3.5197789412449096
+  },
+  {
    "h": 5,
-   "n": 14298,
-   "af": 0.10770285215037903,
-   "legs_after": 3.453070359490838
+   "n": 161348,
+   "af": 0.1259071728827274,
+   "legs_after": 3.709974713042616
   },
   {
    "h": 6,
-   "n": 36650,
-   "af": 0.1496946284467082,
-   "legs_after": 3.126330150068213
+   "n": 804344,
+   "af": 0.17180996976985397,
+   "legs_after": 3.552816953940105
   },
   {
    "h": 7,
-   "n": 47917,
-   "af": 0.1979500449792322,
-   "legs_after": 3.0127094768036398
+   "n": 1056555,
+   "af": 0.2201570575612344,
+   "legs_after": 3.3926544287803284
   },
   {
    "h": 8,
-   "n": 52302,
-   "af": 0.25052702783502484,
-   "legs_after": 2.9893885511070324
+   "n": 1257041,
+   "af": 0.26636350341552584,
+   "legs_after": 3.2705154406260415
   },
   {
    "h": 9,
-   "n": 47168,
-   "af": 0.24870202671335706,
-   "legs_after": 2.8279129918588874
+   "n": 1232546,
+   "af": 0.2808686861400119,
+   "legs_after": 3.095016332047648
   },
   {
    "h": 10,
-   "n": 55498,
-   "af": 0.25886697910996675,
-   "legs_after": 2.5800569389887924
+   "n": 1314390,
+   "af": 0.28551290295071535,
+   "legs_after": 2.887905416200671
   },
   {
    "h": 11,
-   "n": 64057,
-   "af": 0.23046513002515953,
-   "legs_after": 2.4458216900572927
+   "n": 1456923,
+   "af": 0.25746134757676464,
+   "legs_after": 2.612273949961666
   },
   {
    "h": 12,
-   "n": 64870,
-   "af": 0.22592338055350641,
-   "legs_after": 2.225342993679667
+   "n": 1545847,
+   "af": 0.25163429473563714,
+   "legs_after": 2.355431035542327
   },
   {
    "h": 13,
-   "n": 72252,
-   "af": 0.24285148758852448,
-   "legs_after": 2.0298676853235897
+   "n": 1754295,
+   "af": 0.26231374146143427,
+   "legs_after": 2.130643363858416
   },
   {
    "h": 14,
-   "n": 79190,
-   "af": 0.2582153802511537,
-   "legs_after": 1.8421644146988256
+   "n": 1814393,
+   "af": 0.2758446825614552,
+   "legs_after": 1.9311461188397443
   },
   {
    "h": 15,
-   "n": 86310,
-   "af": 0.2525228447170941,
-   "legs_after": 1.7019464720194648
+   "n": 2014701,
+   "af": 0.27775281114585954,
+   "legs_after": 1.6915299094009484
   },
   {
    "h": 16,
-   "n": 87228,
-   "af": 0.22808618551017595,
-   "legs_after": 1.5131150547989178
+   "n": 1994139,
+   "af": 0.2587837290610949,
+   "legs_after": 1.486937470256587
   },
   {
    "h": 17,
-   "n": 97036,
-   "af": 0.15992943302729276,
-   "legs_after": 1.2186301991013644
+   "n": 2357707,
+   "af": 0.1917980781787116,
+   "legs_after": 1.1890400291469636
   },
   {
    "h": 18,
-   "n": 94401,
-   "af": 0.09658098984253738,
-   "legs_after": 1.025497611254118
+   "n": 2121949,
+   "af": 0.11983393165762186,
+   "legs_after": 0.8850650981715394
   },
   {
    "h": 19,
-   "n": 88331,
-   "af": 0.044215944463829704,
-   "legs_after": 0.7621899446400471
+   "n": 2014533,
+   "af": 0.06382903258160905,
+   "legs_after": 0.6702665084165909
   },
   {
    "h": 20,
-   "n": 74037,
-   "af": 0.016601180360399877,
-   "legs_after": 0.6514445479962722
+   "n": 1676695,
+   "af": 0.026966663226141482,
+   "legs_after": 0.5411049713871634
   },
   {
    "h": 21,
-   "n": 53259,
-   "af": 0.007347416507518206,
-   "legs_after": 0.9450984810079047
+   "n": 1160013,
+   "af": 0.010451067676904683,
+   "legs_after": 0.7342676332075588
   },
   {
    "h": 22,
-   "n": 37847,
-   "af": 0.026735225910584214,
-   "legs_after": 2.2250112294237323
+   "n": 655286,
+   "af": 0.017690592983354042,
+   "legs_after": 1.8056878981086122
   },
   {
    "h": 23,
-   "n": 10722,
-   "af": 0.018984832714507186,
-   "legs_after": 2.9661443760492445
+   "n": 231581,
+   "af": 0.025882063340839048,
+   "legs_after": 3.089182618608608
   }
  ],
  "hubs": [
   {
-   "origin": "DCA",
-   "n": 17409,
-   "af": 0.5299912803030787,
-   "med_buffer": 44.0
-  },
-  {
    "origin": "DAL",
-   "n": 10207,
-   "af": 0.47658312323891444,
-   "med_buffer": 45.0
+   "n": 194256,
+   "af": 0.6452130079006348,
+   "med_buffer": 35.0
   },
   {
-   "origin": "CLT",
-   "n": 24288,
-   "af": 0.46286246485053645,
+   "origin": "MDW",
+   "n": 316011,
+   "af": 0.4695409068651437,
+   "med_buffer": 35.0
+  },
+  {
+   "origin": "DFW",
+   "n": 899330,
+   "af": 0.4247557767037915,
+   "med_buffer": 50.0
+  },
+  {
+   "origin": "IAH",
+   "n": 378397,
+   "af": 0.4037753602992207,
    "med_buffer": 50.0
   },
   {
    "origin": "ORD",
-   "n": 37087,
-   "af": 0.4545881246275931,
-   "med_buffer": 56.0
-  },
-  {
-   "origin": "DFW",
-   "n": 45215,
-   "af": 0.44164233328464647,
-   "med_buffer": 51.0
-  },
-  {
-   "origin": "DTW",
-   "n": 13382,
-   "af": 0.4104741100450773,
-   "med_buffer": 60.0
+   "n": 1024967,
+   "af": 0.4013126641979887,
+   "med_buffer": 48.0
   },
   {
    "origin": "PHX",
-   "n": 20883,
-   "af": 0.4089839576704399,
-   "med_buffer": 50.0
-  },
-  {
-   "origin": "PHL",
-   "n": 11871,
-   "af": 0.405391625399244,
-   "med_buffer": 56.0
-  },
-  {
-   "origin": "MSP",
-   "n": 11097,
-   "af": 0.3766869301419334,
-   "med_buffer": 61.0
-  },
-  {
-   "origin": "MDW",
-   "n": 9436,
-   "af": 0.36311324159596586,
-   "med_buffer": 45.0
-  },
-  {
-   "origin": "DEN",
-   "n": 36506,
-   "af": 0.34545169058095476,
-   "med_buffer": 55.0
-  },
-  {
-   "origin": "BNA",
-   "n": 12390,
-   "af": 0.34361021277534576,
-   "med_buffer": 50.0
-  },
-  {
-   "origin": "BWI",
-   "n": 13117,
-   "af": 0.3424371060450393,
+   "n": 582156,
+   "af": 0.3993969243631862,
    "med_buffer": 45.0
   },
   {
    "origin": "LAS",
-   "n": 22397,
-   "af": 0.3398915576278203,
+   "n": 511829,
+   "af": 0.3992261812155617,
+   "med_buffer": 45.0
+  },
+  {
+   "origin": "DEN",
+   "n": 674967,
+   "af": 0.3903208725875731,
+   "med_buffer": 49.0
+  },
+  {
+   "origin": "DCA",
+   "n": 227947,
+   "af": 0.39004186374604427,
+   "med_buffer": 51.0
+  },
+  {
+   "origin": "BWI",
+   "n": 343943,
+   "af": 0.38783179676839385,
+   "med_buffer": 40.0
+  },
+  {
+   "origin": "CLT",
+   "n": 440432,
+   "af": 0.37324762893754393,
    "med_buffer": 50.0
   },
   {
-   "origin": "LGA",
-   "n": 13134,
-   "af": 0.33854174095363065,
-   "med_buffer": 65.0
+   "origin": "SAN",
+   "n": 205767,
+   "af": 0.3685735464962202,
+   "med_buffer": 45.0
+  },
+  {
+   "origin": "SFO",
+   "n": 406942,
+   "af": 0.3679603883496051,
+   "med_buffer": 57.0
   },
   {
    "origin": "SLC",
-   "n": 9683,
-   "af": 0.32680011235212475,
-   "med_buffer": 62.0
+   "n": 256421,
+   "af": 0.3679591013837372,
+   "med_buffer": 50.0
   },
   {
-   "origin": "BOS",
-   "n": 16780,
-   "af": 0.3231204857796688,
-   "med_buffer": 60.0
+   "origin": "ATL",
+   "n": 1147169,
+   "af": 0.36222447571551886,
+   "med_buffer": 49.0
   },
   {
-   "origin": "SAN",
-   "n": 10322,
-   "af": 0.3221877757597546,
+   "origin": "DTW",
+   "n": 431426,
+   "af": 0.354857894141482,
+   "med_buffer": 51.0
+  },
+  {
+   "origin": "LAX",
+   "n": 605880,
+   "af": 0.32815164662775675,
    "med_buffer": 55.0
   },
   {
    "origin": "AUS",
-   "n": 9601,
-   "af": 0.31722366087828063,
+   "n": 126779,
+   "af": 0.32535587741654753,
+   "med_buffer": 50.0
+  },
+  {
+   "origin": "BNA",
+   "n": 157919,
+   "af": 0.31676288999381264,
+   "med_buffer": 45.0
+  },
+  {
+   "origin": "EWR",
+   "n": 403083,
+   "af": 0.3159809057853278,
    "med_buffer": 55.0
   },
   {
    "origin": "SEA",
-   "n": 20793,
-   "af": 0.31232251914182635,
-   "med_buffer": 60.0
+   "n": 388219,
+   "af": 0.30772244390883324,
+   "med_buffer": 55.0
   },
   {
-   "origin": "ATL",
-   "n": 40178,
-   "af": 0.29317085793358866,
-   "med_buffer": 65.0
+   "origin": "MSP",
+   "n": 340380,
+   "af": 0.3048273574622472,
+   "med_buffer": 55.0
   },
   {
-   "origin": "IAH",
-   "n": 11127,
-   "af": 0.2831083096733212,
-   "med_buffer": 69.0
+   "origin": "PHL",
+   "n": 311328,
+   "af": 0.2967698736458005,
+   "med_buffer": 55.0
   },
   {
-   "origin": "MIA",
-   "n": 13996,
-   "af": 0.26766781326781325,
-   "med_buffer": 65.0
+   "origin": "BOS",
+   "n": 376824,
+   "af": 0.29345058453552586,
+   "med_buffer": 55.0
   },
   {
-   "origin": "SFO",
-   "n": 13623,
-   "af": 0.2609295211484729,
-   "med_buffer": 67.0
+   "origin": "LGA",
+   "n": 309476,
+   "af": 0.2902192405529672,
+   "med_buffer": 54.0
   },
   {
    "origin": "MCO",
-   "n": 20644,
-   "af": 0.25967567803356634,
-   "med_buffer": 60.0
+   "n": 389498,
+   "af": 0.28768964354930465,
+   "med_buffer": 55.0
   },
   {
    "origin": "TPA",
-   "n": 8545,
-   "af": 0.25194675979979086,
-   "med_buffer": 63.0
-  },
-  {
-   "origin": "LAX",
-   "n": 18894,
-   "af": 0.2301535246890884,
-   "med_buffer": 70.0
+   "n": 188065,
+   "af": 0.2794532505557457,
+   "med_buffer": 51.0
   },
   {
    "origin": "FLL",
-   "n": 11742,
-   "af": 0.22683819720255569,
-   "med_buffer": 65.0
-  },
-  {
-   "origin": "EWR",
-   "n": 11677,
-   "af": 0.22522063607016166,
-   "med_buffer": 68.0
+   "n": 247188,
+   "af": 0.2559401476481144,
+   "med_buffer": 55.0
   },
   {
    "origin": "JFK",
-   "n": 11064,
-   "af": 0.20753062298992025,
-   "med_buffer": 70.0
+   "n": 313268,
+   "af": 0.2400349179291724,
+   "med_buffer": 57.0
+  },
+  {
+   "origin": "MIA",
+   "n": 250362,
+   "af": 0.2261133346675206,
+   "med_buffer": 60.0
   }
  ],
  "carriers": [
   {
-   "carrier": "OH",
-   "n": 27888,
-   "af": 0.47051005086297404
-  },
-  {
-   "carrier": "YX",
-   "n": 26781,
-   "af": 0.4702821125608509
-  },
-  {
-   "carrier": "MQ",
-   "n": 23793,
-   "af": 0.43039679435318967
-  },
-  {
-   "carrier": "G4",
-   "n": 14632,
-   "af": 0.4244699208852315
+   "carrier": "WN",
+   "n": 3655477,
+   "af": 0.5012001223364971
   },
   {
    "carrier": "OO",
-   "n": 72905,
-   "af": 0.42303323538878446
+   "n": 1172329,
+   "af": 0.4576133487578071
   },
   {
-   "carrier": "WN",
-   "n": 180744,
-   "af": 0.3874688942117823
+   "carrier": "XE",
+   "n": 239521,
+   "af": 0.45412647654479227
+  },
+  {
+   "carrier": "QX",
+   "n": 12714,
+   "af": 0.4520712397045862
+  },
+  {
+   "carrier": "KH",
+   "n": 6330,
+   "af": 0.44935828122796295
+  },
+  {
+   "carrier": "G4",
+   "n": 102147,
+   "af": 0.44025738913932577
+  },
+  {
+   "carrier": "YX",
+   "n": 176731,
+   "af": 0.4334361146194656
+  },
+  {
+   "carrier": "FL",
+   "n": 207282,
+   "af": 0.426616503453742
+  },
+  {
+   "carrier": "EV",
+   "n": 694268,
+   "af": 0.408801339002934
+  },
+  {
+   "carrier": "YV",
+   "n": 234282,
+   "af": 0.3863924260901222
+  },
+  {
+   "carrier": "MQ",
+   "n": 818163,
+   "af": 0.3767897477732443
   },
   {
    "carrier": "NK",
-   "n": 21184,
-   "af": 0.31821982984773683
+   "n": 243148,
+   "af": 0.3767356696466062
+  },
+  {
+   "carrier": "OH",
+   "n": 355308,
+   "af": 0.36941965128246423
+  },
+  {
+   "carrier": "9E",
+   "n": 199527,
+   "af": 0.36931327703805505
   },
   {
    "carrier": "F9",
-   "n": 29866,
-   "af": 0.30368730619002754
+   "n": 308405,
+   "af": 0.36347232572856436
   },
   {
-   "carrier": "AA",
-   "n": 115736,
-   "af": 0.278454678227489
+   "carrier": "VX",
+   "n": 35889,
+   "af": 0.36054329245185235
   },
   {
    "carrier": "HA",
-   "n": 5341,
-   "af": 0.26745623712091254
-  },
-  {
-   "carrier": "DL",
-   "n": 103557,
-   "af": 0.24973210572489307
-  },
-  {
-   "carrier": "AS",
-   "n": 27854,
-   "af": 0.24935343959628717
-  },
-  {
-   "carrier": "B6",
-   "n": 27510,
-   "af": 0.24689155087595888
+   "n": 51430,
+   "af": 0.3500489515374994
   },
   {
    "carrier": "UA",
-   "n": 69755,
-   "af": 0.2434489912797294
+   "n": 1672135,
+   "af": 0.29482581754854126
+  },
+  {
+   "carrier": "AS",
+   "n": 512507,
+   "af": 0.2877311162997705
+  },
+  {
+   "carrier": "B6",
+   "n": 628837,
+   "af": 0.2791567100133743
+  },
+  {
+   "carrier": "DH",
+   "n": 71781,
+   "af": 0.27101756961204565
+  },
+  {
+   "carrier": "AA",
+   "n": 1945307,
+   "af": 0.26198727402698596
+  },
+  {
+   "carrier": "TZ",
+   "n": 14662,
+   "af": 0.2519270651141872
+  },
+  {
+   "carrier": "HP",
+   "n": 235334,
+   "af": 0.24992772059673876
+  },
+  {
+   "carrier": "CO",
+   "n": 395254,
+   "af": 0.2403318916192838
+  },
+  {
+   "carrier": "US",
+   "n": 898616,
+   "af": 0.2396107393975909
+  },
+  {
+   "carrier": "DL",
+   "n": 2014645,
+   "af": 0.22165319303121042
+  },
+  {
+   "carrier": "NW",
+   "n": 575890,
+   "af": 0.19547975237051282
+  },
+  {
+   "carrier": "TW",
+   "n": 182320,
+   "af": 0.17531825792595632
   }
  ],
  "weather": [
   {
    "wx_class": "thunderstorm",
-   "departures": 58240,
-   "root_rate": 0.5275583791208791,
-   "mean_own": 50.47132554945055,
-   "af": 0.17624406607747145
+   "departures": 1409745,
+   "root_rate": 0.4465445878509943,
+   "mean_own": 35.08159347967185,
+   "af": 0.20151803152332243
   },
   {
    "wx_class": "snow/ice",
-   "departures": 51674,
-   "root_rate": 0.3221349227851531,
-   "mean_own": 26.21593064210241,
-   "af": 0.21252047737940047
+   "departures": 1585508,
+   "root_rate": 0.31998955539801754,
+   "mean_own": 20.182491668285497,
+   "af": 0.21930494207724585
   },
   {
    "wx_class": "strong gusts",
-   "departures": 92255,
-   "root_rate": 0.23349411955991545,
-   "mean_own": 16.123516340577748,
-   "af": 0.1946787169450734
+   "departures": 1299980,
+   "root_rate": 0.21505407775504237,
+   "mean_own": 12.900291542946814,
+   "af": 0.22448411818211517
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
-   "departures": 218802,
-   "root_rate": 0.20939479529437574,
-   "mean_own": 15.085223169806492,
-   "af": 0.20205134889090307
+   "departures": 7346159,
+   "root_rate": 0.19594811383744892,
+   "mean_own": 11.393438121881108,
+   "af": 0.22460508979468213
   },
   {
    "wx_class": "no significant weather",
-   "departures": 4034236,
-   "root_rate": 0.18475220586995902,
-   "mean_own": 12.303872406076392,
-   "af": 0.17293189055272462
+   "departures": 111540171,
+   "root_rate": 0.15056032144688034,
+   "mean_own": 8.738478229516073,
+   "af": 0.193015877605763
   }
  ],
  "weather_coverage": {
-  "matched_share": 0.9974832350001612
+  "matched_share": 0.9833115513769366
  },
  "dims": {
-  "bts_airports": 352,
-  "with_tz": 352,
-  "isd_matched": 351,
-  "matched_by_icao": 351,
+  "bts_airports": 443,
+  "with_tz": 443,
+  "tz_from_state": 3,
+  "legs_without_tz": 0,
+  "isd_matched": 438,
+  "matched_by_icao": 435,
   "isd_2025_all_files": 12815,
   "isd_2025_all_gb": 34.18,
-  "all_bts_airport_station_mb": 1667.9,
+  "all_bts_airport_station_mb": 2056.1,
   "weather_set_airports": 30,
   "weather_set_mb": 154.4,
   "weather_set_share_of_departures": 0.647
@@ -627,34 +728,3543 @@
    "csv_columns": null,
    "parquet_bytes": 8811932,
    "seconds": 38.6
+  },
+  {
+   "month": "1987-10",
+   "rows": 448620,
+   "zip_bytes": 8162125,
+   "csv_bytes": 186766697,
+   "csv_columns": null,
+   "parquet_bytes": 2899433,
+   "seconds": 5.7
+  },
+  {
+   "month": "1987-11",
+   "rows": 422803,
+   "zip_bytes": 8045560,
+   "csv_bytes": 175987988,
+   "csv_columns": null,
+   "parquet_bytes": 2801495,
+   "seconds": 5.7
+  },
+  {
+   "month": "1988-01",
+   "rows": 436950,
+   "zip_bytes": 8865605,
+   "csv_bytes": 181080148,
+   "csv_columns": null,
+   "parquet_bytes": 3121334,
+   "seconds": 5.8
+  },
+  {
+   "month": "1987-12",
+   "rows": 440403,
+   "zip_bytes": 9147154,
+   "csv_bytes": 183164637,
+   "csv_columns": null,
+   "parquet_bytes": 3099066,
+   "seconds": 6.3
+  },
+  {
+   "month": "1988-03",
+   "rows": 445080,
+   "zip_bytes": 8358645,
+   "csv_bytes": 184952892,
+   "csv_columns": null,
+   "parquet_bytes": 2949367,
+   "seconds": 22.5
+  },
+  {
+   "month": "1988-02",
+   "rows": 412579,
+   "zip_bytes": 8050454,
+   "csv_bytes": 171271436,
+   "csv_columns": null,
+   "parquet_bytes": 2810600,
+   "seconds": 22.9
+  },
+  {
+   "month": "1988-05",
+   "rows": 435916,
+   "zip_bytes": 8165958,
+   "csv_bytes": 181167937,
+   "csv_columns": null,
+   "parquet_bytes": 2899621,
+   "seconds": 24.0
+  },
+  {
+   "month": "1988-07",
+   "rows": 441118,
+   "zip_bytes": 8204478,
+   "csv_bytes": 183334968,
+   "csv_columns": null,
+   "parquet_bytes": 2905074,
+   "seconds": 5.0
+  },
+  {
+   "month": "1988-04",
+   "rows": 427325,
+   "zip_bytes": 8136795,
+   "csv_bytes": 177611636,
+   "csv_columns": null,
+   "parquet_bytes": 2906277,
+   "seconds": 29.2
+  },
+  {
+   "month": "1988-10",
+   "rows": 441670,
+   "zip_bytes": 8103993,
+   "csv_bytes": 184051792,
+   "csv_columns": null,
+   "parquet_bytes": 2918577,
+   "seconds": 4.9
+  },
+  {
+   "month": "1988-08",
+   "rows": 446769,
+   "zip_bytes": 8209281,
+   "csv_bytes": 185660172,
+   "csv_columns": null,
+   "parquet_bytes": 2900374,
+   "seconds": 25.8
+  },
+  {
+   "month": "1988-06",
+   "rows": 431299,
+   "zip_bytes": 7909172,
+   "csv_bytes": 179276323,
+   "csv_columns": null,
+   "parquet_bytes": 2782697,
+   "seconds": 32.5
+  },
+  {
+   "month": "1988-09",
+   "rows": 424075,
+   "zip_bytes": 8091123,
+   "csv_bytes": 176263329,
+   "csv_columns": null,
+   "parquet_bytes": 2885602,
+   "seconds": 33.9
+  },
+  {
+   "month": "1988-11",
+   "rows": 420861,
+   "zip_bytes": 8083137,
+   "csv_bytes": 175385203,
+   "csv_columns": null,
+   "parquet_bytes": 2818137,
+   "seconds": 32.0
+  },
+  {
+   "month": "1989-01",
+   "rows": 440022,
+   "zip_bytes": 8703479,
+   "csv_bytes": 182826962,
+   "csv_columns": null,
+   "parquet_bytes": 3097969,
+   "seconds": 14.4
+  },
+  {
+   "month": "1988-12",
+   "rows": 438454,
+   "zip_bytes": 8807894,
+   "csv_bytes": 182703346,
+   "csv_columns": null,
+   "parquet_bytes": 3014939,
+   "seconds": 21.2
+  },
+  {
+   "month": "1989-04",
+   "rows": 405604,
+   "zip_bytes": 7715196,
+   "csv_bytes": 168739150,
+   "csv_columns": null,
+   "parquet_bytes": 2726709,
+   "seconds": 5.5
+  },
+  {
+   "month": "1989-08",
+   "rows": 426085,
+   "zip_bytes": 8260440,
+   "csv_bytes": 177164766,
+   "csv_columns": null,
+   "parquet_bytes": 2846120,
+   "seconds": 5.8
+  },
+  {
+   "month": "1989-11",
+   "rows": 417821,
+   "zip_bytes": 8124892,
+   "csv_bytes": 174185352,
+   "csv_columns": null,
+   "parquet_bytes": 2778998,
+   "seconds": 5.0
+  },
+  {
+   "month": "1989-09",
+   "rows": 415068,
+   "zip_bytes": 8200559,
+   "csv_bytes": 172522337,
+   "csv_columns": null,
+   "parquet_bytes": 2865120,
+   "seconds": 15.3
+  },
+  {
+   "month": "1989-10",
+   "rows": 437134,
+   "zip_bytes": 8338535,
+   "csv_bytes": 182169710,
+   "csv_columns": null,
+   "parquet_bytes": 2899247,
+   "seconds": 11.7
+  },
+  {
+   "month": "1989-05",
+   "rows": 416160,
+   "zip_bytes": 7962689,
+   "csv_bytes": 173105065,
+   "csv_columns": null,
+   "parquet_bytes": 2781415,
+   "seconds": 19.8
+  },
+  {
+   "month": "1989-03",
+   "rows": 435181,
+   "zip_bytes": 8526348,
+   "csv_bytes": 180211320,
+   "csv_columns": null,
+   "parquet_bytes": 2909620,
+   "seconds": 21.9
+  },
+  {
+   "month": "1989-02",
+   "rows": 395176,
+   "zip_bytes": 7988031,
+   "csv_bytes": 164137779,
+   "csv_columns": null,
+   "parquet_bytes": 2740563,
+   "seconds": 32.0
+  },
+  {
+   "month": "1989-07",
+   "rows": 417166,
+   "zip_bytes": 8050684,
+   "csv_bytes": 173467413,
+   "csv_columns": null,
+   "parquet_bytes": 2788615,
+   "seconds": 32.1
+  },
+  {
+   "month": "1989-12",
+   "rows": 429490,
+   "zip_bytes": 9043987,
+   "csv_bytes": 178882766,
+   "csv_columns": null,
+   "parquet_bytes": 3080651,
+   "seconds": 22.6
+  },
+  {
+   "month": "1989-06",
+   "rows": 406293,
+   "zip_bytes": 8179631,
+   "csv_bytes": 168955386,
+   "csv_columns": null,
+   "parquet_bytes": 2791254,
+   "seconds": 34.8
+  },
+  {
+   "month": "2000-01",
+   "rows": 470477,
+   "zip_bytes": 14406016,
+   "csv_bytes": 207904504,
+   "csv_columns": null,
+   "parquet_bytes": 4633591,
+   "seconds": 9.1
+  },
+  {
+   "month": "2000-04",
+   "rows": 463263,
+   "zip_bytes": 14342064,
+   "csv_bytes": 205546067,
+   "csv_columns": null,
+   "parquet_bytes": 4534692,
+   "seconds": 9.2
+  },
+  {
+   "month": "2000-03",
+   "rows": 482944,
+   "zip_bytes": 14722062,
+   "csv_bytes": 214392321,
+   "csv_columns": null,
+   "parquet_bytes": 4599775,
+   "seconds": 9.5
+  },
+  {
+   "month": "2000-05",
+   "rows": 478909,
+   "zip_bytes": 14680813,
+   "csv_bytes": 212193254,
+   "csv_columns": null,
+   "parquet_bytes": 4653331,
+   "seconds": 19.7
+  },
+  {
+   "month": "2000-06",
+   "rows": 471100,
+   "zip_bytes": 15093359,
+   "csv_bytes": 208583186,
+   "csv_columns": null,
+   "parquet_bytes": 4695128,
+   "seconds": 11.1
+  },
+  {
+   "month": "2000-02",
+   "rows": 444499,
+   "zip_bytes": 13740000,
+   "csv_bytes": 196936057,
+   "csv_columns": null,
+   "parquet_bytes": 4256860,
+   "seconds": 32.0
+  },
+  {
+   "month": "2000-07",
+   "rows": 483342,
+   "zip_bytes": 14982169,
+   "csv_bytes": 214266290,
+   "csv_columns": null,
+   "parquet_bytes": 4597581,
+   "seconds": 24.2
+  },
+  {
+   "month": "2000-08",
+   "rows": 491366,
+   "zip_bytes": 15122628,
+   "csv_bytes": 217851061,
+   "csv_columns": null,
+   "parquet_bytes": 4735991,
+   "seconds": 35.3
+  },
+  {
+   "month": "2000-09",
+   "rows": 463097,
+   "zip_bytes": 14326289,
+   "csv_bytes": 205584952,
+   "csv_columns": null,
+   "parquet_bytes": 4603126,
+   "seconds": 26.1
+  },
+  {
+   "month": "2000-10",
+   "rows": 485761,
+   "zip_bytes": 14942678,
+   "csv_bytes": 216175566,
+   "csv_columns": null,
+   "parquet_bytes": 4712355,
+   "seconds": 36.0
+  },
+  {
+   "month": "2000-12",
+   "rows": 481038,
+   "zip_bytes": 15464811,
+   "csv_bytes": 212856358,
+   "csv_columns": null,
+   "parquet_bytes": 4789152,
+   "seconds": 32.2
+  },
+  {
+   "month": "2000-11",
+   "rows": 467251,
+   "zip_bytes": 14610875,
+   "csv_bytes": 207786250,
+   "csv_columns": null,
+   "parquet_bytes": 4425331,
+   "seconds": 34.1
+  },
+  {
+   "month": "2001-03",
+   "rows": 531119,
+   "zip_bytes": 16873954,
+   "csv_bytes": 235553288,
+   "csv_columns": null,
+   "parquet_bytes": 4942105,
+   "seconds": 29.5
+  },
+  {
+   "month": "2001-01",
+   "rows": 529940,
+   "zip_bytes": 17284202,
+   "csv_bytes": 234915612,
+   "csv_columns": null,
+   "parquet_bytes": 5266139,
+   "seconds": 31.6
+  },
+  {
+   "month": "2001-05",
+   "rows": 529940,
+   "zip_bytes": 16461401,
+   "csv_bytes": 235593411,
+   "csv_columns": null,
+   "parquet_bytes": 4909021,
+   "seconds": 39.6
+  },
+  {
+   "month": "2001-04",
+   "rows": 514187,
+   "zip_bytes": 16203566,
+   "csv_bytes": 228435468,
+   "csv_columns": null,
+   "parquet_bytes": 4672644,
+   "seconds": 40.8
+  },
+  {
+   "month": "2001-02",
+   "rows": 477824,
+   "zip_bytes": 15690644,
+   "csv_bytes": 211827788,
+   "csv_columns": null,
+   "parquet_bytes": 4500746,
+   "seconds": 46.3
+  },
+  {
+   "month": "2001-09",
+   "rows": 490698,
+   "zip_bytes": 14464687,
+   "csv_bytes": 212233668,
+   "csv_columns": null,
+   "parquet_bytes": 4442189,
+   "seconds": 8.7
+  },
+  {
+   "month": "2001-10",
+   "rows": 443796,
+   "zip_bytes": 13841686,
+   "csv_bytes": 197655959,
+   "csv_columns": null,
+   "parquet_bytes": 4198277,
+   "seconds": 8.2
+  },
+  {
+   "month": "2001-11",
+   "rows": 417386,
+   "zip_bytes": 13063612,
+   "csv_bytes": 186121900,
+   "csv_columns": null,
+   "parquet_bytes": 3846356,
+   "seconds": 22.7
+  },
+  {
+   "month": "2001-08",
+   "rows": 544351,
+   "zip_bytes": 17187236,
+   "csv_bytes": 241738184,
+   "csv_columns": null,
+   "parquet_bytes": 5019865,
+   "seconds": 26.4
+  },
+  {
+   "month": "2001-12",
+   "rows": 429869,
+   "zip_bytes": 14041957,
+   "csv_bytes": 191759259,
+   "csv_columns": null,
+   "parquet_bytes": 4175356,
+   "seconds": 28.5
+  },
+  {
+   "month": "2001-07",
+   "rows": 538440,
+   "zip_bytes": 16987448,
+   "csv_bytes": 239224690,
+   "csv_columns": null,
+   "parquet_bytes": 5070197,
+   "seconds": 29.4
+  },
+  {
+   "month": "2001-06",
+   "rows": 520230,
+   "zip_bytes": 16968161,
+   "csv_bytes": 230825433,
+   "csv_columns": null,
+   "parquet_bytes": 4996439,
+   "seconds": 32.0
+  },
+  {
+   "month": "2002-04",
+   "rows": 438141,
+   "zip_bytes": 16015899,
+   "csv_bytes": 194832537,
+   "csv_columns": null,
+   "parquet_bytes": 4488083,
+   "seconds": 9.3
+  },
+  {
+   "month": "2002-02",
+   "rows": 399535,
+   "zip_bytes": 12883888,
+   "csv_bytes": 177814008,
+   "csv_columns": null,
+   "parquet_bytes": 3668369,
+   "seconds": 20.3
+  },
+  {
+   "month": "2002-01",
+   "rows": 436336,
+   "zip_bytes": 14205734,
+   "csv_bytes": 194042551,
+   "csv_columns": null,
+   "parquet_bytes": 4230860,
+   "seconds": 27.9
+  },
+  {
+   "month": "2002-03",
+   "rows": 447896,
+   "zip_bytes": 14350248,
+   "csv_bytes": 199100470,
+   "csv_columns": null,
+   "parquet_bytes": 4243984,
+   "seconds": 28.6
+  },
+  {
+   "month": "2002-06",
+   "rows": 448333,
+   "zip_bytes": 16652070,
+   "csv_bytes": 199175748,
+   "csv_columns": null,
+   "parquet_bytes": 4882505,
+   "seconds": 22.6
+  },
+  {
+   "month": "2002-05",
+   "rows": 450046,
+   "zip_bytes": 16040124,
+   "csv_bytes": 200160962,
+   "csv_columns": null,
+   "parquet_bytes": 4481206,
+   "seconds": 30.2
+  },
+  {
+   "month": "2002-08",
+   "rows": 466764,
+   "zip_bytes": 16547252,
+   "csv_bytes": 207563964,
+   "csv_columns": null,
+   "parquet_bytes": 4665191,
+   "seconds": 36.2
+  },
+  {
+   "month": "2002-07",
+   "rows": 465573,
+   "zip_bytes": 16750143,
+   "csv_bytes": 206966167,
+   "csv_columns": null,
+   "parquet_bytes": 4771658,
+   "seconds": 40.1
+  },
+  {
+   "month": "2002-09",
+   "rows": 429996,
+   "zip_bytes": 15464163,
+   "csv_bytes": 191356858,
+   "csv_columns": null,
+   "parquet_bytes": 4519296,
+   "seconds": 30.1
+  },
+  {
+   "month": "2003-01",
+   "rows": 552109,
+   "zip_bytes": 20709030,
+   "csv_bytes": 245316765,
+   "csv_columns": null,
+   "parquet_bytes": 5959316,
+   "seconds": 12.2
+  },
+  {
+   "month": "2002-10",
+   "rows": 446590,
+   "zip_bytes": 15992848,
+   "csv_bytes": 199055121,
+   "csv_columns": null,
+   "parquet_bytes": 4559899,
+   "seconds": 39.7
+  },
+  {
+   "month": "2002-11",
+   "rows": 415024,
+   "zip_bytes": 14854341,
+   "csv_bytes": 185037447,
+   "csv_columns": null,
+   "parquet_bytes": 4024698,
+   "seconds": 41.5
+  },
+  {
+   "month": "2003-03",
+   "rows": 559342,
+   "zip_bytes": 20406532,
+   "csv_bytes": 248467393,
+   "csv_columns": null,
+   "parquet_bytes": 5763471,
+   "seconds": 12.0
+  },
+  {
+   "month": "2002-12",
+   "rows": 427125,
+   "zip_bytes": 15948310,
+   "csv_bytes": 190184152,
+   "csv_columns": null,
+   "parquet_bytes": 4555027,
+   "seconds": 41.8
+  },
+  {
+   "month": "2003-02",
+   "rows": 500206,
+   "zip_bytes": 19000038,
+   "csv_bytes": 221370852,
+   "csv_columns": null,
+   "parquet_bytes": 5397860,
+   "seconds": 46.2
+  },
+  {
+   "month": "2003-05",
+   "rows": 533782,
+   "zip_bytes": 19873750,
+   "csv_bytes": 237417534,
+   "csv_columns": null,
+   "parquet_bytes": 5611814,
+   "seconds": 35.7
+  },
+  {
+   "month": "2003-06",
+   "rows": 536496,
+   "zip_bytes": 20955522,
+   "csv_bytes": 240486852,
+   "csv_columns": null,
+   "parquet_bytes": 6180014,
+   "seconds": 31.8
+  },
+  {
+   "month": "2003-10",
+   "rows": 552370,
+   "zip_bytes": 22453345,
+   "csv_bytes": 247654145,
+   "csv_columns": null,
+   "parquet_bytes": 6880880,
+   "seconds": 13.1
+  },
+  {
+   "month": "2003-04",
+   "rows": 527303,
+   "zip_bytes": 19864150,
+   "csv_bytes": 234426876,
+   "csv_columns": null,
+   "parquet_bytes": 5780036,
+   "seconds": 56.1
+  },
+  {
+   "month": "2003-07",
+   "rows": 558568,
+   "zip_bytes": 23120032,
+   "csv_bytes": 250427822,
+   "csv_columns": null,
+   "parquet_bytes": 6895531,
+   "seconds": 41.0
+  },
+  {
+   "month": "2003-08",
+   "rows": 556984,
+   "zip_bytes": 23017009,
+   "csv_bytes": 249668948,
+   "csv_columns": null,
+   "parquet_bytes": 6889912,
+   "seconds": 38.0
+  },
+  {
+   "month": "2003-09",
+   "rows": 527714,
+   "zip_bytes": 21506698,
+   "csv_bytes": 235926378,
+   "csv_columns": null,
+   "parquet_bytes": 6682367,
+   "seconds": 35.0
+  },
+  {
+   "month": "2003-12",
+   "rows": 555495,
+   "zip_bytes": 22265069,
+   "csv_bytes": 249683052,
+   "csv_columns": null,
+   "parquet_bytes": 6620038,
+   "seconds": 23.8
+  },
+  {
+   "month": "2003-11",
+   "rows": 528171,
+   "zip_bytes": 21290386,
+   "csv_bytes": 237247754,
+   "csv_columns": null,
+   "parquet_bytes": 6400122,
+   "seconds": 29.7
+  },
+  {
+   "month": "2004-01",
+   "rows": 583987,
+   "zip_bytes": 25149529,
+   "csv_bytes": 261655966,
+   "csv_columns": null,
+   "parquet_bytes": 7847297,
+   "seconds": 17.7
+  },
+  {
+   "month": "2004-05",
+   "rows": 594457,
+   "zip_bytes": 27034571,
+   "csv_bytes": 266741078,
+   "csv_columns": null,
+   "parquet_bytes": 7941759,
+   "seconds": 21.1
+  },
+  {
+   "month": "2004-02",
+   "rows": 553876,
+   "zip_bytes": 23822248,
+   "csv_bytes": 248493409,
+   "csv_columns": null,
+   "parquet_bytes": 6965627,
+   "seconds": 39.0
+  },
+  {
+   "month": "2004-04",
+   "rows": 582970,
+   "zip_bytes": 25996780,
+   "csv_bytes": 261426116,
+   "csv_columns": null,
+   "parquet_bytes": 7755004,
+   "seconds": 33.5
+  },
+  {
+   "month": "2004-03",
+   "rows": 601412,
+   "zip_bytes": 26763733,
+   "csv_bytes": 269655639,
+   "csv_columns": null,
+   "parquet_bytes": 7919974,
+   "seconds": 44.5
+  },
+  {
+   "month": "2004-09",
+   "rows": 585125,
+   "zip_bytes": 25915350,
+   "csv_bytes": 261130750,
+   "csv_columns": null,
+   "parquet_bytes": 7685895,
+   "seconds": 15.2
+  },
+  {
+   "month": "2004-06",
+   "rows": 588792,
+   "zip_bytes": 27185538,
+   "csv_bytes": 264857649,
+   "csv_columns": null,
+   "parquet_bytes": 8197864,
+   "seconds": 45.7
+  },
+  {
+   "month": "2004-07",
+   "rows": 614166,
+   "zip_bytes": 28139919,
+   "csv_bytes": 275808580,
+   "csv_columns": null,
+   "parquet_bytes": 8427618,
+   "seconds": 35.2
+  },
+  {
+   "month": "2004-11",
+   "rows": 584610,
+   "zip_bytes": 26729900,
+   "csv_bytes": 263037970,
+   "csv_columns": null,
+   "parquet_bytes": 7670639,
+   "seconds": 15.7
+  },
+  {
+   "month": "2004-10",
+   "rows": 610037,
+   "zip_bytes": 27485681,
+   "csv_bytes": 274298525,
+   "csv_columns": null,
+   "parquet_bytes": 7949731,
+   "seconds": 39.0
+  },
+  {
+   "month": "2004-12",
+   "rows": 606731,
+   "zip_bytes": 28049933,
+   "csv_bytes": 273128755,
+   "csv_columns": null,
+   "parquet_bytes": 8240936,
+   "seconds": 27.1
+  },
+  {
+   "month": "2004-08",
+   "rows": 623107,
+   "zip_bytes": 27521447,
+   "csv_bytes": 279613123,
+   "csv_columns": null,
+   "parquet_bytes": 7893248,
+   "seconds": 54.9
+  },
+  {
+   "month": "2005-04",
+   "rows": 594492,
+   "zip_bytes": 26400729,
+   "csv_bytes": 266319755,
+   "csv_columns": null,
+   "parquet_bytes": 7852534,
+   "seconds": 15.1
+  },
+  {
+   "month": "2005-02",
+   "rows": 545332,
+   "zip_bytes": 25145050,
+   "csv_bytes": 244738103,
+   "csv_columns": null,
+   "parquet_bytes": 7491552,
+   "seconds": 50.1
+  },
+  {
+   "month": "2005-01",
+   "rows": 594924,
+   "zip_bytes": 27863967,
+   "csv_bytes": 266482571,
+   "csv_columns": null,
+   "parquet_bytes": 8382040,
+   "seconds": 71.7
+  },
+  {
+   "month": "2005-08",
+   "rows": 630904,
+   "zip_bytes": 29576785,
+   "csv_bytes": 283152272,
+   "csv_columns": null,
+   "parquet_bytes": 8640717,
+   "seconds": 21.9
+  },
+  {
+   "month": "2005-05",
+   "rows": 614802,
+   "zip_bytes": 27995366,
+   "csv_bytes": 275512026,
+   "csv_columns": null,
+   "parquet_bytes": 8160912,
+   "seconds": 74.2
+  },
+  {
+   "month": "2005-03",
+   "rows": 617540,
+   "zip_bytes": 28494732,
+   "csv_bytes": 277295167,
+   "csv_columns": null,
+   "parquet_bytes": 8414552,
+   "seconds": 92.9
+  },
+  {
+   "month": "2005-06",
+   "rows": 609195,
+   "zip_bytes": 28717788,
+   "csv_bytes": 273695579,
+   "csv_columns": null,
+   "parquet_bytes": 8461294,
+   "seconds": 77.5
+  },
+  {
+   "month": "2005-07",
+   "rows": 627961,
+   "zip_bytes": 28979196,
+   "csv_bytes": 282432460,
+   "csv_columns": null,
+   "parquet_bytes": 8498191,
+   "seconds": 64.8
+  },
+  {
+   "month": "2005-09",
+   "rows": 574253,
+   "zip_bytes": 26022980,
+   "csv_bytes": 256854542,
+   "csv_columns": null,
+   "parquet_bytes": 7761000,
+   "seconds": 45.8
+  },
+  {
+   "month": "2005-12",
+   "rows": 572343,
+   "zip_bytes": 27390273,
+   "csv_bytes": 258012955,
+   "csv_columns": null,
+   "parquet_bytes": 8074712,
+   "seconds": 62.9
+  },
+  {
+   "month": "2006-01",
+   "rows": 581287,
+   "zip_bytes": 28061177,
+   "csv_bytes": 260654024,
+   "csv_columns": null,
+   "parquet_bytes": 8367752,
+   "seconds": 60.5
+  },
+  {
+   "month": "2005-11",
+   "rows": 566138,
+   "zip_bytes": 26167528,
+   "csv_bytes": 254621796,
+   "csv_columns": null,
+   "parquet_bytes": 7805899,
+   "seconds": 72.1
+  },
+  {
+   "month": "2005-10",
+   "rows": 592712,
+   "zip_bytes": 27168578,
+   "csv_bytes": 266024989,
+   "csv_columns": null,
+   "parquet_bytes": 8100815,
+   "seconds": 83.7
+  },
+  {
+   "month": "2006-02",
+   "rows": 531247,
+   "zip_bytes": 25387823,
+   "csv_bytes": 238359679,
+   "csv_columns": null,
+   "parquet_bytes": 7497078,
+   "seconds": 45.6
+  },
+  {
+   "month": "2006-04",
+   "rows": 585351,
+   "zip_bytes": 27826181,
+   "csv_bytes": 262739033,
+   "csv_columns": null,
+   "parquet_bytes": 8222096,
+   "seconds": 15.9
+  },
+  {
+   "month": "2006-03",
+   "rows": 605217,
+   "zip_bytes": 29448634,
+   "csv_bytes": 271927634,
+   "csv_columns": null,
+   "parquet_bytes": 8657065,
+   "seconds": 47.8
+  },
+  {
+   "month": "2006-06",
+   "rows": 598315,
+   "zip_bytes": 29141401,
+   "csv_bytes": 268884939,
+   "csv_columns": null,
+   "parquet_bytes": 8426968,
+   "seconds": 56.9
+  },
+  {
+   "month": "2006-05",
+   "rows": 602919,
+   "zip_bytes": 28494877,
+   "csv_bytes": 270572616,
+   "csv_columns": null,
+   "parquet_bytes": 8229623,
+   "seconds": 60.9
+  },
+  {
+   "month": "2006-08",
+   "rows": 628732,
+   "zip_bytes": 30171655,
+   "csv_bytes": 282277305,
+   "csv_columns": null,
+   "parquet_bytes": 8599567,
+   "seconds": 53.1
+  },
+  {
+   "month": "2006-07",
+   "rows": 621244,
+   "zip_bytes": 29922514,
+   "csv_bytes": 279057471,
+   "csv_columns": null,
+   "parquet_bytes": 8941920,
+   "seconds": 68.9
+  },
+  {
+   "month": "2006-11",
+   "rows": 586197,
+   "zip_bytes": 28040671,
+   "csv_bytes": 263694600,
+   "csv_columns": null,
+   "parquet_bytes": 8382796,
+   "seconds": 15.9
+  },
+  {
+   "month": "2007-01",
+   "rows": 621559,
+   "zip_bytes": 30332694,
+   "csv_bytes": 279009157,
+   "csv_columns": null,
+   "parquet_bytes": 8898819,
+   "seconds": 16.9
+  },
+  {
+   "month": "2006-09",
+   "rows": 584937,
+   "zip_bytes": 28181620,
+   "csv_bytes": 262562513,
+   "csv_columns": null,
+   "parquet_bytes": 8332205,
+   "seconds": 55.7
+  },
+  {
+   "month": "2007-02",
+   "rows": 565604,
+   "zip_bytes": 27924509,
+   "csv_bytes": 253653820,
+   "csv_columns": null,
+   "parquet_bytes": 8163436,
+   "seconds": 19.7
+  },
+  {
+   "month": "2006-10",
+   "rows": 611718,
+   "zip_bytes": 29532955,
+   "csv_bytes": 275506676,
+   "csv_columns": null,
+   "parquet_bytes": 8743919,
+   "seconds": 47.6
+  },
+  {
+   "month": "2006-12",
+   "rows": 604758,
+   "zip_bytes": 29673522,
+   "csv_bytes": 272089375,
+   "csv_columns": null,
+   "parquet_bytes": 8764794,
+   "seconds": 44.4
+  },
+  {
+   "month": "2007-03",
+   "rows": 639209,
+   "zip_bytes": 30265000,
+   "csv_bytes": 286968131,
+   "csv_columns": null,
+   "parquet_bytes": 8703371,
+   "seconds": 30.1
+  },
+  {
+   "month": "2007-04",
+   "rows": 614648,
+   "zip_bytes": 30001686,
+   "csv_bytes": 276055204,
+   "csv_columns": null,
+   "parquet_bytes": 8616515,
+   "seconds": 29.3
+  },
+  {
+   "month": "2007-05",
+   "rows": 631609,
+   "zip_bytes": 30237694,
+   "csv_bytes": 283765649,
+   "csv_columns": null,
+   "parquet_bytes": 8560279,
+   "seconds": 30.2
+  },
+  {
+   "month": "2007-06",
+   "rows": 629280,
+   "zip_bytes": 31274739,
+   "csv_bytes": 283122510,
+   "csv_columns": null,
+   "parquet_bytes": 9054453,
+   "seconds": 28.8
+  },
+  {
+   "month": "2007-07",
+   "rows": 648560,
+   "zip_bytes": 31814934,
+   "csv_bytes": 291967687,
+   "csv_columns": null,
+   "parquet_bytes": 9224524,
+   "seconds": 23.9
+  },
+  {
+   "month": "2007-12",
+   "rows": 616382,
+   "zip_bytes": 30737830,
+   "csv_bytes": 278124932,
+   "csv_columns": null,
+   "parquet_bytes": 8931835,
+   "seconds": 17.4
+  },
+  {
+   "month": "2007-10",
+   "rows": 629992,
+   "zip_bytes": 29313903,
+   "csv_bytes": 283657460,
+   "csv_columns": null,
+   "parquet_bytes": 8604509,
+   "seconds": 37.6
+  },
+  {
+   "month": "2007-09",
+   "rows": 600187,
+   "zip_bytes": 27985729,
+   "csv_bytes": 269266125,
+   "csv_columns": null,
+   "parquet_bytes": 8212061,
+   "seconds": 50.8
+  },
+  {
+   "month": "2007-11",
+   "rows": 605149,
+   "zip_bytes": 28804371,
+   "csv_bytes": 272350029,
+   "csv_columns": null,
+   "parquet_bytes": 8296508,
+   "seconds": 48.2
+  },
+  {
+   "month": "2007-08",
+   "rows": 653279,
+   "zip_bytes": 31163852,
+   "csv_bytes": 293928074,
+   "csv_columns": null,
+   "parquet_bytes": 9139362,
+   "seconds": 78.6
+  },
+  {
+   "month": "2008-01",
+   "rows": 605765,
+   "zip_bytes": 29609520,
+   "csv_bytes": 272052210,
+   "csv_columns": null,
+   "parquet_bytes": 8693783,
+   "seconds": 47.5
+  },
+  {
+   "month": "2008-05",
+   "rows": 606293,
+   "zip_bytes": 29162170,
+   "csv_bytes": 272391604,
+   "csv_columns": null,
+   "parquet_bytes": 8520395,
+   "seconds": 16.9
+  },
+  {
+   "month": "2008-02",
+   "rows": 569236,
+   "zip_bytes": 28123682,
+   "csv_bytes": 255672363,
+   "csv_columns": null,
+   "parquet_bytes": 8338370,
+   "seconds": 53.7
+  },
+  {
+   "month": "2008-04",
+   "rows": 598126,
+   "zip_bytes": 29086356,
+   "csv_bytes": 268510956,
+   "csv_columns": null,
+   "parquet_bytes": 8577690,
+   "seconds": 39.4
+  },
+  {
+   "month": "2008-07",
+   "rows": 627931,
+   "zip_bytes": 30328261,
+   "csv_bytes": 282200920,
+   "csv_columns": null,
+   "parquet_bytes": 9152707,
+   "seconds": 17.8
+  },
+  {
+   "month": "2008-08",
+   "rows": 612279,
+   "zip_bytes": 29605439,
+   "csv_bytes": 274838952,
+   "csv_columns": null,
+   "parquet_bytes": 8679429,
+   "seconds": 18.0
+  },
+  {
+   "month": "2008-03",
+   "rows": 616090,
+   "zip_bytes": 29665988,
+   "csv_bytes": 276892561,
+   "csv_columns": null,
+   "parquet_bytes": 8782334,
+   "seconds": 79.7
+  },
+  {
+   "month": "2008-06",
+   "rows": 608665,
+   "zip_bytes": 30067040,
+   "csv_bytes": 274042308,
+   "csv_columns": null,
+   "parquet_bytes": 8931651,
+   "seconds": 56.5
+  },
+  {
+   "month": "2008-09",
+   "rows": 540908,
+   "zip_bytes": 26034048,
+   "csv_bytes": 241963170,
+   "csv_columns": null,
+   "parquet_bytes": 7711171,
+   "seconds": 37.9
+  },
+  {
+   "month": "2008-10",
+   "rows": 556205,
+   "zip_bytes": 25115257,
+   "csv_bytes": 250481722,
+   "csv_columns": null,
+   "parquet_bytes": 7297028,
+   "seconds": 31.1
+  },
+  {
+   "month": "2008-11",
+   "rows": 523272,
+   "zip_bytes": 24262333,
+   "csv_bytes": 235919102,
+   "csv_columns": null,
+   "parquet_bytes": 7204407,
+   "seconds": 43.7
+  },
+  {
+   "month": "2009-02",
+   "rows": 488410,
+   "zip_bytes": 22569853,
+   "csv_bytes": 219626658,
+   "csv_columns": null,
+   "parquet_bytes": 6556359,
+   "seconds": 29.3
+  },
+  {
+   "month": "2008-12",
+   "rows": 544956,
+   "zip_bytes": 26602195,
+   "csv_bytes": 246725729,
+   "csv_columns": null,
+   "parquet_bytes": 7794436,
+   "seconds": 34.9
+  },
+  {
+   "month": "2009-04",
+   "rows": 537793,
+   "zip_bytes": 25052316,
+   "csv_bytes": 242098358,
+   "csv_columns": null,
+   "parquet_bytes": 7151896,
+   "seconds": 14.6
+  },
+  {
+   "month": "2009-01",
+   "rows": 532339,
+   "zip_bytes": 24963105,
+   "csv_bytes": 239525783,
+   "csv_columns": null,
+   "parquet_bytes": 7332698,
+   "seconds": 45.6
+  },
+  {
+   "month": "2009-03",
+   "rows": 557422,
+   "zip_bytes": 25825390,
+   "csv_bytes": 250737359,
+   "csv_columns": null,
+   "parquet_bytes": 7236348,
+   "seconds": 38.0
+  },
+  {
+   "month": "2009-06",
+   "rows": 557594,
+   "zip_bytes": 26386440,
+   "csv_bytes": 251318088,
+   "csv_columns": null,
+   "parquet_bytes": 7530766,
+   "seconds": 15.2
+  },
+  {
+   "month": "2009-07",
+   "rows": 580134,
+   "zip_bytes": 26983169,
+   "csv_bytes": 261432291,
+   "csv_columns": null,
+   "parquet_bytes": 7305543,
+   "seconds": 15.9
+  },
+  {
+   "month": "2009-09",
+   "rows": 510852,
+   "zip_bytes": 23211880,
+   "csv_bytes": 229560687,
+   "csv_columns": null,
+   "parquet_bytes": 6814155,
+   "seconds": 13.4
+  },
+  {
+   "month": "2009-10",
+   "rows": 531799,
+   "zip_bytes": 24988217,
+   "csv_bytes": 240299553,
+   "csv_columns": null,
+   "parquet_bytes": 7048581,
+   "seconds": 14.7
+  },
+  {
+   "month": "2009-05",
+   "rows": 546832,
+   "zip_bytes": 25292462,
+   "csv_bytes": 246241716,
+   "csv_columns": null,
+   "parquet_bytes": 7070243,
+   "seconds": 38.1
+  },
+  {
+   "month": "2009-12",
+   "rows": 529269,
+   "zip_bytes": 25494769,
+   "csv_bytes": 239026089,
+   "csv_columns": null,
+   "parquet_bytes": 7506778,
+   "seconds": 19.4
+  },
+  {
+   "month": "2009-08",
+   "rows": 568301,
+   "zip_bytes": 26642136,
+   "csv_bytes": 255962716,
+   "csv_columns": null,
+   "parquet_bytes": 7674810,
+   "seconds": 35.9
+  },
+  {
+   "month": "2010-02",
+   "rows": 483270,
+   "zip_bytes": 22726383,
+   "csv_bytes": 216326932,
+   "csv_columns": null,
+   "parquet_bytes": 6433885,
+   "seconds": 13.4
+  },
+  {
+   "month": "2009-11",
+   "rows": 509540,
+   "zip_bytes": 23321825,
+   "csv_bytes": 229334980,
+   "csv_columns": null,
+   "parquet_bytes": 6754447,
+   "seconds": 34.7
+  },
+  {
+   "month": "2010-01",
+   "rows": 521809,
+   "zip_bytes": 24094499,
+   "csv_bytes": 234589191,
+   "csv_columns": null,
+   "parquet_bytes": 7091626,
+   "seconds": 26.1
+  },
+  {
+   "month": "2010-03",
+   "rows": 549262,
+   "zip_bytes": 25646572,
+   "csv_bytes": 247183940,
+   "csv_columns": null,
+   "parquet_bytes": 7205312,
+   "seconds": 37.6
+  },
+  {
+   "month": "2010-04",
+   "rows": 529330,
+   "zip_bytes": 25042495,
+   "csv_bytes": 237957963,
+   "csv_columns": null,
+   "parquet_bytes": 7324837,
+   "seconds": 36.8
+  },
+  {
+   "month": "2010-05",
+   "rows": 542747,
+   "zip_bytes": 26066308,
+   "csv_bytes": 244371313,
+   "csv_columns": null,
+   "parquet_bytes": 7368078,
+   "seconds": 36.0
+  },
+  {
+   "month": "2010-07",
+   "rows": 570788,
+   "zip_bytes": 27774086,
+   "csv_bytes": 257289221,
+   "csv_columns": null,
+   "parquet_bytes": 7762327,
+   "seconds": 36.5
+  },
+  {
+   "month": "2010-06",
+   "rows": 551687,
+   "zip_bytes": 27259599,
+   "csv_bytes": 248655035,
+   "csv_columns": null,
+   "parquet_bytes": 7852367,
+   "seconds": 74.2
+  },
+  {
+   "month": "2010-11",
+   "rows": 520999,
+   "zip_bytes": 25258559,
+   "csv_bytes": 234996379,
+   "csv_columns": null,
+   "parquet_bytes": 7370198,
+   "seconds": 36.7
+  },
+  {
+   "month": "2010-08",
+   "rows": 569217,
+   "zip_bytes": 27622136,
+   "csv_bytes": 256180462,
+   "csv_columns": null,
+   "parquet_bytes": 7844857,
+   "seconds": 51.8
+  },
+  {
+   "month": "2010-10",
+   "rows": 545519,
+   "zip_bytes": 25917429,
+   "csv_bytes": 245827419,
+   "csv_columns": null,
+   "parquet_bytes": 7598625,
+   "seconds": 49.9
+  },
+  {
+   "month": "2010-09",
+   "rows": 526107,
+   "zip_bytes": 25044579,
+   "csv_bytes": 236453353,
+   "csv_columns": null,
+   "parquet_bytes": 7211649,
+   "seconds": 53.2
+  },
+  {
+   "month": "2011-02",
+   "rows": 455516,
+   "zip_bytes": 21911198,
+   "csv_bytes": 204226735,
+   "csv_columns": null,
+   "parquet_bytes": 6528341,
+   "seconds": 13.1
+  },
+  {
+   "month": "2011-03",
+   "rows": 526687,
+   "zip_bytes": 25000357,
+   "csv_bytes": 237228679,
+   "csv_columns": null,
+   "parquet_bytes": 7188825,
+   "seconds": 20.3
+  },
+  {
+   "month": "2010-12",
+   "rows": 539382,
+   "zip_bytes": 26627342,
+   "csv_bytes": 243214685,
+   "csv_columns": null,
+   "parquet_bytes": 7889802,
+   "seconds": 30.9
+  },
+  {
+   "month": "2011-05",
+   "rows": 520612,
+   "zip_bytes": 24866866,
+   "csv_bytes": 234368746,
+   "csv_columns": null,
+   "parquet_bytes": 7309573,
+   "seconds": 14.2
+  },
+  {
+   "month": "2011-04",
+   "rows": 507024,
+   "zip_bytes": 24232101,
+   "csv_bytes": 228458372,
+   "csv_columns": null,
+   "parquet_bytes": 7050036,
+   "seconds": 25.5
+  },
+  {
+   "month": "2011-01",
+   "rows": 494400,
+   "zip_bytes": 23912955,
+   "csv_bytes": 221895487,
+   "csv_columns": null,
+   "parquet_bytes": 6956446,
+   "seconds": 33.1
+  },
+  {
+   "month": "2011-06",
+   "rows": 528588,
+   "zip_bytes": 25634553,
+   "csv_bytes": 238100651,
+   "csv_columns": null,
+   "parquet_bytes": 7563010,
+   "seconds": 15.1
+  },
+  {
+   "month": "2011-08",
+   "rows": 541442,
+   "zip_bytes": 25846986,
+   "csv_bytes": 243271984,
+   "csv_columns": null,
+   "parquet_bytes": 7712645,
+   "seconds": 14.9
+  },
+  {
+   "month": "2011-09",
+   "rows": 487468,
+   "zip_bytes": 23005105,
+   "csv_bytes": 219275822,
+   "csv_columns": null,
+   "parquet_bytes": 6790279,
+   "seconds": 20.0
+  },
+  {
+   "month": "2011-07",
+   "rows": 547219,
+   "zip_bytes": 26105790,
+   "csv_bytes": 246449632,
+   "csv_columns": null,
+   "parquet_bytes": 7626756,
+   "seconds": 34.4
+  },
+  {
+   "month": "2012-01",
+   "rows": 486133,
+   "zip_bytes": 22834251,
+   "csv_bytes": 218578113,
+   "csv_columns": null,
+   "parquet_bytes": 6725599,
+   "seconds": 13.8
+  },
+  {
+   "month": "2011-10",
+   "rows": 504397,
+   "zip_bytes": 23558765,
+   "csv_bytes": 227250967,
+   "csv_columns": null,
+   "parquet_bytes": 6944461,
+   "seconds": 33.9
+  },
+  {
+   "month": "2011-11",
+   "rows": 478040,
+   "zip_bytes": 23020406,
+   "csv_bytes": 215462221,
+   "csv_columns": null,
+   "parquet_bytes": 6886471,
+   "seconds": 27.0
+  },
+  {
+   "month": "2012-05",
+   "rows": 518423,
+   "zip_bytes": 24918761,
+   "csv_bytes": 233324985,
+   "csv_columns": null,
+   "parquet_bytes": 7446475,
+   "seconds": 14.7
+  },
+  {
+   "month": "2011-12",
+   "rows": 493888,
+   "zip_bytes": 23594838,
+   "csv_bytes": 222697025,
+   "csv_columns": null,
+   "parquet_bytes": 7016498,
+   "seconds": 36.8
+  },
+  {
+   "month": "2012-03",
+   "rows": 521628,
+   "zip_bytes": 25155682,
+   "csv_bytes": 234827809,
+   "csv_columns": null,
+   "parquet_bytes": 7380285,
+   "seconds": 23.4
+  },
+  {
+   "month": "2012-02",
+   "rows": 464826,
+   "zip_bytes": 21907621,
+   "csv_bytes": 208895702,
+   "csv_columns": null,
+   "parquet_bytes": 6473120,
+   "seconds": 26.4
+  },
+  {
+   "month": "2012-04",
+   "rows": 505218,
+   "zip_bytes": 24119225,
+   "csv_bytes": 227016095,
+   "csv_columns": null,
+   "parquet_bytes": 7562593,
+   "seconds": 29.0
+  },
+  {
+   "month": "2012-09",
+   "rows": 490199,
+   "zip_bytes": 23762763,
+   "csv_bytes": 220627670,
+   "csv_columns": null,
+   "parquet_bytes": 7421178,
+   "seconds": 38.4
+  },
+  {
+   "month": "2012-07",
+   "rows": 545131,
+   "zip_bytes": 26938852,
+   "csv_bytes": 245906540,
+   "csv_columns": null,
+   "parquet_bytes": 8086424,
+   "seconds": 58.9
+  },
+  {
+   "month": "2012-06",
+   "rows": 526933,
+   "zip_bytes": 25862389,
+   "csv_bytes": 237276994,
+   "csv_columns": null,
+   "parquet_bytes": 7816216,
+   "seconds": 64.8
+  },
+  {
+   "month": "2012-10",
+   "rows": 515254,
+   "zip_bytes": 24737118,
+   "csv_bytes": 231784301,
+   "csv_columns": null,
+   "parquet_bytes": 7628040,
+   "seconds": 54.6
+  },
+  {
+   "month": "2012-08",
+   "rows": 540793,
+   "zip_bytes": 26772788,
+   "csv_bytes": 243596680,
+   "csv_columns": null,
+   "parquet_bytes": 8211683,
+   "seconds": 68.8
+  },
+  {
+   "month": "2012-12",
+   "rows": 494218,
+   "zip_bytes": 24580116,
+   "csv_bytes": 223362619,
+   "csv_columns": null,
+   "parquet_bytes": 7567403,
+   "seconds": 33.5
+  },
+  {
+   "month": "2012-11",
+   "rows": 488006,
+   "zip_bytes": 23960157,
+   "csv_bytes": 219785709,
+   "csv_columns": null,
+   "parquet_bytes": 7569526,
+   "seconds": 50.8
+  },
+  {
+   "month": "2013-01",
+   "rows": 509519,
+   "zip_bytes": 24575155,
+   "csv_bytes": 229353092,
+   "csv_columns": null,
+   "parquet_bytes": 7711006,
+   "seconds": 38.8
+  },
+  {
+   "month": "2013-02",
+   "rows": 469746,
+   "zip_bytes": 22924516,
+   "csv_bytes": 211191089,
+   "csv_columns": null,
+   "parquet_bytes": 7155801,
+   "seconds": 38.2
+  },
+  {
+   "month": "2013-05",
+   "rows": 548642,
+   "zip_bytes": 26563332,
+   "csv_bytes": 247299313,
+   "csv_columns": null,
+   "parquet_bytes": 8237794,
+   "seconds": 15.4
+  },
+  {
+   "month": "2013-03",
+   "rows": 552312,
+   "zip_bytes": 26603046,
+   "csv_bytes": 248676125,
+   "csv_columns": null,
+   "parquet_bytes": 8217610,
+   "seconds": 38.8
+  },
+  {
+   "month": "2013-06",
+   "rows": 552141,
+   "zip_bytes": 27690084,
+   "csv_bytes": 249482600,
+   "csv_columns": null,
+   "parquet_bytes": 8518016,
+   "seconds": 15.9
+  },
+  {
+   "month": "2013-08",
+   "rows": 562921,
+   "zip_bytes": 27589246,
+   "csv_bytes": 253871047,
+   "csv_columns": null,
+   "parquet_bytes": 8524276,
+   "seconds": 16.6
+  },
+  {
+   "month": "2013-07",
+   "rows": 571623,
+   "zip_bytes": 28069733,
+   "csv_bytes": 258195482,
+   "csv_columns": null,
+   "parquet_bytes": 8716282,
+   "seconds": 38.0
+  },
+  {
+   "month": "2013-09",
+   "rows": 510806,
+   "zip_bytes": 24413224,
+   "csv_bytes": 229890910,
+   "csv_columns": null,
+   "parquet_bytes": 7474233,
+   "seconds": 37.7
+  },
+  {
+   "month": "2013-10",
+   "rows": 535344,
+   "zip_bytes": 25246274,
+   "csv_bytes": 241512354,
+   "csv_columns": null,
+   "parquet_bytes": 7661792,
+   "seconds": 35.8
+  },
+  {
+   "month": "2013-04",
+   "rows": 536393,
+   "zip_bytes": 26330253,
+   "csv_bytes": 241760827,
+   "csv_columns": null,
+   "parquet_bytes": 7952524,
+   "seconds": 62.2
+  },
+  {
+   "month": "2013-11",
+   "rows": 503296,
+   "zip_bytes": 24325811,
+   "csv_bytes": 227013775,
+   "csv_columns": null,
+   "parquet_bytes": 7555852,
+   "seconds": 28.3
+  },
+  {
+   "month": "2013-12",
+   "rows": 516739,
+   "zip_bytes": 25988245,
+   "csv_bytes": 233890874,
+   "csv_columns": null,
+   "parquet_bytes": 8205565,
+   "seconds": 24.1
+  },
+  {
+   "month": "2014-03",
+   "rows": 503758,
+   "zip_bytes": 24777414,
+   "csv_bytes": 226910143,
+   "csv_columns": null,
+   "parquet_bytes": 7488668,
+   "seconds": 26.8
+  },
+  {
+   "month": "2014-02",
+   "rows": 430602,
+   "zip_bytes": 21227290,
+   "csv_bytes": 193290408,
+   "csv_columns": null,
+   "parquet_bytes": 6706039,
+   "seconds": 29.8
+  },
+  {
+   "month": "2014-04",
+   "rows": 483499,
+   "zip_bytes": 23547434,
+   "csv_bytes": 217933022,
+   "csv_columns": null,
+   "parquet_bytes": 7261057,
+   "seconds": 30.5
+  },
+  {
+   "month": "2014-01",
+   "rows": 471949,
+   "zip_bytes": 23154887,
+   "csv_bytes": 211782652,
+   "csv_columns": null,
+   "parquet_bytes": 7340190,
+   "seconds": 35.4
+  },
+  {
+   "month": "2015-02",
+   "rows": 429191,
+   "zip_bytes": 21229556,
+   "csv_bytes": 192791832,
+   "csv_columns": null,
+   "parquet_bytes": 6695980,
+   "seconds": 12.8
+  },
+  {
+   "month": "2015-03",
+   "rows": 504312,
+   "zip_bytes": 24808787,
+   "csv_bytes": 227017003,
+   "csv_columns": null,
+   "parquet_bytes": 7571483,
+   "seconds": 16.2
+  },
+  {
+   "month": "2014-09",
+   "rows": 469489,
+   "zip_bytes": 22611275,
+   "csv_bytes": 211335375,
+   "csv_columns": null,
+   "parquet_bytes": 6808245,
+   "seconds": 32.6
+  },
+  {
+   "month": "2015-01",
+   "rows": 469968,
+   "zip_bytes": 23061477,
+   "csv_bytes": 211633508,
+   "csv_columns": null,
+   "parquet_bytes": 7252773,
+   "seconds": 34.5
+  },
+  {
+   "month": "2014-10",
+   "rows": 491011,
+   "zip_bytes": 24053472,
+   "csv_bytes": 221768574,
+   "csv_columns": null,
+   "parquet_bytes": 7267400,
+   "seconds": 36.0
+  },
+  {
+   "month": "2014-07",
+   "rows": 520880,
+   "zip_bytes": 25715449,
+   "csv_bytes": 235032328,
+   "csv_columns": null,
+   "parquet_bytes": 7857784,
+   "seconds": 39.4
+  },
+  {
+   "month": "2014-05",
+   "rows": 499278,
+   "zip_bytes": 24703166,
+   "csv_bytes": 224996881,
+   "csv_columns": null,
+   "parquet_bytes": 7514912,
+   "seconds": 54.6
+  },
+  {
+   "month": "2014-12",
+   "rows": 477183,
+   "zip_bytes": 24192753,
+   "csv_bytes": 215925726,
+   "csv_columns": null,
+   "parquet_bytes": 7558675,
+   "seconds": 64.6
+  },
+  {
+   "month": "2014-06",
+   "rows": 502617,
+   "zip_bytes": 25333082,
+   "csv_bytes": 227025679,
+   "csv_columns": null,
+   "parquet_bytes": 7789515,
+   "seconds": 65.7
+  },
+  {
+   "month": "2015-05",
+   "rows": 496993,
+   "zip_bytes": 24332076,
+   "csv_bytes": 224003621,
+   "csv_columns": null,
+   "parquet_bytes": 7423429,
+   "seconds": 35.4
+  },
+  {
+   "month": "2015-09",
+   "rows": 464946,
+   "zip_bytes": 22575111,
+   "csv_bytes": 209229804,
+   "csv_columns": null,
+   "parquet_bytes": 6933897,
+   "seconds": 15.3
+  },
+  {
+   "month": "2014-08",
+   "rows": 507491,
+   "zip_bytes": 24787310,
+   "csv_bytes": 228940627,
+   "csv_columns": null,
+   "parquet_bytes": 7695425,
+   "seconds": 70.8
+  },
+  {
+   "month": "2014-11",
+   "rows": 462054,
+   "zip_bytes": 22941862,
+   "csv_bytes": 208722489,
+   "csv_columns": null,
+   "parquet_bytes": 7165658,
+   "seconds": 71.5
+  },
+  {
+   "month": "2015-06",
+   "rows": 503897,
+   "zip_bytes": 25759795,
+   "csv_bytes": 227418851,
+   "csv_columns": null,
+   "parquet_bytes": 7881878,
+   "seconds": 44.1
+  },
+  {
+   "month": "2015-10",
+   "rows": 486165,
+   "zip_bytes": 23879320,
+   "csv_bytes": 219158206,
+   "csv_columns": null,
+   "parquet_bytes": 7125427,
+   "seconds": 14.1
+  },
+  {
+   "month": "2015-04",
+   "rows": 485151,
+   "zip_bytes": 23625575,
+   "csv_bytes": 218600101,
+   "csv_columns": null,
+   "parquet_bytes": 7219234,
+   "seconds": 53.8
+  },
+  {
+   "month": "2016-02",
+   "rows": 423889,
+   "zip_bytes": 21625501,
+   "csv_bytes": 190653691,
+   "csv_columns": null,
+   "parquet_bytes": 6526341,
+   "seconds": 12.4
+  },
+  {
+   "month": "2015-08",
+   "rows": 510536,
+   "zip_bytes": 25727968,
+   "csv_bytes": 230183745,
+   "csv_columns": null,
+   "parquet_bytes": 7824475,
+   "seconds": 54.4
+  },
+  {
+   "month": "2015-07",
+   "rows": 520718,
+   "zip_bytes": 26205185,
+   "csv_bytes": 235038069,
+   "csv_columns": null,
+   "parquet_bytes": 7977245,
+   "seconds": 61.5
+  },
+  {
+   "month": "2016-06",
+   "rows": 487637,
+   "zip_bytes": 24791926,
+   "csv_bytes": 220137008,
+   "csv_columns": null,
+   "parquet_bytes": 7565322,
+   "seconds": 16.0
+  },
+  {
+   "month": "2015-11",
+   "rows": 467972,
+   "zip_bytes": 23598907,
+   "csv_bytes": 211122691,
+   "csv_columns": null,
+   "parquet_bytes": 7103002,
+   "seconds": 33.3
+  },
+  {
+   "month": "2015-12",
+   "rows": 479230,
+   "zip_bytes": 24458072,
+   "csv_bytes": 216562989,
+   "csv_columns": null,
+   "parquet_bytes": 7610210,
+   "seconds": 38.3
+  },
+  {
+   "month": "2016-05",
+   "rows": 479358,
+   "zip_bytes": 23828963,
+   "csv_bytes": 216025878,
+   "csv_columns": null,
+   "parquet_bytes": 7237353,
+   "seconds": 28.7
+  },
+  {
+   "month": "2016-01",
+   "rows": 445827,
+   "zip_bytes": 22645736,
+   "csv_bytes": 200290947,
+   "csv_columns": null,
+   "parquet_bytes": 6962192,
+   "seconds": 39.0
+  },
+  {
+   "month": "2016-03",
+   "rows": 479122,
+   "zip_bytes": 24478430,
+   "csv_bytes": 215923407,
+   "csv_columns": null,
+   "parquet_bytes": 7248926,
+   "seconds": 51.7
+  },
+  {
+   "month": "2016-09",
+   "rows": 454878,
+   "zip_bytes": 24130587,
+   "csv_bytes": 204865270,
+   "csv_columns": null,
+   "parquet_bytes": 7130446,
+   "seconds": 33.9
+  },
+  {
+   "month": "2016-10",
+   "rows": 472626,
+   "zip_bytes": 24343522,
+   "csv_bytes": 213058863,
+   "csv_columns": null,
+   "parquet_bytes": 7330739,
+   "seconds": 41.9
+  },
+  {
+   "month": "2017-01",
+   "rows": 450017,
+   "zip_bytes": 23377636,
+   "csv_bytes": 203041987,
+   "csv_columns": null,
+   "parquet_bytes": 7341087,
+   "seconds": 34.3
+  },
+  {
+   "month": "2017-02",
+   "rows": 410517,
+   "zip_bytes": 20985199,
+   "csv_bytes": 184772834,
+   "csv_columns": null,
+   "parquet_bytes": 6225116,
+   "seconds": 36.1
+  },
+  {
+   "month": "2016-11",
+   "rows": 450938,
+   "zip_bytes": 23494141,
+   "csv_bytes": 203498398,
+   "csv_columns": null,
+   "parquet_bytes": 7157934,
+   "seconds": 47.2
+  },
+  {
+   "month": "2016-08",
+   "rows": 498347,
+   "zip_bytes": 26997150,
+   "csv_bytes": 224908232,
+   "csv_columns": null,
+   "parquet_bytes": 8046582,
+   "seconds": 53.8
+  },
+  {
+   "month": "2016-12",
+   "rows": 460949,
+   "zip_bytes": 24065817,
+   "csv_bytes": 208566560,
+   "csv_columns": null,
+   "parquet_bytes": 7233777,
+   "seconds": 42.3
+  },
+  {
+   "month": "2016-04",
+   "rows": 461630,
+   "zip_bytes": 23347686,
+   "csv_bytes": 207803415,
+   "csv_columns": null,
+   "parquet_bytes": 7131802,
+   "seconds": 74.1
+  },
+  {
+   "month": "2016-07",
+   "rows": 502457,
+   "zip_bytes": 27269670,
+   "csv_bytes": 226856238,
+   "csv_columns": null,
+   "parquet_bytes": 8130349,
+   "seconds": 75.1
+  },
+  {
+   "month": "2017-05",
+   "rows": 486483,
+   "zip_bytes": 25724973,
+   "csv_bytes": 219593516,
+   "csv_columns": null,
+   "parquet_bytes": 7344587,
+   "seconds": 19.4
+  },
+  {
+   "month": "2017-10",
+   "rows": 479797,
+   "zip_bytes": 25213844,
+   "csv_bytes": 216565431,
+   "csv_columns": null,
+   "parquet_bytes": 7180174,
+   "seconds": 14.2
+  },
+  {
+   "month": "2017-03",
+   "rows": 488597,
+   "zip_bytes": 25582475,
+   "csv_bytes": 220078899,
+   "csv_columns": null,
+   "parquet_bytes": 7577085,
+   "seconds": 42.9
+  },
+  {
+   "month": "2017-12",
+   "rows": 464205,
+   "zip_bytes": 24829541,
+   "csv_bytes": 209853919,
+   "csv_columns": null,
+   "parquet_bytes": 7305165,
+   "seconds": 20.1
+  },
+  {
+   "month": "2017-04",
+   "rows": 468329,
+   "zip_bytes": 24777834,
+   "csv_bytes": 211229467,
+   "csv_columns": null,
+   "parquet_bytes": 7075351,
+   "seconds": 49.5
+  },
+  {
+   "month": "2017-07",
+   "rows": 509070,
+   "zip_bytes": 26793154,
+   "csv_bytes": 229991901,
+   "csv_columns": null,
+   "parquet_bytes": 7754190,
+   "seconds": 41.0
+  },
+  {
+   "month": "2017-09",
+   "rows": 458727,
+   "zip_bytes": 23799967,
+   "csv_bytes": 205645329,
+   "csv_columns": null,
+   "parquet_bytes": 6940572,
+   "seconds": 57.4
+  },
+  {
+   "month": "2018-06",
+   "rows": 626217,
+   "zip_bytes": 32226333,
+   "csv_bytes": 282944411,
+   "csv_columns": null,
+   "parquet_bytes": 10138796,
+   "seconds": 19.3
+  },
+  {
+   "month": "2017-11",
+   "rows": 454162,
+   "zip_bytes": 23400520,
+   "csv_bytes": 204845068,
+   "csv_columns": null,
+   "parquet_bytes": 6880949,
+   "seconds": 57.1
+  },
+  {
+   "month": "2018-01",
+   "rows": 570138,
+   "zip_bytes": 29202589,
+   "csv_bytes": 256566112,
+   "csv_columns": null,
+   "parquet_bytes": 9186633,
+   "seconds": 51.6
+  },
+  {
+   "month": "2018-03",
+   "rows": 612034,
+   "zip_bytes": 30193999,
+   "csv_bytes": 275255532,
+   "csv_columns": null,
+   "parquet_bytes": 9575541,
+   "seconds": 47.2
+  },
+  {
+   "month": "2018-02",
+   "rows": 520769,
+   "zip_bytes": 26783225,
+   "csv_bytes": 234962350,
+   "csv_columns": null,
+   "parquet_bytes": 8350560,
+   "seconds": 56.3
+  },
+  {
+   "month": "2018-04",
+   "rows": 596078,
+   "zip_bytes": 30781043,
+   "csv_bytes": 269018071,
+   "csv_columns": null,
+   "parquet_bytes": 9645587,
+   "seconds": 47.8
+  },
+  {
+   "month": "2018-07",
+   "rows": 645317,
+   "zip_bytes": 32887569,
+   "csv_bytes": 291707888,
+   "csv_columns": null,
+   "parquet_bytes": 10247059,
+   "seconds": 21.7
+  },
+  {
+   "month": "2017-08",
+   "rows": 510451,
+   "zip_bytes": 27330600,
+   "csv_bytes": 230093890,
+   "csv_columns": null,
+   "parquet_bytes": 8051611,
+   "seconds": 81.2
+  },
+  {
+   "month": "2017-06",
+   "rows": 494266,
+   "zip_bytes": 26590778,
+   "csv_bytes": 223327344,
+   "csv_columns": null,
+   "parquet_bytes": 7739898,
+   "seconds": 86.0
+  },
+  {
+   "month": "2018-09",
+   "rows": 585765,
+   "zip_bytes": 29882599,
+   "csv_bytes": 264145433,
+   "csv_columns": null,
+   "parquet_bytes": 9288547,
+   "seconds": 18.1
+  },
+  {
+   "month": "2019-03",
+   "rows": 632074,
+   "zip_bytes": 31992570,
+   "csv_bytes": 284796893,
+   "csv_columns": null,
+   "parquet_bytes": 9538812,
+   "seconds": 20.0
+  },
+  {
+   "month": "2018-05",
+   "rows": 616573,
+   "zip_bytes": 31736637,
+   "csv_bytes": 278481911,
+   "csv_columns": null,
+   "parquet_bytes": 9703861,
+   "seconds": 75.4
+  },
+  {
+   "month": "2018-12",
+   "rows": 593842,
+   "zip_bytes": 30387123,
+   "csv_bytes": 268702490,
+   "csv_columns": null,
+   "parquet_bytes": 9532211,
+   "seconds": 38.8
+  },
+  {
+   "month": "2018-11",
+   "rows": 586231,
+   "zip_bytes": 29969446,
+   "csv_bytes": 265320461,
+   "csv_columns": null,
+   "parquet_bytes": 9567833,
+   "seconds": 45.3
+  },
+  {
+   "month": "2019-01",
+   "rows": 583985,
+   "zip_bytes": 29527308,
+   "csv_bytes": 263023752,
+   "csv_columns": null,
+   "parquet_bytes": 9014687,
+   "seconds": 33.4
+  },
+  {
+   "month": "2018-08",
+   "rows": 637103,
+   "zip_bytes": 33006511,
+   "csv_bytes": 288043007,
+   "csv_columns": null,
+   "parquet_bytes": 10174132,
+   "seconds": 56.0
+  },
+  {
+   "month": "2018-10",
+   "rows": 616128,
+   "zip_bytes": 31418901,
+   "csv_bytes": 278632011,
+   "csv_columns": null,
+   "parquet_bytes": 9845690,
+   "seconds": 54.9
+  },
+  {
+   "month": "2019-10",
+   "rows": 636014,
+   "zip_bytes": 32419572,
+   "csv_bytes": 287692620,
+   "csv_columns": null,
+   "parquet_bytes": 9850407,
+   "seconds": 33.7
+  },
+  {
+   "month": "2019-02",
+   "rows": 533175,
+   "zip_bytes": 27392090,
+   "csv_bytes": 240655097,
+   "csv_columns": null,
+   "parquet_bytes": 8415022,
+   "seconds": 67.6
+  },
+  {
+   "month": "2019-05",
+   "rows": 636390,
+   "zip_bytes": 32950743,
+   "csv_bytes": 287247495,
+   "csv_columns": null,
+   "parquet_bytes": 9748185,
+   "seconds": 67.2
+  },
+  {
+   "month": "2019-04",
+   "rows": 612023,
+   "zip_bytes": 31115601,
+   "csv_bytes": 275835756,
+   "csv_columns": null,
+   "parquet_bytes": 9330097,
+   "seconds": 67.3
+  },
+  {
+   "month": "2019-06",
+   "rows": 636691,
+   "zip_bytes": 33597362,
+   "csv_bytes": 287980953,
+   "csv_columns": null,
+   "parquet_bytes": 10178838,
+   "seconds": 47.7
+  },
+  {
+   "month": "2019-09",
+   "rows": 605979,
+   "zip_bytes": 30508709,
+   "csv_bytes": 272856955,
+   "csv_columns": null,
+   "parquet_bytes": 9215106,
+   "seconds": 36.9
+  },
+  {
+   "month": "2019-11",
+   "rows": 602453,
+   "zip_bytes": 31005144,
+   "csv_bytes": 272302539,
+   "csv_columns": null,
+   "parquet_bytes": 9431134,
+   "seconds": 36.3
+  },
+  {
+   "month": "2019-08",
+   "rows": 658461,
+   "zip_bytes": 34112844,
+   "csv_bytes": 297461281,
+   "csv_columns": null,
+   "parquet_bytes": 10053521,
+   "seconds": 46.5
+  },
+  {
+   "month": "2019-07",
+   "rows": 659029,
+   "zip_bytes": 34226844,
+   "csv_bytes": 297677998,
+   "csv_columns": null,
+   "parquet_bytes": 9988936,
+   "seconds": 57.6
+  },
+  {
+   "month": "2020-05",
+   "rows": 180617,
+   "zip_bytes": 8640843,
+   "csv_bytes": 80358920,
+   "csv_columns": null,
+   "parquet_bytes": 2379320,
+   "seconds": 22.9
+  },
+  {
+   "month": "2020-06",
+   "rows": 223732,
+   "zip_bytes": 10599043,
+   "csv_bytes": 100504544,
+   "csv_columns": null,
+   "parquet_bytes": 3154142,
+   "seconds": 26.3
+  },
+  {
+   "month": "2020-01",
+   "rows": 607346,
+   "zip_bytes": 30636034,
+   "csv_bytes": 273714883,
+   "csv_columns": null,
+   "parquet_bytes": 9675251,
+   "seconds": 29.1
+  },
+  {
+   "month": "2019-12",
+   "rows": 625763,
+   "zip_bytes": 33113829,
+   "csv_bytes": 283564511,
+   "csv_columns": null,
+   "parquet_bytes": 10683036,
+   "seconds": 58.7
+  },
+  {
+   "month": "2020-04",
+   "rows": 313382,
+   "zip_bytes": 12878743,
+   "csv_bytes": 131693594,
+   "csv_columns": null,
+   "parquet_bytes": 4072365,
+   "seconds": 38.0
+  },
+  {
+   "month": "2020-12",
+   "rows": 371357,
+   "zip_bytes": 18544493,
+   "csv_bytes": 167550268,
+   "csv_columns": null,
+   "parquet_bytes": 5716562,
+   "seconds": 10.7
+  },
+  {
+   "month": "2020-07",
+   "rows": 352888,
+   "zip_bytes": 16735556,
+   "csv_bytes": 158678199,
+   "csv_columns": null,
+   "parquet_bytes": 4880523,
+   "seconds": 36.9
+  },
+  {
+   "month": "2020-03",
+   "rows": 648229,
+   "zip_bytes": 30370031,
+   "csv_bytes": 284488780,
+   "csv_columns": null,
+   "parquet_bytes": 9418264,
+   "seconds": 40.3
+  },
+  {
+   "month": "2020-08",
+   "rows": 376715,
+   "zip_bytes": 18096690,
+   "csv_bytes": 169218381,
+   "csv_columns": null,
+   "parquet_bytes": 5218877,
+   "seconds": 34.5
+  },
+  {
+   "month": "2021-02",
+   "rows": 332468,
+   "zip_bytes": 16566293,
+   "csv_bytes": 148848066,
+   "csv_columns": null,
+   "parquet_bytes": 5109883,
+   "seconds": 9.6
+  },
+  {
+   "month": "2020-02",
+   "rows": 574268,
+   "zip_bytes": 29495988,
+   "csv_bytes": 259082884,
+   "csv_columns": null,
+   "parquet_bytes": 8836692,
+   "seconds": 52.7
+  },
+  {
+   "month": "2021-06",
+   "rows": 546124,
+   "zip_bytes": 28441672,
+   "csv_bytes": 246991720,
+   "csv_columns": null,
+   "parquet_bytes": 8645504,
+   "seconds": 16.4
+  },
+  {
+   "month": "2020-09",
+   "rows": 323347,
+   "zip_bytes": 15606322,
+   "csv_bytes": 145263849,
+   "csv_columns": null,
+   "parquet_bytes": 4444334,
+   "seconds": 47.9
+  },
+  {
+   "month": "2021-01",
+   "rows": 361428,
+   "zip_bytes": 17937103,
+   "csv_bytes": 162608734,
+   "csv_columns": null,
+   "parquet_bytes": 5582924,
+   "seconds": 38.5
+  },
+  {
+   "month": "2021-08",
+   "rows": 579179,
+   "zip_bytes": 30286200,
+   "csv_bytes": 261243639,
+   "csv_columns": null,
+   "parquet_bytes": 9040960,
+   "seconds": 17.7
+  },
+  {
+   "month": "2020-11",
+   "rows": 364367,
+   "zip_bytes": 17835131,
+   "csv_bytes": 164176526,
+   "csv_columns": null,
+   "parquet_bytes": 5635902,
+   "seconds": 46.1
+  },
+  {
+   "month": "2020-10",
+   "rows": 352106,
+   "zip_bytes": 16897944,
+   "csv_bytes": 158715849,
+   "csv_columns": null,
+   "parquet_bytes": 5119796,
+   "seconds": 54.4
+  },
+  {
+   "month": "2021-11",
+   "rows": 547559,
+   "zip_bytes": 28360983,
+   "csv_bytes": 247414141,
+   "csv_columns": null,
+   "parquet_bytes": 8754782,
+   "seconds": 17.9
+  },
+  {
+   "month": "2021-12",
+   "rows": 551885,
+   "zip_bytes": 29177719,
+   "csv_bytes": 249593249,
+   "csv_columns": null,
+   "parquet_bytes": 9039163,
+   "seconds": 17.9
+  },
+  {
+   "month": "2021-03",
+   "rows": 444476,
+   "zip_bytes": 22052696,
+   "csv_bytes": 199877399,
+   "csv_columns": null,
+   "parquet_bytes": 6748667,
+   "seconds": 50.5
+  },
+  {
+   "month": "2021-07",
+   "rows": 583258,
+   "zip_bytes": 30524039,
+   "csv_bytes": 263960368,
+   "csv_columns": null,
+   "parquet_bytes": 9146912,
+   "seconds": 43.5
+  },
+  {
+   "month": "2021-09",
+   "rows": 538051,
+   "zip_bytes": 27453392,
+   "csv_bytes": 242256240,
+   "csv_columns": null,
+   "parquet_bytes": 8453442,
+   "seconds": 31.5
+  },
+  {
+   "month": "2022-01",
+   "rows": 537902,
+   "zip_bytes": 27656931,
+   "csv_bytes": 241057072,
+   "csv_columns": null,
+   "parquet_bytes": 8521276,
+   "seconds": 20.6
+  },
+  {
+   "month": "2021-04",
+   "rows": 450637,
+   "zip_bytes": 22456535,
+   "csv_bytes": 202903327,
+   "csv_columns": null,
+   "parquet_bytes": 6812067,
+   "seconds": 59.9
+  },
+  {
+   "month": "2022-02",
+   "rows": 495713,
+   "zip_bytes": 24207473,
+   "csv_bytes": 222744957,
+   "csv_columns": null,
+   "parquet_bytes": 7589922,
+   "seconds": 25.9
+  },
+  {
+   "month": "2022-05",
+   "rows": 578819,
+   "zip_bytes": 28677421,
+   "csv_bytes": 261183818,
+   "csv_columns": null,
+   "parquet_bytes": 8772873,
+   "seconds": 23.3
+  },
+  {
+   "month": "2021-10",
+   "rows": 564788,
+   "zip_bytes": 29062376,
+   "csv_bytes": 255035226,
+   "csv_columns": null,
+   "parquet_bytes": 9001407,
+   "seconds": 45.7
+  },
+  {
+   "month": "2022-04",
+   "rows": 556502,
+   "zip_bytes": 27701512,
+   "csv_bytes": 251128594,
+   "csv_columns": null,
+   "parquet_bytes": 8510513,
+   "seconds": 30.5
+  },
+  {
+   "month": "2021-05",
+   "rows": 495544,
+   "zip_bytes": 24793587,
+   "csv_bytes": 223415225,
+   "csv_columns": null,
+   "parquet_bytes": 7313427,
+   "seconds": 78.8
+  },
+  {
+   "month": "2022-03",
+   "rows": 564853,
+   "zip_bytes": 27939418,
+   "csv_bytes": 255138800,
+   "csv_columns": null,
+   "parquet_bytes": 8630006,
+   "seconds": 40.8
+  },
+  {
+   "month": "2023-01",
+   "rows": 538837,
+   "zip_bytes": 27068766,
+   "csv_bytes": 243337180,
+   "csv_columns": null,
+   "parquet_bytes": 8232533,
+   "seconds": 16.1
+  },
+  {
+   "month": "2022-07",
+   "rows": 594957,
+   "zip_bytes": 29564713,
+   "csv_bytes": 268960664,
+   "csv_columns": null,
+   "parquet_bytes": 8821664,
+   "seconds": 42.7
+  },
+  {
+   "month": "2022-09",
+   "rows": 557494,
+   "zip_bytes": 27239747,
+   "csv_bytes": 251139731,
+   "csv_columns": null,
+   "parquet_bytes": 8550977,
+   "seconds": 45.0
+  },
+  {
+   "month": "2022-10",
+   "rows": 572287,
+   "zip_bytes": 27884935,
+   "csv_bytes": 258555619,
+   "csv_columns": null,
+   "parquet_bytes": 8587336,
+   "seconds": 45.7
+  },
+  {
+   "month": "2022-08",
+   "rows": 589810,
+   "zip_bytes": 29039357,
+   "csv_bytes": 266189705,
+   "csv_columns": null,
+   "parquet_bytes": 8492313,
+   "seconds": 64.9
+  },
+  {
+   "month": "2023-02",
+   "rows": 502749,
+   "zip_bytes": 24730977,
+   "csv_bytes": 226716225,
+   "csv_columns": null,
+   "parquet_bytes": 7592492,
+   "seconds": 42.3
+  },
+  {
+   "month": "2022-11",
+   "rows": 546410,
+   "zip_bytes": 27124951,
+   "csv_bytes": 247107799,
+   "csv_columns": null,
+   "parquet_bytes": 8549593,
+   "seconds": 56.8
+  },
+  {
+   "month": "2023-07",
+   "rows": 601866,
+   "zip_bytes": 30208166,
+   "csv_bytes": 272552351,
+   "csv_columns": null,
+   "parquet_bytes": 9317994,
+   "seconds": 20.1
+  },
+  {
+   "month": "2023-04",
+   "rows": 561441,
+   "zip_bytes": 27994592,
+   "csv_bytes": 253747038,
+   "csv_columns": null,
+   "parquet_bytes": 8423414,
+   "seconds": 35.5
+  },
+  {
+   "month": "2023-06",
+   "rows": 577262,
+   "zip_bytes": 29075972,
+   "csv_bytes": 261294258,
+   "csv_columns": null,
+   "parquet_bytes": 8902541,
+   "seconds": 30.9
+  },
+  {
+   "month": "2022-12",
+   "rows": 557095,
+   "zip_bytes": 27855593,
+   "csv_bytes": 251230458,
+   "csv_columns": null,
+   "parquet_bytes": 8707943,
+   "seconds": 62.9
+  },
+  {
+   "month": "2023-05",
+   "rows": 579958,
+   "zip_bytes": 28333534,
+   "csv_bytes": 261941056,
+   "csv_columns": null,
+   "parquet_bytes": 8717066,
+   "seconds": 46.7
+  },
+  {
+   "month": "2023-08",
+   "rows": 602987,
+   "zip_bytes": 29539237,
+   "csv_bytes": 272521635,
+   "csv_columns": null,
+   "parquet_bytes": 9053699,
+   "seconds": 25.0
+  },
+  {
+   "month": "2023-03",
+   "rows": 580322,
+   "zip_bytes": 28954576,
+   "csv_bytes": 262501619,
+   "csv_columns": null,
+   "parquet_bytes": 8854066,
+   "seconds": 58.8
+  },
+  {
+   "month": "2023-10",
+   "rows": 598968,
+   "zip_bytes": 29452902,
+   "csv_bytes": 270920278,
+   "csv_columns": null,
+   "parquet_bytes": 9133050,
+   "seconds": 21.3
+  },
+  {
+   "month": "2022-06",
+   "rows": 577283,
+   "zip_bytes": 28846680,
+   "csv_bytes": 260451545,
+   "csv_columns": null,
+   "parquet_bytes": 8807488,
+   "seconds": 102.3
+  },
+  {
+   "month": "2024-02",
+   "rows": 519221,
+   "zip_bytes": 25086854,
+   "csv_bytes": 234405431,
+   "csv_columns": null,
+   "parquet_bytes": 7824008,
+   "seconds": 21.4
+  },
+  {
+   "month": "2023-11",
+   "rows": 563777,
+   "zip_bytes": 27573257,
+   "csv_bytes": 254852138,
+   "csv_columns": null,
+   "parquet_bytes": 8496286,
+   "seconds": 36.6
+  },
+  {
+   "month": "2024-01",
+   "rows": 547271,
+   "zip_bytes": 27573265,
+   "csv_bytes": 246830488,
+   "csv_columns": null,
+   "parquet_bytes": 8658939,
+   "seconds": 37.5
+  },
+  {
+   "month": "2023-12",
+   "rows": 570394,
+   "zip_bytes": 28818502,
+   "csv_bytes": 258033353,
+   "csv_columns": null,
+   "parquet_bytes": 8835853,
+   "seconds": 47.9
+  },
+  {
+   "month": "2024-08",
+   "rows": 619025,
+   "zip_bytes": 30854511,
+   "csv_bytes": 279954110,
+   "csv_columns": null,
+   "parquet_bytes": 9492201,
+   "seconds": 22.3
+  },
+  {
+   "month": "2024-03",
+   "rows": 591767,
+   "zip_bytes": 29313663,
+   "csv_bytes": 267667796,
+   "csv_columns": null,
+   "parquet_bytes": 9066351,
+   "seconds": 55.1
+  },
+  {
+   "month": "2024-12",
+   "rows": 590581,
+   "zip_bytes": 30150370,
+   "csv_bytes": 267887743,
+   "csv_columns": null,
+   "parquet_bytes": 9293059,
+   "seconds": 19.1
+  },
+  {
+   "month": "2024-06",
+   "rows": 611132,
+   "zip_bytes": 31226761,
+   "csv_bytes": 276835835,
+   "csv_columns": null,
+   "parquet_bytes": 9507619,
+   "seconds": 50.6
+  },
+  {
+   "month": "2024-11",
+   "rows": 575404,
+   "zip_bytes": 28149354,
+   "csv_bytes": 260287863,
+   "csv_columns": null,
+   "parquet_bytes": 8697607,
+   "seconds": 24.0
+  },
+  {
+   "month": "2023-09",
+   "rows": 569338,
+   "zip_bytes": 28047499,
+   "csv_bytes": 257034132,
+   "csv_columns": null,
+   "parquet_bytes": 8666197,
+   "seconds": 82.1
+  },
+  {
+   "month": "2024-07",
+   "rows": 634613,
+   "zip_bytes": 34427174,
+   "csv_bytes": 287485513,
+   "csv_columns": null,
+   "parquet_bytes": 10296045,
+   "seconds": 58.4
+  },
+  {
+   "month": "2024-09",
+   "rows": 582622,
+   "zip_bytes": 28433978,
+   "csv_bytes": 262990818,
+   "csv_columns": null,
+   "parquet_bytes": 8437331,
+   "seconds": 47.4
+  },
+  {
+   "month": "2024-04",
+   "rows": 582185,
+   "zip_bytes": 28540589,
+   "csv_bytes": 263178177,
+   "csv_columns": null,
+   "parquet_bytes": 8628290,
+   "seconds": 72.7
+  },
+  {
+   "month": "2024-10",
+   "rows": 615497,
+   "zip_bytes": 29418453,
+   "csv_bytes": 277978726,
+   "csv_columns": null,
+   "parquet_bytes": 9119706,
+   "seconds": 46.1
+  },
+  {
+   "month": "2026-04",
+   "rows": 597919,
+   "zip_bytes": 30504623,
+   "csv_bytes": 270478182,
+   "csv_columns": null,
+   "parquet_bytes": 9293364,
+   "seconds": 18.0
+  },
+  {
+   "month": "2024-05",
+   "rows": 609743,
+   "zip_bytes": 31139902,
+   "csv_bytes": 276385363,
+   "csv_columns": null,
+   "parquet_bytes": 9521874,
+   "seconds": 81.2
+  },
+  {
+   "month": "2026-07",
+   "rows": 631970,
+   "zip_bytes": 33075361,
+   "csv_bytes": 286311394,
+   "csv_columns": null,
+   "parquet_bytes": 10060345,
+   "seconds": 22.3
+  },
+  {
+   "month": "2026-01",
+   "rows": 544003,
+   "zip_bytes": 27312195,
+   "csv_bytes": 244674667,
+   "csv_columns": null,
+   "parquet_bytes": 8421199,
+   "seconds": 39.9
+  },
+  {
+   "month": "2026-08",
+   "rows": 608389,
+   "zip_bytes": 32030583,
+   "csv_bytes": 275779587,
+   "csv_columns": null,
+   "parquet_bytes": 9938026,
+   "seconds": 21.8
+  },
+  {
+   "month": "2026-03",
+   "rows": 612102,
+   "zip_bytes": 31150791,
+   "csv_bytes": 276602665,
+   "csv_columns": null,
+   "parquet_bytes": 9643181,
+   "seconds": 40.5
+  },
+  {
+   "month": "2026-02",
+   "rows": 515037,
+   "zip_bytes": 25811524,
+   "csv_bytes": 232387736,
+   "csv_columns": null,
+   "parquet_bytes": 8069289,
+   "seconds": 46.1
+  },
+  {
+   "month": "2026-05",
+   "rows": 611735,
+   "zip_bytes": 31716693,
+   "csv_bytes": 276871221,
+   "csv_columns": null,
+   "parquet_bytes": 9641547,
+   "seconds": 44.8
+  },
+  {
+   "month": "2026-06",
+   "rows": 607577,
+   "zip_bytes": 31606062,
+   "csv_bytes": 275276886,
+   "csv_columns": null,
+   "parquet_bytes": 9693821,
+   "seconds": 40.9
+  },
+  {
+   "month": "2026-09",
+   "rows": 570266,
+   "zip_bytes": 28110802,
+   "csv_bytes": 258296398,
+   "csv_columns": null,
+   "parquet_bytes": 9018720,
+   "seconds": 43.4
   }
  ],
  "spark_run": {
-  "master": "local[8]",
-  "seconds_total": 228.2,
-  "seconds_fact_leg": 200.4,
-  "legs": 7001619,
-  "operated_with_tail": 6898743,
-  "cascades": 1166355,
+  "master": "spark://gdpic-srvls-batch-9b38ac51-6057-4d1b-911c-27755238783d-m:7077",
+  "cores": 24,
+  "executors": 6,
+  "input": "gs://adsp32030-w3-scale-delay-cascade/bronze/bts/bts_*.parquet",
+  "seconds_total": 2630.4,
+  "seconds_fact_leg": 1539.4,
+  "legs": 236187896,
+  "distinct_leg_ids": 236187896,
+  "operated_with_tail": 194986421,
+  "cascades": 26827854,
   "mtt_by_carrier": {
-   "OO": 24.0,
    "B6": 40.0,
-   "F9": 41.0,
-   "UA": 42.0,
-   "AS": 41.0,
-   "NK": 43.0,
-   "AA": 38.0,
-   "MQ": 26.0,
-   "G4": 37.0,
-   "DL": 42.0,
    "OH": 24.0,
    "WN": 32.0,
+   "OO": 24.0,
+   "MQ": 26.0,
+   "DL": 42.0,
+   "UA": 42.0,
+   "AA": 38.0,
+   "AS": 41.0,
+   "NK": 43.0,
+   "F9": 41.0,
    "YX": 25.0,
+   "G4": 37.0,
    "HA": 25.0
+  },
+  "mtt_by_carrier_year": {
+   "TW-2001": 26.0,
+   "AS-2017": 35.0,
+   "US-2006": 27.0,
+   "WN-2021": 33.0,
+   "WN-2024": 32.0,
+   "OH-2019": 23.0,
+   "CO-1998": 23.0,
+   "CO-1999": 25.0,
+   "EV-2006": 18.0,
+   "US-1996": 21.0,
+   "US-2004": 25.0,
+   "MQ-2002": 17.0,
+   "WN-1998": 12.0,
+   "B6-2010": 30.0,
+   "B6-2014": 30.0,
+   "B6-2012": 29.0,
+   "FL-2014": 28.0,
+   "F9-2017": 35.0,
+   "HA-2021": 20.0,
+   "HA-2005": 19.0,
+   "HA-2004": 17.0,
+   "B6-2019": 32.0,
+   "AA-2020": 33.0,
+   "US-2011": 28.0,
+   "9E-2021": 27.0,
+   "AS-2018": 36.0,
+   "DL-2026": 42.0,
+   "OO-2003": 14.0,
+   "AA-2003": 28.0,
+   "CO-1996": 21.0,
+   "AA-2009": 31.0,
+   "UA-1997": 21.0,
+   "US-2009": 26.0,
+   "B6-2025": 40.0,
+   "NW-2003": 21.0,
+   "EV-2018": 20.0,
+   "WN-1997": 12.0,
+   "WN-1995": 12.0,
+   "YV-2009": 13.0,
+   "HA-2020": 16.0,
+   "HA-2009": 17.0,
+   "KH-2007": 15.0,
+   "HA-2014": 19.0,
+   "UA-1996": 22.0,
+   "AA-2008": 31.0,
+   "US-2007": 27.0,
+   "VX-2015": 36.0,
+   "OO-2012": 15.0,
+   "CO-2007": 31.0,
+   "OO-2014": 17.0,
+   "AA-2004": 29.0,
+   "WN-2008": 17.0,
+   "MQ-2010": 18.0,
+   "UA-2011": 33.0,
+   "WN-2003": 13.0,
+   "FL-2003": 17.0,
+   "XE-2010": 19.0,
+   "F9-2006": 26.0,
+   "HP-1997": 20.0,
+   "HP-1996": 20.0,
+   "WN-2017": 27.0,
+   "AS-2004": 22.0,
+   "CO-2001": 26.0,
+   "MQ-2013": 20.0,
+   "US-1998": 21.0,
+   "AS-2020": 31.0,
+   "CO-2003": 27.0,
+   "DL-2021": 45.0,
+   "OO-2008": 15.0,
+   "NK-2018": 37.0,
+   "UA-1998": 22.0,
+   "AA-1996": 28.0,
+   "B6-2007": 28.0,
+   "B6-2020": 29.0,
+   "B6-2018": 31.0,
+   "MQ-2021": 24.0,
+   "YV-2021": 26.0,
+   "FL-2008": 24.0,
+   "G4-2026": 39.0,
+   "VX-2013": 35.0,
+   "HA-2018": 20.0,
+   "G4-2020": 30.0,
+   "HA-2016": 19.0,
+   "CO-1995": 16.0,
+   "CO-2005": 30.0,
+   "US-1999": 21.0,
+   "DL-2000": 25.0,
+   "XE-2003": 18.0,
+   "AA-2010": 32.0,
+   "MQ-2012": 20.0,
+   "F9-2021": 36.0,
+   "G4-2023": 37.0,
+   "OH-2025": 24.0,
+   "WN-2025": 32.0,
+   "MQ-2011": 19.0,
+   "UA-2021": 41.0,
+   "VX-2012": 37.0,
+   "EV-2003": 16.0,
+   "HP-2003": 29.0,
+   "TW-1995": 21.0,
+   "F9-2012": 31.0,
+   "AA-2022": 37.0,
+   "US-1997": 21.0,
+   "WN-2018": 29.0,
+   "WN-2019": 30.0,
+   "UA-2026": 42.0,
+   "9E-2013": 19.0,
+   "DL-2020": 36.0,
+   "YV-2019": 23.0,
+   "AA-2018": 35.0,
+   "MQ-2019": 21.0,
+   "F9-2020": 33.0,
+   "WN-2000": 13.0,
+   "OH-2022": 23.0,
+   "YX-2023": 23.0,
+   "NK-2016": 34.0,
+   "KH-2000": 11.0,
+   "DL-1999": 25.0,
+   "OO-2019": 20.0,
+   "B6-2017": 32.0,
+   "B6-2022": 35.0,
+   "AS-2002": 22.0,
+   "DL-2023": 44.0,
+   "DL-2004": 31.0,
+   "DL-2018": 35.0,
+   "OO-2020": 20.0,
+   "F9-2019": 37.0,
+   "YV-2013": 15.0,
+   "EV-2011": 19.0,
+   "NW-1999": 22.0,
+   "9E-2019": 24.0,
+   "TZ-2005": 31.0,
+   "DL-1996": 23.0,
+   "OO-2025": 24.0,
+   "DL-2013": 32.0,
+   "OH-2021": 24.0,
+   "MQ-2025": 26.0,
+   "UA-2013": 38.0,
+   "MQ-2018": 21.0,
+   "UA-2022": 41.0,
+   "CO-2002": 27.0,
+   "MQ-2007": 17.0,
+   "YV-2022": 25.0,
+   "UA-2000": 23.0,
+   "WN-2004": 15.0,
+   "AS-1995": 18.0,
+   "EV-2008": 18.0,
+   "B6-2021": 37.0,
+   "UA-2005": 30.0,
+   "UA-2010": 31.0,
+   "9E-2022": 28.0,
+   "HP-2002": 29.0,
+   "AA-2001": 27.0,
+   "NW-2000": 22.0,
+   "OO-2026": 23.0,
+   "DH-2003": 16.0,
+   "UA-2016": 38.0,
+   "MQ-2015": 20.0,
+   "WN-2006": 17.0,
+   "EV-2019": 19.0,
+   "UA-2008": 30.0,
+   "FL-2011": 25.0,
+   "YX-2026": 25.0,
+   "HA-2010": 19.0,
+   "HA-2015": 19.0,
+   "WN-2010": 19.0,
+   "US-1995": 20.0,
+   "B6-2015": 31.0,
+   "DL-2025": 42.0,
+   "YX-2019": 22.0,
+   "AA-2023": 37.0,
+   "OO-2011": 15.0,
+   "WN-2020": 27.0,
+   "HA-2019": 20.0,
+   "WN-1996": 12.0,
+   "NW-2007": 25.0,
+   "XE-2005": 18.0,
+   "QX-2022": 30.0,
+   "F9-2015": 32.0,
+   "EV-2017": 19.0,
+   "F9-2016": 34.0,
+   "HP-1999": 24.0,
+   "9E-2023": 31.0,
+   "TZ-2006": 30.0,
+   "UA-2025": 42.0,
+   "DL-2007": 29.0,
+   "HA-2017": 19.0,
+   "AS-2011": 28.0,
+   "US-2002": 24.0,
+   "WN-2015": 25.0,
+   "US-2015": 30.0,
+   "MQ-2022": 24.0,
+   "OH-2018": 23.0,
+   "B6-2016": 33.0,
+   "F9-2022": 38.0,
+   "G4-2022": 36.0,
+   "AS-2022": 38.0,
+   "EV-2015": 20.0,
+   "9E-2010": 18.0,
+   "HP-2000": 25.0,
+   "EV-2016": 19.0,
+   "NW-2009": 27.0,
+   "XE-2004": 17.0,
+   "F9-2008": 27.0,
+   "UA-2024": 42.0,
+   "OO-2004": 15.0,
+   "AS-2009": 27.0,
+   "CO-1997": 22.0,
+   "DH-2005": 18.0,
+   "9E-2018": 24.0,
+   "US-2010": 27.0,
+   "AA-1995": 26.0,
+   "UA-2007": 29.0,
+   "DL-1998": 24.0,
+   "F9-2025": 41.0,
+   "MQ-2009": 17.0,
+   "FL-2010": 25.0,
+   "NK-2019": 38.0,
+   "CO-2011": 37.0,
+   "CO-2009": 34.0,
+   "YX-2020": 21.0,
+   "NK-2017": 35.0,
+   "DH-2004": 15.0,
+   "G4-2018": 36.0,
+   "OH-2009": 16.0,
+   "UA-2004": 29.0,
+   "NK-2024": 42.0,
+   "AA-2015": 34.0,
+   "OO-2024": 24.0,
+   "NK-2026": 45.0,
+   "OH-2004": 15.0,
+   "OH-2007": 15.0,
+   "WN-2026": 33.0,
+   "9E-2020": 23.0,
+   "CO-2008": 33.0,
+   "HA-2007": 17.0,
+   "MQ-2026": 26.0,
+   "NW-1996": 20.0,
+   "EV-2004": 18.0,
+   "DL-2010": 31.0,
+   "DL-2017": 34.0,
+   "OO-2017": 19.0,
+   "AS-2026": 29.0,
+   "UA-1995": 21.0,
+   "WN-2011": 20.0,
+   "WN-2023": 32.0,
+   "HP-2001": 25.0,
+   "WN-2016": 26.0,
+   "AA-2002": 28.0,
+   "DL-2006": 29.0,
+   "OH-2023": 24.0,
+   "G4-2024": 38.0,
+   "OH-2006": 15.0,
+   "VX-2014": 36.0,
+   "YV-2012": 14.0,
+   "F9-2009": 27.0,
+   "HA-2006": 19.0,
+   "AS-2012": 29.0,
+   "UA-2003": 30.0,
+   "WN-2014": 23.0,
+   "NW-1997": 21.0,
+   "UA-2009": 30.0,
+   "NW-2001": 22.0,
+   "AS-2015": 31.0,
+   "DL-2019": 37.0,
+   "US-2001": 21.0,
+   "US-2013": 29.0,
+   "AA-1999": 26.0,
+   "UA-2014": 39.0,
+   "TW-1996": 21.0,
+   "FL-2007": 23.0,
+   "OH-2008": 17.0,
+   "YV-2006": 15.0,
+   "YX-2025": 25.0,
+   "DL-2009": 32.0,
+   "TW-1998": 23.0,
+   "YX-2024": 24.0,
+   "AA-2025": 38.0,
+   "MQ-2008": 16.0,
+   "MQ-2014": 20.0,
+   "NW-2006": 24.0,
+   "AA-1998": 27.0,
+   "NW-2004": 22.0,
+   "OH-2026": 24.0,
+   "YV-2020": 22.0,
+   "XE-2009": 19.0,
+   "G4-2025": 37.0,
+   "QX-2021": 28.0,
+   "CO-2000": 26.0,
+   "MQ-2024": 26.0,
+   "F9-2007": 27.0,
+   "HA-2025": 25.0,
+   "HA-2022": 24.0,
+   "KH-2001": 13.0,
+   "HA-2011": 19.0,
+   "DL-2008": 30.0,
+   "AA-2000": 27.0,
+   "AS-2025": 41.0,
+   "AS-2024": 42.0,
+   "YV-2007": 15.0,
+   "G4-2021": 33.0,
+   "OO-2009": 15.0,
+   "AA-2026": 39.0,
+   "YX-2021": 25.0,
+   "OO-2023": 24.0,
+   "AA-1997": 28.0,
+   "VX-2016": 37.0,
+   "AA-2013": 32.0,
+   "HA-2013": 19.0,
+   "AA-2012": 33.0,
+   "XE-2011": 19.0,
+   "AA-2011": 33.0,
+   "NK-2021": 41.0,
+   "F9-2011": 29.0,
+   "OO-2006": 14.0,
+   "DL-1997": 24.0,
+   "HP-2004": 28.0,
+   "NW-2002": 22.0,
+   "AS-2023": 40.0,
+   "NW-2005": 24.0,
+   "UA-2002": 30.0,
+   "AS-2021": 35.0,
+   "UA-2015": 39.0,
+   "WN-2022": 33.0,
+   "AS-2000": 21.0,
+   "WN-2002": 15.0,
+   "FL-2013": 27.0,
+   "WN-1999": 13.0,
+   "B6-2004": 34.0,
+   "OH-2010": 15.0,
+   "CO-2010": 35.0,
+   "AS-1996": 18.0,
+   "F9-2014": 32.0,
+   "HA-2012": 19.0,
+   "NK-2023": 42.0,
+   "US-2008": 27.0,
+   "OO-2005": 15.0,
+   "G4-2019": 35.0,
+   "DL-2014": 33.0,
+   "EV-2007": 18.0,
+   "HP-1995": 21.0,
+   "MQ-2004": 16.0,
+   "WN-2009": 18.0,
+   "TW-1999": 23.0,
+   "OH-2020": 21.0,
+   "B6-2006": 29.0,
+   "UA-2020": 33.0,
+   "NK-2025": 43.0,
+   "YX-2022": 23.0,
+   "CO-2004": 28.0,
+   "NK-2015": 33.0,
+   "HA-2023": 23.0,
+   "HA-2024": 22.0,
+   "AS-1998": 19.0,
+   "YV-2011": 13.0,
+   "HA-2008": 17.0,
+   "AA-2016": 34.0,
+   "B6-2024": 36.0,
+   "CO-2006": 30.0,
+   "DL-2003": 31.0,
+   "DL-2024": 43.0,
+   "UA-2001": 24.0,
+   "AS-2007": 26.0,
+   "AA-2021": 37.0,
+   "KH-2006": 14.0,
+   "NW-1995": 19.0,
+   "UA-2023": 41.0,
+   "AS-2016": 34.0,
+   "AS-2001": 21.0,
+   "F9-2024": 39.0,
+   "MQ-2003": 16.0,
+   "OH-2024": 24.0,
+   "B6-2005": 34.0,
+   "VX-2017": 38.0,
+   "F9-2013": 32.0,
+   "NW-1998": 21.0,
+   "OO-2010": 15.0,
+   "AA-2024": 38.0,
+   "US-2014": 30.0,
+   "F9-2018": 36.0,
+   "OO-2007": 14.0,
+   "WN-2005": 15.0,
+   "FL-2009": 25.0,
+   "MQ-2023": 26.0,
+   "AA-2017": 34.0,
+   "DL-2005": 30.0,
+   "FL-2004": 20.0,
+   "AS-2006": 24.0,
+   "XE-2006": 18.0,
+   "NK-2020": 36.0,
+   "9E-2024": 30.0,
+   "F9-2010": 28.0,
+   "B6-2023": 35.0,
+   "OO-2015": 19.0,
+   "AA-2007": 31.0,
+   "DL-2012": 32.0,
+   "B6-2009": 28.0,
+   "MQ-2006": 17.0,
+   "OO-2013": 16.0,
+   "UA-2017": 35.0,
+   "EV-2012": 19.0,
+   "US-2012": 28.0,
+   "NW-2008": 25.0,
+   "FL-2006": 22.0,
+   "TW-1997": 22.0,
+   "MQ-2001": 15.0,
+   "F9-2023": 41.0,
+   "EV-2020": 19.0,
+   "HP-1998": 21.0,
+   "UA-1999": 21.0,
+   "AS-2010": 28.0,
+   "AA-2006": 31.0,
+   "B6-2026": 43.0,
+   "MQ-2020": 20.0,
+   "TW-2000": 25.0,
+   "F9-2026": 40.0,
+   "DL-2011": 32.0,
+   "AS-2019": 36.0,
+   "B6-2003": 32.0,
+   "WN-2013": 22.0,
+   "AA-2019": 35.0,
+   "UA-2018": 35.0,
+   "9E-2008": 17.0,
+   "XE-2008": 19.0,
+   "XE-2007": 19.0,
+   "NK-2022": 41.0,
+   "TZ-2004": 32.0,
+   "OO-2016": 19.0,
+   "AS-2008": 27.0,
+   "OO-2021": 24.0,
+   "UA-2019": 35.0,
+   "US-2000": 21.0,
+   "WN-2012": 21.0,
+   "OO-2022": 24.0,
+   "AS-2003": 22.0,
+   "DL-2001": 26.0,
+   "UA-2012": 36.0,
+   "AS-1997": 18.0,
+   "AS-2014": 30.0,
+   "EV-2014": 20.0,
+   "TZ-2003": 33.0,
+   "9E-2007": 18.0,
+   "EV-2010": 20.0,
+   "FL-2012": 25.0,
+   "F9-2005": 28.0,
+   "YV-2010": 14.0,
+   "HA-2003": 19.0,
+   "DL-2015": 33.0,
+   "YX-2018": 22.0,
+   "WN-2001": 14.0,
+   "AS-2013": 29.0,
+   "EV-2009": 19.0,
+   "DL-1995": 21.0,
+   "AA-2014": 33.0,
+   "HP-2005": 28.0,
+   "US-2005": 24.0,
+   "AA-2005": 31.0,
+   "AS-2005": 23.0,
+   "OO-2018": 19.0,
+   "EV-2013": 19.0,
+   "UA-2006": 29.0,
+   "FL-2005": 21.0,
+   "YV-2018": 23.0,
+   "MQ-2005": 16.0,
+   "KH-2008": 15.0,
+   "B6-2008": 28.0,
+   "DL-2002": 32.0,
+   "DL-2022": 45.0,
+   "B6-2011": 29.0,
+   "B6-2013": 29.0,
+   "US-2003": 23.0,
+   "WN-2007": 17.0,
+   "YV-2008": 14.0,
+   "DL-2016": 33.0,
+   "VX-2018": 38.0,
+   "9E-2009": 17.0,
+   "EV-2005": 18.0,
+   "OH-2005": 15.0,
+   "AS-1999": 20.0
   },
   "ask_twice_spark": {
    "departures": 27088,
-   "mean_inherited": 9.4402
+   "mean_inherited": 9.4438
   }
  }
 }

@@ -1,16 +1,16 @@
 wx_class,season,departures,share_starting_a_delay,mean_root_delay_min,af_of_those_delays
-no significant weather,spring/fall,56109354,0.131,47.7,0.2
-low ceiling/vis (IFR),spring/fall,3629164,0.183,49.7,0.23
-strong gusts,spring/fall,790095,0.201,51.2,0.237
-thunderstorm,spring/fall,516684,0.424,75.4,0.207
-snow/ice,spring/fall,472458,0.295,56.3,0.239
-no significant weather,summer,30105215,0.183,51.0,0.186
-low ceiling/vis (IFR),summer,1288313,0.187,52.3,0.206
-thunderstorm,summer,827397,0.462,75.1,0.197
-strong gusts,summer,125611,0.243,56.1,0.211
+no significant weather,spring/fall,56108642,0.131,47.5,0.2
+low ceiling/vis (IFR),spring/fall,3629088,0.183,49.5,0.23
+strong gusts,spring/fall,790085,0.202,51.1,0.236
+thunderstorm,spring/fall,516680,0.423,75.3,0.207
+snow/ice,spring/fall,472449,0.295,56.0,0.238
+no significant weather,summer,30104973,0.182,50.9,0.186
+low ceiling/vis (IFR),summer,1288291,0.187,52.1,0.207
+thunderstorm,summer,827390,0.462,75.0,0.197
+strong gusts,summer,125608,0.243,56.1,0.211
 snow/ice,summer,322,0.311,47.4,0.065
-no significant weather,winter,25327531,0.157,46.8,0.191
-low ceiling/vis (IFR),winter,2428934,0.22,49.9,0.226
-snow/ice,winter,1112767,0.332,58.1,0.213
-strong gusts,winter,384287,0.235,52.3,0.21
-thunderstorm,winter,65675,0.442,70.8,0.218
+no significant weather,winter,25326665,0.157,46.5,0.191
+low ceiling/vis (IFR),winter,2428825,0.22,49.6,0.226
+snow/ice,winter,1112742,0.331,57.8,0.212
+strong gusts,winter,384285,0.234,52.2,0.209
+thunderstorm,winter,65673,0.442,70.5,0.219

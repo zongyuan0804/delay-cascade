@@ -5,168 +5,168 @@
  "result": [
   {
    "yr": 2003,
-   "legs_compared": 515406,
+   "legs_compared": 515629,
    "correlation": 0.888,
-   "minutes_ratio_ours_to_bts": 0.883,
+   "minutes_ratio_ours_to_bts": 0.882,
    "same_yes_no_call": 0.874
   },
   {
    "yr": 2004,
-   "legs_compared": 1133885,
-   "correlation": 0.867,
-   "minutes_ratio_ours_to_bts": 0.933,
+   "legs_compared": 1136404,
+   "correlation": 0.866,
+   "minutes_ratio_ours_to_bts": 0.935,
    "same_yes_no_call": 0.859
   },
   {
    "yr": 2005,
-   "legs_compared": 1178704,
-   "correlation": 0.872,
-   "minutes_ratio_ours_to_bts": 0.957,
+   "legs_compared": 1180247,
+   "correlation": 0.871,
+   "minutes_ratio_ours_to_bts": 0.959,
    "same_yes_no_call": 0.858
   },
   {
    "yr": 2006,
-   "legs_compared": 1308476,
+   "legs_compared": 1309437,
    "correlation": 0.859,
-   "minutes_ratio_ours_to_bts": 0.974,
+   "minutes_ratio_ours_to_bts": 0.975,
    "same_yes_no_call": 0.854
   },
   {
    "yr": 2007,
-   "legs_compared": 1448177,
+   "legs_compared": 1449118,
    "correlation": 0.86,
    "minutes_ratio_ours_to_bts": 0.975,
    "same_yes_no_call": 0.853
   },
   {
    "yr": 2008,
-   "legs_compared": 1203064,
+   "legs_compared": 1203681,
    "correlation": 0.862,
    "minutes_ratio_ours_to_bts": 0.995,
    "same_yes_no_call": 0.856
   },
   {
    "yr": 2009,
-   "legs_compared": 943119,
+   "legs_compared": 943875,
    "correlation": 0.887,
-   "minutes_ratio_ours_to_bts": 0.958,
+   "minutes_ratio_ours_to_bts": 0.959,
    "same_yes_no_call": 0.873
   },
   {
    "yr": 2010,
-   "legs_compared": 918604,
+   "legs_compared": 918793,
    "correlation": 0.919,
    "minutes_ratio_ours_to_bts": 0.914,
    "same_yes_no_call": 0.881
   },
   {
    "yr": 2011,
-   "legs_compared": 871215,
+   "legs_compared": 871200,
    "correlation": 0.936,
    "minutes_ratio_ours_to_bts": 0.897,
    "same_yes_no_call": 0.886
   },
   {
    "yr": 2012,
-   "legs_compared": 792404,
+   "legs_compared": 792411,
    "correlation": 0.939,
    "minutes_ratio_ours_to_bts": 0.887,
    "same_yes_no_call": 0.884
   },
   {
    "yr": 2013,
-   "legs_compared": 1008744,
+   "legs_compared": 1008742,
    "correlation": 0.936,
    "minutes_ratio_ours_to_bts": 0.891,
    "same_yes_no_call": 0.879
   },
   {
    "yr": 2014,
-   "legs_compared": 985114,
+   "legs_compared": 985109,
    "correlation": 0.94,
    "minutes_ratio_ours_to_bts": 0.897,
    "same_yes_no_call": 0.878
   },
   {
    "yr": 2015,
-   "legs_compared": 824952,
+   "legs_compared": 824945,
    "correlation": 0.924,
    "minutes_ratio_ours_to_bts": 0.934,
    "same_yes_no_call": 0.877
   },
   {
    "yr": 2016,
-   "legs_compared": 747756,
+   "legs_compared": 747744,
    "correlation": 0.908,
    "minutes_ratio_ours_to_bts": 0.946,
    "same_yes_no_call": 0.879
   },
   {
    "yr": 2017,
-   "legs_compared": 801026,
+   "legs_compared": 801019,
    "correlation": 0.914,
    "minutes_ratio_ours_to_bts": 0.934,
    "same_yes_no_call": 0.882
   },
   {
    "yr": 2018,
-   "legs_compared": 1052397,
+   "legs_compared": 1052400,
    "correlation": 0.915,
    "minutes_ratio_ours_to_bts": 0.938,
    "same_yes_no_call": 0.891
   },
   {
    "yr": 2019,
-   "legs_compared": 1059225,
+   "legs_compared": 1059238,
    "correlation": 0.912,
    "minutes_ratio_ours_to_bts": 0.942,
    "same_yes_no_call": 0.889
   },
   {
    "yr": 2020,
-   "legs_compared": 297954,
+   "legs_compared": 297951,
    "correlation": 0.806,
    "minutes_ratio_ours_to_bts": 1.033,
    "same_yes_no_call": 0.879
   },
   {
    "yr": 2021,
-   "legs_compared": 760156,
-   "correlation": 0.825,
+   "legs_compared": 760131,
+   "correlation": 0.826,
    "minutes_ratio_ours_to_bts": 0.979,
    "same_yes_no_call": 0.869
   },
   {
    "yr": 2022,
-   "legs_compared": 1056215,
+   "legs_compared": 1056199,
    "correlation": 0.853,
    "minutes_ratio_ours_to_bts": 0.953,
    "same_yes_no_call": 0.867
   },
   {
    "yr": 2023,
-   "legs_compared": 1063394,
+   "legs_compared": 1063416,
    "correlation": 0.861,
    "minutes_ratio_ours_to_bts": 0.923,
    "same_yes_no_call": 0.859
   },
   {
    "yr": 2024,
-   "legs_compared": 1100737,
+   "legs_compared": 1100751,
    "correlation": 0.848,
    "minutes_ratio_ours_to_bts": 0.964,
    "same_yes_no_call": 0.855
   },
   {
    "yr": 2025,
-   "legs_compared": 1171219,
+   "legs_compared": 1171221,
    "correlation": 0.843,
    "minutes_ratio_ours_to_bts": 0.981,
    "same_yes_no_call": 0.859
   },
   {
    "yr": 2026,
-   "legs_compared": 927588,
+   "legs_compared": 927590,
    "correlation": 0.832,
    "minutes_ratio_ours_to_bts": 0.977,
    "same_yes_no_call": 0.856

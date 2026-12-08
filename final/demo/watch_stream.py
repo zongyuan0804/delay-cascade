@@ -44,7 +44,7 @@ while time.time() < end:
               f"nas_events + airport_status", flush=True)
         print(f"      {D}airline-relevant programs now:{R} " + (", ".join(state()) or "none"), flush=True)
         run = db.scoring_runs.find_one(sort=[("at", -1)])
-        if run and dt.datetime.utcnow() - run["at"] < dt.timedelta(seconds=90):
+        if run and dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - run["at"] < dt.timedelta(seconds=90):
             print(f"      {B}rescored{R} {run['flights_considered']} flights in the next 3 h "
                   f"({run['with_live_signal']} with a live FAA signal) -> flight_risk", flush=True)
     time.sleep(2)

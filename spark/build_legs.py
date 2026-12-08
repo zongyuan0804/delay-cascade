@@ -47,14 +47,24 @@ if a.master:
 spark = b.getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
 
+# BTS repeats a few thousand legs (same flight, origin, destination and scheduled time; mostly 1987-89 and 2003):
+# keep one per natural key, preferring a usable tail, then an operated leg, then the earliest departure
+KEY = ["FlightDate", "Reporting_Airline", "Flight_Number_Reporting_Airline", "Origin", "Dest", "CRSDepTime"]
 raw = spark.read.parquet(J(a.bronze, "bts", a.glob))
+raw = (raw.withColumn("_k", F.row_number().over(W.partitionBy(*KEY).orderBy(
+           F.when(F.trim("Tail_Number").isin("", "UNKNOW", "äNKNOæ", "000000") | F.col("Tail_Number").isNull(), 1).otherwise(0),
+           F.col("Cancelled").asc_nulls_last(), F.col("DepTime").asc_nulls_last())))
+          .filter("_k = 1").drop("_k"))
 apt = spark.read.parquet(J(a.silver, "dim_airport.parquet")).select("iata", "tz")
 
 hhmm = lambda c: (F.col(c).cast("int") / 100).cast("int") * 60 + F.col(c).cast("int") % 100
 leg = (raw
        .withColumnRenamed("Reporting_Airline", "carrier")
-       .withColumn("tail", F.when(F.col("Tail_Number").rlike("^N?[0-9A-Z]{3,6}$") &
-                                  ~F.col("Tail_Number").isin("UNKNOW", "000000"), F.col("Tail_Number")))
+       # Jan 2001 - Feb 2002 tails arrive with garbled bytes ("N631@@", "-N915D", "N177ä1"); each garbled string is
+       # still one aircraft (consecutive legs connect as often as clean tails), so keep any non-placeholder string
+       .withColumn("Tail_Number", F.trim("Tail_Number"))
+       .withColumn("tail", F.when((F.length("Tail_Number").between(3, 8)) &
+                                  ~F.col("Tail_Number").isin("UNKNOW", "äNKNOæ", "000000"), F.col("Tail_Number")))
        .join(F.broadcast(apt.withColumnRenamed("iata", "Origin").withColumnRenamed("tz", "origin_tz")),
              "Origin", "left")
        .withColumn("fl_date", F.to_date("FlightDate"))
@@ -66,7 +76,7 @@ leg = (raw
        .withColumn("dep_utc", F.col("crs_dep_utc") + F.make_interval(mins=F.col("DepDelay").cast("int")))
        .withColumn("arr_utc", F.col("crs_arr_utc") + F.make_interval(mins=F.col("ArrDelay").cast("int")))
        .withColumn("leg_id", F.xxhash64("FlightDate", "carrier", "Flight_Number_Reporting_Airline",
-                                        "Origin", "CRSDepTime"))
+                                        "Origin", "Dest", "CRSDepTime"))
        .withColumn("cancelled", F.col("Cancelled") == 1)
        .withColumn("diverted", F.col("Diverted") == 1)
        .withColumn("dep_delay_pos", F.greatest(F.col("DepDelay"), F.lit(0.0))))
@@ -164,7 +174,7 @@ stats = dict(
     master=a.master or spark.sparkContext.master, cores=spark.sparkContext.defaultParallelism,
     executors=len(spark.sparkContext._jsc.sc().statusTracker().getExecutorInfos()) - 1,
     input=J(a.bronze, "bts", a.glob), seconds_total=round(time.time() - t0, 1), seconds_fact_leg=round(t_leg, 1),
-    legs=fl.count(), operated_with_tail=op.count(), cascades=spark.read.parquet(J(a.gold, "fact_cascade")).count(),
+    legs=fl.count(), distinct_leg_ids=fl.select("leg_id").distinct().count(), operated_with_tail=op.count(), cascades=spark.read.parquet(J(a.gold, "fact_cascade")).count(),
     mtt_by_carrier={r.carrier: r.mtt for r in mtt.filter("yr = 2025").collect()},
     mtt_by_carrier_year={f"{r.carrier}-{r.yr}": r.mtt for r in mtt.collect()},
     ask_twice_spark=dict(departures=ask.departures, mean_inherited=round(ask.mean_inherited, 4)))

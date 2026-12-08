@@ -1,6 +1,6 @@
 {
  "query": "q7_buffer_roi",
- "seconds": 0.12,
+ "seconds": 0.13,
  "rows": 25,
  "result": [
   {
@@ -38,10 +38,10 @@
   {
    "origin": "BOS",
    "carrier": "WN",
-   "turns_under_60": 4437,
-   "minutes_saved": 11561.0,
-   "minutes_saved_per_buffer_minute": 0.261,
-   "share_of_inherited_removed": 0.189
+   "turns_under_60": 4436,
+   "minutes_saved": 11551.0,
+   "minutes_saved_per_buffer_minute": 0.26,
+   "share_of_inherited_removed": 0.19
   },
   {
    "origin": "ATL",
@@ -54,7 +54,7 @@
   {
    "origin": "CLT",
    "carrier": "WN",
-   "turns_under_60": 2288,
+   "turns_under_60": 2289,
    "minutes_saved": 5856.0,
    "minutes_saved_per_buffer_minute": 0.256,
    "share_of_inherited_removed": 0.253
@@ -118,7 +118,7 @@
   {
    "origin": "MCI",
    "carrier": "AA",
-   "turns_under_60": 2609,
+   "turns_under_60": 2610,
    "minutes_saved": 6294.0,
    "minutes_saved_per_buffer_minute": 0.241,
    "share_of_inherited_removed": 0.17
@@ -132,18 +132,10 @@
    "share_of_inherited_removed": 0.187
   },
   {
-   "origin": "ORD",
-   "carrier": "DL",
-   "turns_under_60": 3260,
-   "minutes_saved": 7815.0,
-   "minutes_saved_per_buffer_minute": 0.24,
-   "share_of_inherited_removed": 0.159
-  },
-  {
    "origin": "SAN",
    "carrier": "WN",
-   "turns_under_60": 26080,
-   "minutes_saved": 62378.0,
+   "turns_under_60": 26088,
+   "minutes_saved": 62420.0,
    "minutes_saved_per_buffer_minute": 0.239,
    "share_of_inherited_removed": 0.253
   },
@@ -156,18 +148,26 @@
    "share_of_inherited_removed": 0.246
   },
   {
+   "origin": "ORD",
+   "carrier": "DL",
+   "turns_under_60": 3259,
+   "minutes_saved": 7805.0,
+   "minutes_saved_per_buffer_minute": 0.239,
+   "share_of_inherited_removed": 0.159
+  },
+  {
    "origin": "MSY",
    "carrier": "AA",
-   "turns_under_60": 4435,
-   "minutes_saved": 10548.0,
+   "turns_under_60": 4436,
+   "minutes_saved": 10558.0,
    "minutes_saved_per_buffer_minute": 0.238,
    "share_of_inherited_removed": 0.173
   },
   {
    "origin": "SFO",
    "carrier": "DL",
-   "turns_under_60": 2625,
-   "minutes_saved": 6156.0,
+   "turns_under_60": 2627,
+   "minutes_saved": 6166.0,
    "minutes_saved_per_buffer_minute": 0.235,
    "share_of_inherited_removed": 0.182
   },
@@ -190,7 +190,7 @@
   {
    "origin": "BOS",
    "carrier": "AA",
-   "turns_under_60": 6552,
+   "turns_under_60": 6553,
    "minutes_saved": 15140.0,
    "minutes_saved_per_buffer_minute": 0.231,
    "share_of_inherited_removed": 0.178

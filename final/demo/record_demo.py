@@ -159,7 +159,7 @@ def slow_scroll(pg, dy, steps=30, pause=60):
 def live(pg):
     pg.goto(DASH); pg.get_by_text("Airports with FAA programs now").wait_for(timeout=90000)
     pg.wait_for_timeout(6000)
-    pg.mouse.move(W / 2, H / 2)
+    pg.mouse.move(30, H / 2)  # left margin: a wheel over the map would zoom it instead of scrolling the page
     slow_scroll(pg, 650, 40, 70); pg.wait_for_timeout(4000)
     slow_scroll(pg, 500, 30, 70); pg.wait_for_timeout(6000)
     slow_scroll(pg, -1150, 30, 40); pg.wait_for_timeout(2000)
@@ -197,20 +197,22 @@ def github(pg):
 Q1 = "Which airports have airline-relevant FAA programs right now, and which of their flights in the next 3 hours have the highest risk?"
 SRC = "source env.sh >/dev/null 2>&1; export MDB_URI MDB_DB; "
 with sync_playwright() as pw:
+    want = lambda n: not a.only or n in a.only.split(",")
     say("capturing terminal: stream")
-    c1 = capture([(SRC + f"{QPY} final/demo/watch_stream.py {20 if a.short else 150}", "python final/demo/watch_stream.py")], maxwait=4)
+    c1 = [] if not want("stream") else capture([(SRC + f"{QPY} final/demo/watch_stream.py {20 if a.short else 150}", "python final/demo/watch_stream.py")], maxwait=4)
     record(pw, 1, "stream", term(c1, "live lane — FAA → Spark Structured Streaming → Atlas"),
            "FAA polls land in bronze; each Structured Streaming batch upserts Atlas; every 5th batch rescores flight_risk")
     record(pw, 2, "live", live, "Streamlit Live now: FAA programs on the hub map, flights most likely to inherit a delay")
     record(pw, 3, "planner", planner, "Buffer planner: +10 -> +20 minutes on short turns at the top hub, DuckDB what-if")
     say("capturing terminal: claude + mcp")
-    c4 = capture([(SRC + f'{QPY} final/demo/ask_claude.py "{Q1}"', f'python final/demo/ask_claude.py "{Q1}"'),
+    c4 = json.load(open(os.path.join(OUT, "claude_mcp_cast.json"))) if not (want("claude_mcp") or not os.path.exists(os.path.join(OUT, "claude_mcp_cast.json"))) else capture([(SRC + f'{QPY} final/demo/ask_claude.py "{Q1}"', f'python final/demo/ask_claude.py "{Q1}"'),
                   (SRC + f"{QPY} analysis/mcp_checks.py", "python analysis/mcp_checks.py   # replay the questions as MQL")], maxwait=3)
-    json.dump(c4, open(os.path.join(OUT, "claude_mcp_cast.json"), "w"), indent=1)
+    if want("claude_mcp"):
+        json.dump(c4, open(os.path.join(OUT, "claude_mcp_cast.json"), "w"), indent=1)
     record(pw, 4, "claude_mcp", term(c4, "Claude over the MongoDB MCP server (read-only)"),
            "Claude answers a live question through the MongoDB MCP server; mcp_checks.py replays it as MQL")
     say("capturing terminal: queries")
-    c5 = capture(["sed -n '1,18p' queries/sql/q1_af_by_buffer_and_carrier_type.sql",
+    c5 = [] if not want("queries") else capture(["sed -n '1,18p' queries/sql/q1_af_by_buffer_and_carrier_type.sql",
                   (f"{QPY} queries/run_all.py q1 q5", "python queries/run_all.py q1 q5")], maxwait=2)
     record(pw, 5, "queries", term(c5, "DuckDB over 236M legs of Parquet"), "q1 (CTE + grouping sets) and q5 (window functions) run live")
     record(pw, 6, "github", github, "Repository walkthrough: README, CLAUDE.md, skills.md, a skill, build_legs.py, run_batch.sh, queries")
@@ -227,17 +229,19 @@ with sync_playwright() as pw:
         pg.screenshot(path=os.path.join(SHOTS, "mcp_answer.png")); b.close()
         say("screenshots -> final/shots/")
 
+old = json.load(open(os.path.join(OUT, "clips.json"))) if os.path.exists(os.path.join(OUT, "clips.json")) else {}
+keep = {c["name"]: c for c in old.get("clips", [])}
+keep.update({c["name"]: c for c in clips})
+
 # ---------------------------------------------------------------- one demo video for slide 17 (clips 1-5)
-parts = [os.path.join(ROOT, c["file"]) for c in sorted(clips, key=lambda c: c["n"]) if c["n"] <= 5]
+parts = [os.path.join(ROOT, c["file"]) for c in sorted(keep.values(), key=lambda c: c["n"])
+         if c["n"] <= 5 and os.path.exists(os.path.join(ROOT, c["file"]))]
 if len(parts) > 1:
     lst = os.path.join(OUT, "_list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
                     os.path.join(OUT, "demo_all.mp4")], check=True)
     os.remove(lst)
-old = json.load(open(os.path.join(OUT, "clips.json"))) if os.path.exists(os.path.join(OUT, "clips.json")) else {}
-keep = {c["name"]: c for c in old.get("clips", [])}
-keep.update({c["name"]: c for c in clips})
 json.dump(dict(recorded_at=dt.datetime.now(dt.timezone.utc).isoformat(), clips=sorted(keep.values(), key=lambda c: c["n"])),
           open(os.path.join(OUT, "clips.json"), "w"), indent=1)
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)

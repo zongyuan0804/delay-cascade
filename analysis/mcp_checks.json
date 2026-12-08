@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08 10:25:42.529516+00:00",
+ "at": "2026-12-08 17:03:36.517051+00:00",
  "checks": {
   "1. Which airports have airline-relevant FAA programs right now?": {
    "collection": "airport_status",
@@ -34,7 +34,29 @@
      }
     }
    ],
-   "result": []
+   "result": [
+    {
+     "_id": "PHX",
+     "programs": [
+      "DEPARTURE_DELAY"
+     ],
+     "updated_at": "2026-12-08 17:02:22"
+    },
+    {
+     "_id": "SEA",
+     "programs": [
+      "DEPARTURE_DELAY"
+     ],
+     "updated_at": "2026-12-08 17:02:22"
+    },
+    {
+     "_id": "TEB",
+     "programs": [
+      "GROUND_STOP"
+     ],
+     "updated_at": "2026-12-08 17:02:22"
+    }
+   ]
   },
   "2. Which 5 flights in the next 3 hours are most likely to inherit a delay, and why?": {
    "collection": "flight_risk",
@@ -58,42 +80,49 @@
    ],
    "result": [
     {
-     "_id": "AA1164-DCA",
-     "dep_local": "08:20",
-     "p_inherit": 0.057,
+     "_id": "OO6428-SFO",
+     "dep_local": "10:22",
+     "p_inherit": 0.626,
      "drivers": [
+      "departure delays at PHX, where the aircraft comes from (~23 min)",
       "tight turn: 7 min of slack"
      ]
     },
     {
-     "_id": "AA2916-DCA",
-     "dep_local": "08:20",
-     "p_inherit": 0.057,
+     "_id": "MQ4117-SEA",
+     "dep_local": "11:22",
+     "p_inherit": 0.588,
      "drivers": [
-      "tight turn: 7 min of slack"
+      "departure delays at PHX, where the aircraft comes from (~23 min)",
+      "tight turn: 4 min of slack"
      ]
     },
     {
-     "_id": "YX4666-BOS",
-     "dep_local": "08:15",
-     "p_inherit": 0.051,
+     "_id": "MQ3893-BFL",
+     "dep_local": "09:18",
+     "p_inherit": 0.486,
      "drivers": [
-      "tight turn: 9 min of slack"
+      "departure delays at PHX, where the aircraft comes from (~23 min)",
+      "tight turn: 4 min of slack"
      ]
     },
     {
-     "_id": "B6768-PSE",
-     "dep_local": "08:55",
-     "p_inherit": 0.051,
+     "_id": "MQ4220-BUR",
+     "dep_local": "10:01",
+     "p_inherit": 0.486,
      "drivers": [
-      "tight turn: 11 min of slack"
+      "departure delays at PHX, where the aircraft comes from (~23 min)",
+      "tight turn: 4 min of slack"
      ]
     },
     {
-     "_id": "B6905-JFK",
-     "dep_local": "08:10",
-     "p_inherit": 0.05,
-     "drivers": []
+     "_id": "MQ4030-SBA",
+     "dep_local": "09:45",
+     "p_inherit": 0.486,
+     "drivers": [
+      "departure delays at PHX, where the aircraft comes from (~23 min)",
+      "tight turn: 6 min of slack"
+     ]
     }
    ]
   },
@@ -191,7 +220,24 @@
      }
     }
    ],
-   "result": []
+   "result": [
+    {
+     "_id": "PHX",
+     "programs": [
+      "DEPARTURE_DELAY"
+     ],
+     "af": 0.2098,
+     "median_turn": 58.0
+    },
+    {
+     "_id": "SEA",
+     "programs": [
+      "DEPARTURE_DELAY"
+     ],
+     "af": 0.1867,
+     "median_turn": 65.0
+    }
+   ]
   }
  }
 }

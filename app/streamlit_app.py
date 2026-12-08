@@ -67,7 +67,7 @@ with live:
     c3.metric("…with a live FAA signal", run["with_live_signal"] if run else 0)
     upd = max((v.get("updated_at") for v in status.values() if v.get("updated_at")), default=None)
     c4.metric("Feed updated (UTC)", upd.strftime("%b %d %H:%M") if upd else "n/a")
-    if upd and dt.datetime.utcnow() - upd > dt.timedelta(minutes=15):
+    if upd and dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - upd > dt.timedelta(minutes=15):
         st.warning(f"The FAA feed is stale (last update {upd:%b %d %H:%M} UTC): start stream/faa_poller.py and stream/faa_stream.py.")
     if run:
         st.caption(f"Flight risk scored at {run['at']:%b %d %H:%M} UTC.")
@@ -77,13 +77,13 @@ with live:
         h["disrupted"] = h["_id"].map(lambda c: c in disrupted)
         h["programs"] = h["_id"].map(lambda c: ", ".join(sorted({p["type"] for p in disrupted.get(c, {}).get("active", [])
                                                                 if p.get("airline_relevant")})) or "none")
-        h["radius"] = 9000 + h["af"].fillna(0) * 90000
+        h["radius"] = 25000 + h["af"].fillna(0) * 350000
         h["color"] = h["disrupted"].map(lambda d: [235, 104, 52, 210] if d else [42, 120, 214, 160])
         st.pydeck_chart(pdk.Deck(
             map_style=None, initial_view_state=pdk.ViewState(latitude=37.5, longitude=-96, zoom=3.3),
             layers=[pdk.Layer("ScatterplotLayer", h, get_position=["lon", "lat"], get_radius="radius",
                               get_fill_color="color", pickable=True, stroked=True, get_line_color=[255, 255, 255],
-                              line_width_min_pixels=1)],
+                              line_width_min_pixels=1, radius_min_pixels=3)],
             tooltip={"text": "{_id}  {name}\nAF (2025): {af}\nmedian turn: {median_turn} min\nFAA now: {programs}"}),
             height=430)
         st.caption("Circle size = how much a delay starting there amplifies (AF, 2025). Orange = an airline-relevant FAA program right now.")
@@ -91,9 +91,13 @@ with live:
     with a:
         st.subheader("FAA programs now")
         rows = [dict(airport=k, type=p["type"], reason=(p.get("reason") or "")[:60],
-                     delay=p.get("avg_delay_min") or p.get("max_delay_min"))
+                     delay=p.get("avg_delay_min") or p.get("max_delay_min") or "")
                 for k, v in disrupted.items() for p in v.get("active", []) if p.get("airline_relevant")]
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        if rows:
+            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        else:
+            st.info("No airline-relevant FAA program (ground stop, ground delay, arrival or departure delay) right now. "
+                    "Risk comes from the schedule and weather alone, so it is low.")
     with b:
         st.subheader("Flights most likely to inherit a delay")
         if not risk.empty:

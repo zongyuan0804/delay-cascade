@@ -15,3 +15,5 @@ cloud/env.sh
 # demo videos are large; they go in the submission zip, not git
 final/demo_clips/
 .claude/launch.json
+final/Delay_Cascade_Final_video.pptx
+final/Delay_Cascade_Final_video.key

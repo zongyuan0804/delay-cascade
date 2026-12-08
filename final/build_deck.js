@@ -22,7 +22,11 @@ const OS = J("analysis/opensky_snapshot.json");
 const BM = J("analysis/bronze_manifest.json");
 const FIG = (f) => path.join(ROOT, "figures", f);
 const SHOT = (f) => path.join(ROOT, "final", "shots", f);
-const OUT = path.join(__dirname, "Delay_Cascade_Final.pptx");
+// DECK_VIDEO=1 builds a copy with the recorded demo clips embedded (slide 17 and a last slide), for Keynote's Record Slideshow
+const VIDEO = !!process.env.DECK_VIDEO;
+const CLIP = (f) => path.join(ROOT, "final", "demo_clips", f);
+const OUT = path.join(__dirname, VIDEO ? "Delay_Cascade_Final_video.pptx" : "Delay_Cascade_Final.pptx");
+const poster = (f) => "image/png;base64," + fs.readFileSync(f).toString("base64");
 
 // speaker notes from final/speaker_notes.md ("## Slide N: ..." sections; lines starting with ">" left out)
 const NOTES = {};
@@ -61,7 +65,9 @@ const maxDelay = Math.max(...q9.map((r) => r.max_dep_delay));
 const q8 = Q("q8_ask_it_twice")[0];
 const hpTop = [...HP].sort((a, b) => b.buffer_roi - a.buffer_roi);
 const local = CR.local_2025, full = CR.cloud_full;
-const legsBatch = CR.batches.find((b) => b.batch.startsWith("dc-legs") && !b.args.includes("--glob") && b.state === "SUCCEEDED");
+// the newest successful full-history legs batch (batch ids end in MMDD-HHMM)
+const legsBatch = CR.batches.filter((b) => b.batch.startsWith("dc-legs") && !b.args.includes("--glob") && b.state === "SUCCEEDED")
+  .sort((x, y) => y.batch.localeCompare(x.batch))[0];
 const smoke = CR.batches.find((b) => b.batch.startsWith("dc-legs") && b.args.includes("--glob"));
 const regional = (b) => bufAF(b, "regional"), mainline = (b) => bufAF(b, "mainline");
 
@@ -214,7 +220,7 @@ pres.addSection({ title: "Data and architecture" });
   table(s, [
     ["Source", "Size or rate", "How I got it", "What made it hard, and the fix"],
     ["BTS on-time performance", `${n0(SR.legs)} legs, ${BM.months} months (Oct 1987 – Sep 2026); ${Math.round(BM.csv_gb_published)} GB of CSV as published`,
-      "PREZIP monthly zips; 27 of 110 columns read out of each zip into Parquet", "no 1990s files on PREZIP; a flaky server (retries); non-UTF-8 tails in 2001; local times only (IANA zone per airport)"],
+      "PREZIP monthly zips; 27 of 110 columns read out of each zip into Parquet", "no 1990s files on PREZIP; a flaky server (retries); garbled tails in 2001 (kept: one code per aircraft); repeated records (kept once); local times only (IANA zone per airport)"],
     ["Harvard Dataverse (CC0)", `the same BTS records for 1990–1999: ${m1(BM.rows_1990s)} legs`, "one bz2 CSV per year, renamed to the PREZIP columns", "different names and types: one fixed bronze schema for all 468 files"],
     ["NOAA GHCNh hourly", `${n0(BM.weather_files)} station-years, ${BM.weather_gb.toFixed(1)} GB (30 hub airports)`, "per-station Parquet, station list from dim_airport before download",
       "ISD frozen in Aug 2025 (switched to GHCNh); METAR text parsed for thunderstorms, snow, IFR"],
@@ -295,14 +301,14 @@ pres.addSection({ title: "Data and architecture" });
 
 // 7. Scale out
 {
-  const s = content("Scale out: the full history runs in 30 minutes on Dataproc Serverless", "Data and architecture");
+  const s = content(`Scale out: the full history runs in ${Math.round(full.seconds / 60)} minutes on Dataproc Serverless`, "Data and architecture");
   stat(s, 0.6, 1.35, 2.85, m0(full.legs), "legs processed in one Spark batch, 1987–2026", { size: 34 });
   stat(s, 3.6, 1.35, 2.85, `${Math.round(full.seconds / 60)} min`, `on ${full.executors} executors × 4 cores (${full.cores} cores), no cluster to manage`, { size: 34 });
   stat(s, 6.6, 1.35, 2.85, `${legsBatch.dcu_hours}`, "DCU-hours for the full run (≈ $" + (legsBatch.dcu_hours * 0.06).toFixed(2) + " at list price) + shuffle storage", { size: 34 });
   stat(s, 9.6, 1.35, 3.1, q8.mean_inherited.toFixed(4), "ORD Dec 2025 mean inherited delay: identical on the laptop (2025 only) and in the cloud (all years)", { size: 34, color: RUST });
   table(s, [["Run", "Input", "Where", "Spark time", "Result"],
     ["Local", "2025 (7.0M legs)", local.master + " on a laptop", `${Math.round(local.seconds)} s`, "baseline"],
-    ["Cloud smoke test", "2025 (7.0M legs)", `Dataproc Serverless, ${smoke.executors} executors`, `${smoke.minutes} min wall`, "same legs, cascades and 9.4402 as local"],
+    ["Cloud smoke test", "2025 (7.0M legs)", `Dataproc Serverless, ${smoke.executors} executors`, `${smoke.minutes} min wall`, "checked the setup: matched the local run of the same code"],
     ["Cloud full", `1987–2026 (${m0(full.legs)} legs)`, `Dataproc Serverless, ${full.executors} executors`, `${Math.round(full.seconds)} s`, `${m1(full.cascades)} cascades`]],
     0.6, 3.1, 7.4, [1.4, 1.65, 2.05, 1.0, 1.3], { fs: 11.5, rowH: 0.42 });
   card(s, 8.3, 3.1, 4.4, 3.65, { fill: "FFFFFF", line: LINE, name: "why" });
@@ -329,7 +335,9 @@ pres.addSection({ title: "EDA" });
   s.addText(bullets([
     [B("Tail numbers start in 1995. "), T("Rotations need them, so AF and the model use 1995 onward; 1987–1994 still count in volumes and delays.")],
     [B("Cause fields start mid-2003. "), T("BTS's late-aircraft minutes are the independent check, so validation runs 2003–2026.")],
-    [B(`2001 has tails on only ${p0(y2001.tail_coverage)} of legs `), T(`(a source encoding problem); years under 90% tail coverage (${q4.filter((r) => r.yr >= 1995 && r.tail_coverage < 0.9).map((r) => r.yr).join(", ")}) are left out of the trend lines.`)],
+    (() => { const low = q4.filter((r) => r.yr >= 1995 && r.tail_coverage < 0.9).map((r) => r.yr);
+      return [B("2001 tails arrive garbled. "), T(`A source encoding problem ("N631@@"), but each garbled code is still one aircraft, so it is kept: ${p0(y2001.tail_coverage)} of 2001 legs have a tail.` +
+        (low.length ? ` Years under 90% tail coverage (${low.join(", ")}) are left out of the trend lines.` : ""))]; })(),
     [B("Local times only. "), T(`Every timestamp converted to UTC with the airport's IANA zone (${DS.bts_airports} airports, ${DS.tz_from_state} from the state).`)]],
     { fontSize: 12.5, color: C.text1 }), { x: 0.85, y: 5.4, w: 11.7, h: 1.35, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true });
   notes(s);
@@ -343,7 +351,7 @@ pres.addSection({ title: "EDA" });
   table(s, [["Outliers and quality (1987–2026)", "How big", "Decision"],
     ["Delays over 10 hours", `${n0(tot10h)} legs; max ${n0(maxDelay)} min`, "kept: AF is a ratio of sums, not a mean of ratios"],
     ["Aircraft not where its next leg starts", `${p0(q9.find((r) => r.yr === 2025).aircraft_swap_or_gap)}–${p0(Math.max(...q9.filter((r) => r.yr >= 1995).map((r) => r.aircraft_swap_or_gap)))} of legs a year`, "a new rotation, never a wrong link"],
-    ["Duplicate leg keys", `${n0(SR.legs - BM.rows_total)} rows (${(100 * (SR.legs - BM.rows_total) / BM.rows_total).toFixed(3)}%)`, "kept; too few to move any result"],
+    ["Repeated BTS records", `${n0(BM.rows_total - SR.legs)} rows (${(100 * (BM.rows_total - SR.legs) / BM.rows_total).toFixed(4)}%)`, SR.distinct_leg_ids === SR.legs ? "kept once; every leg_id is now unique" : "kept once"],
     ["Cancelled / diverted", `${(100 * q9.find((r) => r.yr === 2025).cancelled).toFixed(1)}% / ${(100 * q9.find((r) => r.yr === 2025).diverted).toFixed(1)}% in 2025`, "not operated; a diversion ends the chain"]],
     7.45, 1.3, 5.25, [1.85, 1.6, 1.8], { fs: 11, rowH: 0.5 });
   card(s, 7.45, 4.15, 5.25, 2.6, { fill: TINT, name: "surprises" });
@@ -489,14 +497,20 @@ pres.addSection({ title: "Conclusions and demo" });
   const s = content("Demo: the live system", "Conclusions and demo");
   const shots = [["dashboard_live.png", "Streamlit: live FAA programs on the hub map, flights most likely to inherit a delay"],
     ["mcp_answer.png", "Claude over the MongoDB MCP server (read-only), answer re-checked in MQL"]];
-  shots.forEach(([f, cap], i) => {
+  if (VIDEO && fs.existsSync(CLIP("demo_all.mp4"))) {
+    // 16:9 video in the content area; the dashboard screenshot is the poster frame
+    s.addMedia({ type: "video", path: CLIP("demo_all.mp4"), x: 1.7, y: 1.25, w: 9.9, h: 5.57, cover: poster(SHOT("dashboard_live.png")), objectName: "demo video" });
+    notes(s);
+  } else shots.forEach(([f, cap], i) => {
     const x = 0.6 + i * 6.15;
     if (fs.existsSync(SHOT(f))) fitImage(s, SHOT(f), x, 1.3, 5.95, 4.3, { center: true, alt: cap });
     else { card(s, x, 1.3, 5.95, 4.3, { fill: TINT, name: "shot placeholder" }); txt(s, "(screenshot)", x, 3.2, 5.95, 0.4, { align: "center", color: MUTED }); }
     txt(s, cap, x, 5.7, 5.95, 0.5, { fontSize: 12, color: INK2, align: "center" });
   });
-  txt(s, "In the recording: FAA snapshot lands → Structured Streaming upserts Atlas → flight_risk rescored → dashboard + Claude answer, checked against MQL.", 0.6, 6.3, 12.1, 0.4, { fontSize: 12.5, color: C.text1, italic: true, align: "center" });
-  notes(s);
+  if (!VIDEO) {
+    txt(s, "In the recording: FAA snapshot lands → Structured Streaming upserts Atlas → flight_risk rescored → dashboard + Claude answer, checked against MQL.", 0.6, 6.3, 12.1, 0.4, { fontSize: 12.5, color: C.text1, italic: true, align: "center" });
+    notes(s);
+  }
 }
 
 // 18. Agents + limits
@@ -508,7 +522,7 @@ pres.addSection({ title: "Conclusions and demo" });
     [B("CLAUDE.md: "), T("rules for every session: layers, no secrets, numbers only from JSON, same code local and cloud.")],
     [B(".claude/skills/: "), T("run-pipeline, cloud-cost-guard, verify-numbers, atlas-mcp, build-deck.")],
     [B("Plan, approve, run, check: "), T("every plan approved before work; every cloud submit capped at 2 h and followed by cloud/status.sh.")],
-    [B("Caught by the checks: "), T("missing 1990s files, frozen ISD weather, timezone bugs in Atlas, null-typed columns, a UDF on the wrong Python.")],
+    [B("Caught by the checks: "), T("missing 1990s files, frozen ISD weather, timezone bugs, repeated BTS records, garbled 2001 tails, a UDF on the wrong Python.")],
     [B("skills.md "), T("explains all of it.")]], { fontSize: 12.5, color: C.text1 }),
     { x: 0.85, y: 1.85, w: 5.6, h: 4.8, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
   card(s, 6.9, 1.3, 5.8, 5.45, { fill: TINT, name: "limits" });
@@ -538,6 +552,12 @@ pres.addSection({ title: "Conclusions and demo" });
   });
   txt(s, "No keys or connection strings in the repo: Atlas comes from a git-ignored env.sh; .mcp.json reads it from the environment.", 0.8, 6.45, 11.9, 0.35, { fontSize: 12, color: MUTED, italic: true });
   notes(s);
+}
+
+// 20 (video copy only). Repository walkthrough
+if (VIDEO && fs.existsSync(CLIP("6_github.mp4"))) {
+  const s = content("Repository walkthrough", "Conclusions and demo");
+  s.addMedia({ type: "video", path: CLIP("6_github.mp4"), x: 1.7, y: 1.25, w: 9.9, h: 5.57, objectName: "github video" });
 }
 
 (async () => {

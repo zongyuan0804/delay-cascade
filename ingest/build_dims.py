@@ -28,6 +28,9 @@ air = pd.merge(hist, deps, how="left", on="iata").fillna({"departures": 0})
 ap = airportsdata.load("IATA")
 # gaps in the airportsdata package, filled by hand from the FAA chart supplement
 ap.setdefault("PBI", dict(icao="KPBI", name="Palm Beach International Airport", tz="America/New_York", lat=26.6832, lon=-80.0956))
+# closed in 2010 and gone from airportsdata; the Florida panhandle is on Central time, so the state rule below would be wrong
+ap.setdefault("PFN", dict(icao="KPFN", name="Panama City-Bay County International Airport (closed 2010)", tz="America/Chicago",
+                          lat=30.2121, lon=-85.6828))
 air["icao"] = air.iata.map(lambda c: ap.get(c, {}).get("icao"))
 air["name"] = air.iata.map(lambda c: ap.get(c, {}).get("name"))
 air["tz"] = air.iata.map(lambda c: ap.get(c, {}).get("tz"))

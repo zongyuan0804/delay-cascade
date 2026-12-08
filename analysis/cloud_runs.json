@@ -1,15 +1,15 @@
 {
  "local_2025": {
   "master": "local[8]",
-  "seconds": 228.2,
+  "seconds": 171.0,
   "legs": 7001619
  },
  "cloud_full": {
-  "seconds": 1762.2,
-  "legs": 236195445,
+  "seconds": 2630.4,
+  "legs": 236187896,
   "cores": 24,
   "executors": 6,
-  "cascades": 26191159
+  "cascades": 26827854
  },
  "batches": [
   {
@@ -55,6 +55,25 @@
    "shuffle_gb_hours": 1385.22
   },
   {
+   "batch": "dc-legs-1208-1331",
+   "state": "SUCCEEDED",
+   "args": [
+    "--bronze",
+    "gs://adsp32030-w3-scale-delay-cascade/bronze",
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver",
+    "--gold",
+    "gs://adsp32030-w3-scale-delay-cascade/gold",
+    "--shuffle",
+    "400"
+   ],
+   "minutes": 45.3,
+   "executors": "2",
+   "executor_cores": "4",
+   "dcu_hours": 19.32,
+   "shuffle_gb_hours": 1956.56
+  },
+  {
    "batch": "dc-model-1208-0145",
    "state": "FAILED",
    "args": [
@@ -71,18 +90,33 @@
   },
   {
    "batch": "dc-model-1208-0147",
-   "state": "RUNNING",
+   "state": "SUCCEEDED",
    "args": [
     "--silver",
     "gs://adsp32030-w3-scale-delay-cascade/silver",
     "--gold",
     "gs://adsp32030-w3-scale-delay-cascade/gold"
    ],
-   "minutes": 1.1,
+   "minutes": 12.2,
    "executors": "6",
    "executor_cores": "4",
-   "dcu_hours": 0.0,
-   "shuffle_gb_hours": 0.0
+   "dcu_hours": 5.13,
+   "shuffle_gb_hours": 519.44
+  },
+  {
+   "batch": "dc-model-1208-1417",
+   "state": "SUCCEEDED",
+   "args": [
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver",
+    "--gold",
+    "gs://adsp32030-w3-scale-delay-cascade/gold"
+   ],
+   "minutes": 22.2,
+   "executors": "2",
+   "executor_cores": "4",
+   "dcu_hours": 8.84,
+   "shuffle_gb_hours": 894.89
   },
   {
    "batch": "dc-weather-1208-0141",
@@ -100,6 +134,6 @@
    "shuffle_gb_hours": 64.33
   }
  ],
- "dcu_hours_total": 15.12,
+ "dcu_hours_total": 48.41,
  "price_note": "Dataproc Serverless standard tier list price about $0.06 per DCU-hour plus shuffle storage"
 }

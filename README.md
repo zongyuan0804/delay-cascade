@@ -32,31 +32,31 @@ Live, ops control can see which of the next few hours' flights are about to inhe
 | Q1. Where does delay propagate? | On short turns. A minute of delay before a turn under 45 min causes **0.63** downstream minutes; before a turn of 2 h or more, **0.04**. Quick-turn hubs amplify most (DAL 0.43, MDW 0.29; MIA 0.10 at the bottom). |
 | ... and over time? | Schedules tightened from 1995 to 2007 (turns with under 15 min slack 23% to 43%) and AF rose from 0.17 to 0.24. Padding from 2014 to 2019 brought it down to 0.20. Since 2021 tight turns are creeping back (26% to 35%). |
 | Q2. How much is weather? | A thunderstorm hour starts a delay on **45%** of departures vs **15%** in calm weather, but those delays spread about the same (AF 0.20 vs 0.19). Weather is the trigger; the schedule is the amplifier. |
-| Q3. Which flights are at risk now? | A Spark MLlib GBT trained on 2022-2024 and tested on 2025-2026 ranks turns from the schedule and the origin's weather (AUC **0.74** vs 0.64 for slack alone; riskiest decile inherits 29% of the time vs 1%). With the inbound's delay known, AUC is 0.96. The live model scores the expected schedule against the FAA feed and writes `flight_risk` to Atlas. |
+| Q3. Which flights are at risk now? | A Spark MLlib GBT trained on 2022-2024 and tested on 2025-2026 ranks turns from the schedule and the origin's weather (AUC **0.73** vs 0.64 for slack alone; riskiest decile inherits 29% of the time vs 1%). With the inbound's delay known, AUC is 0.96. The live model scores the expected schedule against the FAA feed and writes `flight_risk` to Atlas. |
 
 **Recommendation.** Add buffer only to turns under an hour, starting at the hubs where a buffer minute removes
 the most inherited delay (SAN 0.21, FLL 0.20, AUS 0.19 minutes per minute, 2025), and take it back from turns over two hours.
 
 **Checks.** Late-arriving aircraft is 40% of BTS delay minutes in 2026. Our inherited delay
 tracks BTS's late-aircraft minutes with correlation 0.81-0.94 in every year 2003-2026. The same
-question (mean inherited delay, ORD departures, Dec 2025) gives **9.4402** in Spark, DuckDB SQL and Atlas MQL.
-Plan-model drivers: `slack` (0.25), `dep_hour_local` (0.21), `carrier` (0.13).
+question (mean inherited delay, ORD departures, Dec 2025) gives **9.4438** in Spark, DuckDB SQL and Atlas MQL.
+Plan-model drivers: `slack` (0.24), `dep_hour_local` (0.21), `month` (0.13).
 
-**Scale.** 236M legs (1987-2026) and 26.2M cascades (from 1995, when tail numbers start), in one Dataproc Serverless batch:
-29 min on 6 executors x 4 cores. Weather covers 30 hubs (65% of departures).
+**Scale.** 236M legs (1987-2026) and 26.8M cascades (from 1995, when tail numbers start), in one Dataproc Serverless batch:
+44 min on 6 executors x 4 cores. Weather covers 30 hubs (65% of departures).
 <!-- /RESULTS -->
 
 ## 2. Data sources
 
 | Source | What | Size / rate | How it was obtained | Hard parts |
 |---|---|---|---|---|
-| BTS Reporting Carrier On-Time Performance | every domestic flight leg of the reporting carriers, Oct 1987 – Sep 2026 | **236,188,991 legs**, 468 months; about 100 GB of CSV as published (8.3 GB zipped) | `ingest/download_bts.py`: PREZIP monthly zips, 27 of 110 columns read straight out of the zip, Parquet, zip deleted | no 1990–1999 files on PREZIP; flaky server; non-UTF-8 bytes in 2001; local times only; tail numbers sparse before 1995 |
+| BTS Reporting Carrier On-Time Performance | every domestic flight leg of the reporting carriers, Oct 1987 – Sep 2026 | **236,188,991 legs**, 468 months; about 106 GB of CSV as published (8.3 GB zipped for the PREZIP months) | `ingest/download_bts.py`: PREZIP monthly zips, 27 of 110 columns read straight out of the zip, Parquet, zip deleted | no 1990–1999 files on PREZIP; flaky server; garbled tail numbers Jan 2001 – Feb 2002 (kept: each code is still one aircraft); a few thousand repeated records (kept once); local times only; tail numbers sparse before 1995 |
 | Harvard Dataverse, *Data Expo 2009* (CC0) | the same BTS records for 1990–1999 | 52.7 M legs, 0.64 GB bz2 | `ingest/download_bts_1990s.py`, renamed to the PREZIP columns | different column names and types; no state columns |
 | NOAA GHCNh hourly | weather observations at the 30 hub airports, 1987–2026 | 1,193 station-years, 1.0 GB | `ingest/download_weather.py`, station list from `dim_airport` *before* download | ISD was frozen in Aug 2025; METAR text parsing; DEN station starts 1995 |
 | FAA NAS Status | live airport programs: ground stops, GDPs, delays, closures | one XML snapshot per minute | `stream/faa_poller.py` | variable XML; most "closures" are GA-only NOTAMs |
 | OpenSky Network | live aircraft positions (ADS-B) | one U.S. snapshot ≈ 700 aircraft | `stream/opensky_snapshot.py` | ICAO callsigns vs BTS IATA codes; 400 anonymous credits/day |
 
-**Big-data rule.** Both halves: the history is ~100 GB of raw CSV and 236 M rows whose rotation logic
+**Big-data rule.** Both halves: the history is ~106 GB of raw CSV and 236 M rows whose rotation logic
 needs a full shuffle by aircraft, and the FAA feed is a live stream processed with Spark Structured Streaming.
 The data is not in the repo; the scripts above re-download it.
 
@@ -121,7 +121,7 @@ flowchart LR
 |---|---|---|---|---|
 | bronze | `bts_YYYY_MM.parquet` | one BTS record | – | 236,188,991 |
 | bronze | GHCNh station-year | one observation | – | 1,193 files |
-| silver | `fact_leg` | one scheduled flight leg | `leg_id` = hash(date, carrier, flight no., origin, sched. dep) | see `data/gold/spark_run.json` |
+| silver | `fact_leg` | one scheduled flight leg | `leg_id` = hash(date, carrier, flight no., origin, destination, sched. dep); repeated BTS records kept once | see `data/gold/spark_run.json` |
 | silver | `fact_weather_hour` | airport × UTC hour | (`iata`, `hour_utc`) | |
 | silver | `dim_airport` | one airport | `iata` | 443 |
 | silver | `dim_carrier` | one carrier | `iata` | 22 |

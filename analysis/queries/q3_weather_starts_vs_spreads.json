@@ -1,76 +1,76 @@
 {
  "query": "q3_weather_starts_vs_spreads",
- "seconds": 5.43,
+ "seconds": 4.96,
  "rows": 15,
  "result": [
   {
    "wx_class": "no significant weather",
    "season": "spring/fall",
-   "departures": 56109354,
+   "departures": 56108642,
    "share_starting_a_delay": 0.131,
-   "mean_root_delay_min": 47.7,
+   "mean_root_delay_min": 47.5,
    "af_of_those_delays": 0.2
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
    "season": "spring/fall",
-   "departures": 3629164,
+   "departures": 3629088,
    "share_starting_a_delay": 0.183,
-   "mean_root_delay_min": 49.7,
+   "mean_root_delay_min": 49.5,
    "af_of_those_delays": 0.23
   },
   {
    "wx_class": "strong gusts",
    "season": "spring/fall",
-   "departures": 790095,
-   "share_starting_a_delay": 0.201,
-   "mean_root_delay_min": 51.2,
-   "af_of_those_delays": 0.237
+   "departures": 790085,
+   "share_starting_a_delay": 0.202,
+   "mean_root_delay_min": 51.1,
+   "af_of_those_delays": 0.236
   },
   {
    "wx_class": "thunderstorm",
    "season": "spring/fall",
-   "departures": 516684,
-   "share_starting_a_delay": 0.424,
-   "mean_root_delay_min": 75.4,
+   "departures": 516680,
+   "share_starting_a_delay": 0.423,
+   "mean_root_delay_min": 75.3,
    "af_of_those_delays": 0.207
   },
   {
    "wx_class": "snow/ice",
    "season": "spring/fall",
-   "departures": 472458,
+   "departures": 472449,
    "share_starting_a_delay": 0.295,
-   "mean_root_delay_min": 56.3,
-   "af_of_those_delays": 0.239
+   "mean_root_delay_min": 56.0,
+   "af_of_those_delays": 0.238
   },
   {
    "wx_class": "no significant weather",
    "season": "summer",
-   "departures": 30105215,
-   "share_starting_a_delay": 0.183,
-   "mean_root_delay_min": 51.0,
+   "departures": 30104973,
+   "share_starting_a_delay": 0.182,
+   "mean_root_delay_min": 50.9,
    "af_of_those_delays": 0.186
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
    "season": "summer",
-   "departures": 1288313,
+   "departures": 1288291,
    "share_starting_a_delay": 0.187,
-   "mean_root_delay_min": 52.3,
-   "af_of_those_delays": 0.206
+   "mean_root_delay_min": 52.1,
+   "af_of_those_delays": 0.207
   },
   {
    "wx_class": "thunderstorm",
    "season": "summer",
-   "departures": 827397,
+   "departures": 827390,
    "share_starting_a_delay": 0.462,
-   "mean_root_delay_min": 75.1,
+   "mean_root_delay_min": 75.0,
    "af_of_those_delays": 0.197
   },
   {
    "wx_class": "strong gusts",
    "season": "summer",
-   "departures": 125611,
+   "departures": 125608,
    "share_starting_a_delay": 0.243,
    "mean_root_delay_min": 56.1,
    "af_of_those_delays": 0.211
@@ -86,42 +86,42 @@
   {
    "wx_class": "no significant weather",
    "season": "winter",
-   "departures": 25327531,
+   "departures": 25326665,
    "share_starting_a_delay": 0.157,
-   "mean_root_delay_min": 46.8,
+   "mean_root_delay_min": 46.5,
    "af_of_those_delays": 0.191
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
    "season": "winter",
-   "departures": 2428934,
+   "departures": 2428825,
    "share_starting_a_delay": 0.22,
-   "mean_root_delay_min": 49.9,
+   "mean_root_delay_min": 49.6,
    "af_of_those_delays": 0.226
   },
   {
    "wx_class": "snow/ice",
    "season": "winter",
-   "departures": 1112767,
-   "share_starting_a_delay": 0.332,
-   "mean_root_delay_min": 58.1,
-   "af_of_those_delays": 0.213
+   "departures": 1112742,
+   "share_starting_a_delay": 0.331,
+   "mean_root_delay_min": 57.8,
+   "af_of_those_delays": 0.212
   },
   {
    "wx_class": "strong gusts",
    "season": "winter",
-   "departures": 384287,
-   "share_starting_a_delay": 0.235,
-   "mean_root_delay_min": 52.3,
-   "af_of_those_delays": 0.21
+   "departures": 384285,
+   "share_starting_a_delay": 0.234,
+   "mean_root_delay_min": 52.2,
+   "af_of_those_delays": 0.209
   },
   {
    "wx_class": "thunderstorm",
    "season": "winter",
-   "departures": 65675,
+   "departures": 65673,
    "share_starting_a_delay": 0.442,
-   "mean_root_delay_min": 70.8,
-   "af_of_those_delays": 0.218
+   "mean_root_delay_min": 70.5,
+   "af_of_those_delays": 0.219
   }
  ]
 }

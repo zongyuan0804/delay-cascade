@@ -52,7 +52,7 @@ Each class tool has one job, outlined in blue.
 
 Here are the layers in medallion terms. Bronze is the data exactly as downloaded, never edited. Silver has fact_leg, one row per scheduled flight, with the rotation fields Spark adds, plus hourly weather and the airport and carrier dimensions.
 
-Gold has fact_cascade, one row per root delay plus everything it causes, about 26 million of them, plus the models and the expected schedule.
+Gold has fact_cascade, one row per root delay plus everything it causes, about 27 million of them, plus the models and the expected schedule.
 
 Only small, live, changing data goes into Atlas.
 
@@ -61,16 +61,16 @@ Only small, live, changing data goes into Atlas.
 
 Why the cloud? The rotation rebuild has to sort every leg of every aircraft by time. That's a full shuffle of 236 million rows, more than my laptop's memory.
 
-On Dataproc Serverless it took about 30 minutes on 24 cores, and cost under a dollar. And there's no cluster to forget: in October a cluster I forgot cost me 77 dollars, so now every batch releases its workers and has a two-hour cap.
+On Dataproc Serverless it took 44 minutes on 24 cores, and cost about a dollar. And there's no cluster to forget: in October a cluster I forgot cost me 77 dollars, so now every batch releases its workers and has a two-hour cap.
 
-The key check: the ORD number is 9.4402 on my laptop with one year, and exactly the same in the cloud with all 39 years.
+The key check: the ORD number is 9.4438 on my laptop with one year, and exactly the same in the cloud with all 39 years.
 
 ## Slide 8: EDA over the years
 > ~35 秒
 
 Some EDA across 39 years. Volume is between five and seven million legs a year, with the COVID dip.
 
-The missing values shaped the design. Tail numbers only start in 1995, so rotations start there. BTS's delay causes only start in 2003, so that's where validation starts. And 2001 has a source encoding problem, so I flag it and leave it out of the trend lines.
+The missing values shaped the design. Tail numbers only start in 1995, so rotations start there. BTS's delay causes only start in 2003, so that's where validation starts. And 2001's tail numbers arrive garbled by a source encoding problem, but each garbled code is still one aircraft, so I keep them.
 
 ## Slide 9: Distributions and outliers
 > ~30 秒
@@ -121,7 +121,7 @@ But once a delay starts, it spreads about the same either way, 0.20 versus 0.19.
 
 The model, in Spark MLlib. I predict whether a leg will inherit 15 minutes or more, training on 2022 to 2024 and testing on 2025 and 2026, so nothing from the future leaks in.
 
-The plan model uses the schedule and the weather at the origin, which a forecast can stand in for ahead of time. It gets an AUC of 0.74, against 0.64 for a slack-only rule. The riskiest tenth of turns inherit 29% of the time, the safest about 1%.
+The plan model uses the schedule and the weather at the origin, which a forecast can stand in for ahead of time. It gets an AUC of 0.73, against 0.64 for a slack-only rule. The riskiest tenth of turns inherit 29% of the time, the safest about 1%.
 
 The live model adds the inbound's delay, and that one feature dominates. It's useful, but the honest finding is that a simple rule is almost as good.
 
@@ -130,12 +130,12 @@ The live model adds the inbound's delay, and that one feature dominates. It's us
 
 So, the answers. Q1: delay spreads on short turns, at quick-turn hubs, and in the middle of the day, and tighter schedules raise it. Q2: weather triples how often delays start, but doesn't change how far they spread. Q3: the live system ranks the next few hours of flights by risk.
 
-My recommendation to planners: add buffer only to turns under an hour, starting at hubs like San Diego and Newark where a buffer minute removes the most delay, and take it back from turns over two hours.
+My recommendation to planners: add buffer only to turns under an hour, starting at hubs like San Diego and Fort Lauderdale where a buffer minute removes the most delay, and take it back from turns over two hours.
 
 ## Slide 17: Demo
-> ~2 分钟：这里切到演示，按 final/recording_script.md 的步骤做
+> ~2 分钟：播放 final/demo_clips/demo_all.mp4，按 final/recording_script.md 的表格配音
 
-Now let me show you the live system.
+Now let me show you the live system. Every minute the FAA status feed lands in bronze, Spark Structured Streaming upserts the airport state into Atlas, and every fifth batch rescores the next three hours of flights. The dashboard shows the hubs and the flights most likely to inherit a delay. The buffer planner is the what-if: DuckDB recomputes inherited delay as I move the slider. Claude answers a live question through the read-only MongoDB MCP server, and a script replays the same question as MQL to check it. Last, two of the nine queries run live over 236 million legs.
 
 ## Slide 18: How I built it, and limits
 > ~35 秒
@@ -149,4 +149,4 @@ The limits: there's no live schedule, because BTS is three months behind, so I u
 
 Finally, the repo. Ingest, Spark, cloud scripts, streaming, the queries, analysis, the app, and the agent files. The README explains how to run all of it. There are no secrets in the repo.
 
-Let me show it quickly. Thanks for watching!
+Let me show it quickly: the README, the agent rules in CLAUDE.md and skills.md, the cost-guard skill, the window function that rebuilds rotations, the one script that submits every cloud stage, and the nine queries. Thanks for watching!

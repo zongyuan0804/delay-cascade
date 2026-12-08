@@ -1,11 +1,11 @@
 {
  "query": "q4_trend_by_year",
- "seconds": 2.44,
+ "seconds": 2.48,
  "rows": 40,
  "result": [
   {
    "yr": 1987,
-   "legs": 1311826,
+   "legs": 1311691,
    "tail_coverage": 0.0,
    "mean_sched_turn": null,
    "share_slack_under_15": null,
@@ -15,7 +15,7 @@
   },
   {
    "yr": 1988,
-   "legs": 5202096,
+   "legs": 5201692,
    "tail_coverage": 0.0,
    "mean_sched_turn": null,
    "share_slack_under_15": null,
@@ -25,7 +25,7 @@
   },
   {
    "yr": 1989,
-   "legs": 5041200,
+   "legs": 5040762,
    "tail_coverage": 0.0,
    "mean_sched_turn": null,
    "share_slack_under_15": null,
@@ -86,7 +86,7 @@
   {
    "yr": 1995,
    "legs": 5327435,
-   "tail_coverage": 0.987,
+   "tail_coverage": 0.988,
    "mean_sched_turn": 53.5,
    "share_slack_under_15": 0.232,
    "inherited_share_ours": 0.243,
@@ -96,17 +96,17 @@
   {
    "yr": 1996,
    "legs": 5351983,
-   "tail_coverage": 0.983,
+   "tail_coverage": 0.984,
    "mean_sched_turn": 54.3,
    "share_slack_under_15": 0.252,
-   "inherited_share_ours": 0.269,
+   "inherited_share_ours": 0.27,
    "late_aircraft_share_bts": null,
    "af": 0.176
   },
   {
    "yr": 1997,
    "legs": 5411843,
-   "tail_coverage": 0.987,
+   "tail_coverage": 0.988,
    "mean_sched_turn": 54.3,
    "share_slack_under_15": 0.252,
    "inherited_share_ours": 0.262,
@@ -116,9 +116,9 @@
   {
    "yr": 1998,
    "legs": 5384721,
-   "tail_coverage": 0.98,
+   "tail_coverage": 0.981,
    "mean_sched_turn": 55.4,
-   "share_slack_under_15": 0.253,
+   "share_slack_under_15": 0.252,
    "inherited_share_ours": 0.285,
    "late_aircraft_share_bts": null,
    "af": 0.191
@@ -129,7 +129,7 @@
    "tail_coverage": 0.979,
    "mean_sched_turn": 56.6,
    "share_slack_under_15": 0.245,
-   "inherited_share_ours": 0.277,
+   "inherited_share_ours": 0.278,
    "late_aircraft_share_bts": null,
    "af": 0.18
   },
@@ -146,68 +146,68 @@
   {
    "yr": 2001,
    "legs": 5967780,
-   "tail_coverage": 0.24,
-   "mean_sched_turn": 68.9,
-   "share_slack_under_15": 0.102,
-   "inherited_share_ours": 0.047,
+   "tail_coverage": 0.97,
+   "mean_sched_turn": 58.3,
+   "share_slack_under_15": 0.213,
+   "inherited_share_ours": 0.262,
    "late_aircraft_share_bts": null,
-   "af": 0.11
+   "af": 0.177
   },
   {
    "yr": 2002,
-   "legs": 5271361,
-   "tail_coverage": 0.872,
-   "mean_sched_turn": 60.8,
-   "share_slack_under_15": 0.187,
-   "inherited_share_ours": 0.22,
+   "legs": 5271357,
+   "tail_coverage": 0.991,
+   "mean_sched_turn": 60.3,
+   "share_slack_under_15": 0.191,
+   "inherited_share_ours": 0.245,
    "late_aircraft_share_bts": null,
-   "af": 0.165
+   "af": 0.164
   },
   {
    "yr": 2003,
-   "legs": 6494648,
+   "legs": 6488504,
    "tail_coverage": 0.99,
    "mean_sched_turn": 59.1,
    "share_slack_under_15": 0.206,
    "inherited_share_ours": 0.258,
    "late_aircraft_share_bts": 0.309,
-   "af": 0.176
+   "af": 0.175
   },
   {
    "yr": 2004,
-   "legs": 7129464,
-   "tail_coverage": 0.987,
+   "legs": 7129257,
+   "tail_coverage": 0.989,
    "mean_sched_turn": 56.8,
    "share_slack_under_15": 0.243,
-   "inherited_share_ours": 0.296,
+   "inherited_share_ours": 0.297,
    "late_aircraft_share_bts": 0.336,
    "af": 0.193
   },
   {
    "yr": 2005,
-   "legs": 7140626,
-   "tail_coverage": 0.988,
-   "mean_sched_turn": 54.9,
+   "legs": 7140581,
+   "tail_coverage": 0.989,
+   "mean_sched_turn": 54.8,
    "share_slack_under_15": 0.301,
-   "inherited_share_ours": 0.303,
+   "inherited_share_ours": 0.304,
    "late_aircraft_share_bts": 0.342,
    "af": 0.192
   },
   {
    "yr": 2006,
-   "legs": 7141940,
+   "legs": 7141909,
    "tail_coverage": 0.988,
    "mean_sched_turn": 52.3,
    "share_slack_under_15": 0.405,
-   "inherited_share_ours": 0.333,
+   "inherited_share_ours": 0.334,
    "late_aircraft_share_bts": 0.37,
-   "af": 0.23
+   "af": 0.231
   },
   {
    "yr": 2007,
-   "legs": 7455520,
+   "legs": 7455428,
    "tail_coverage": 0.984,
-   "mean_sched_turn": 51.9,
+   "mean_sched_turn": 51.8,
    "share_slack_under_15": 0.433,
    "inherited_share_ours": 0.339,
    "late_aircraft_share_bts": 0.376,
@@ -215,7 +215,7 @@
   },
   {
    "yr": 2008,
-   "legs": 7009736,
+   "legs": 7009721,
    "tail_coverage": 0.988,
    "mean_sched_turn": 53.3,
    "share_slack_under_15": 0.414,
@@ -231,14 +231,14 @@
    "share_slack_under_15": 0.389,
    "inherited_share_ours": 0.308,
    "late_aircraft_share_bts": 0.362,
-   "af": 0.227
+   "af": 0.228
   },
   {
    "yr": 2010,
-   "legs": 6450137,
+   "legs": 6450117,
    "tail_coverage": 0.995,
    "mean_sched_turn": 53.7,
-   "share_slack_under_15": 0.371,
+   "share_slack_under_15": 0.372,
    "inherited_share_ours": 0.301,
    "late_aircraft_share_bts": 0.394,
    "af": 0.227
@@ -255,7 +255,7 @@
   },
   {
    "yr": 2012,
-   "legs": 6096764,
+   "legs": 6096762,
    "tail_coverage": 0.998,
    "mean_sched_turn": 55.3,
    "share_slack_under_15": 0.382,
@@ -265,7 +265,7 @@
   },
   {
    "yr": 2013,
-   "legs": 6369484,
+   "legs": 6369482,
    "tail_coverage": 0.997,
    "mean_sched_turn": 55.3,
    "share_slack_under_15": 0.418,
@@ -305,7 +305,7 @@
   },
   {
    "yr": 2017,
-   "legs": 5674625,
+   "legs": 5674618,
    "tail_coverage": 0.998,
    "mean_sched_turn": 63.3,
    "share_slack_under_15": 0.35,
@@ -315,7 +315,7 @@
   },
   {
    "yr": 2018,
-   "legs": 7206197,
+   "legs": 7206194,
    "tail_coverage": 0.998,
    "mean_sched_turn": 64.5,
    "share_slack_under_15": 0.334,
@@ -379,7 +379,7 @@
    "tail_coverage": 0.997,
    "mean_sched_turn": 70.0,
    "share_slack_under_15": 0.329,
-   "inherited_share_ours": 0.268,
+   "inherited_share_ours": 0.269,
    "late_aircraft_share_bts": 0.404,
    "af": 0.163
   },

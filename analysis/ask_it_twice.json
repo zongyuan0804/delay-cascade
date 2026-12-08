@@ -2,15 +2,15 @@
  "question": "mean inherited delay per operated departure, ORD, Dec 2025",
  "spark": {
   "departures": 27088,
-  "mean_inherited": 9.4402
+  "mean_inherited": 9.4438
  },
  "duckdb_sql": {
   "departures": 27088,
-  "mean_inherited": 9.4402
+  "mean_inherited": 9.4438
  },
  "atlas_mql": {
   "departures": 27088,
-  "mean_inherited": 9.4402,
+  "mean_inherited": 9.4438,
   "pipeline": [
    {
     "$match": {
