@@ -194,7 +194,7 @@ def github(pg):
             pg.mouse.move(W / 2, H / 2); slow_scroll(pg, scroll, 35, 70); pg.wait_for_timeout(3500)
 
 
-Q1 = "Which airports have airline-relevant FAA programs right now, and which of their flights in the next 3 hours have the highest risk?"
+Q1 = "Which airports have airline-relevant FAA programs right now, and which flights in the next 3 hours are most likely to inherit a delay because of them?"
 SRC = "source env.sh >/dev/null 2>&1; export MDB_URI MDB_DB; "
 with sync_playwright() as pw:
     want = lambda n: not a.only or n in a.only.split(",")

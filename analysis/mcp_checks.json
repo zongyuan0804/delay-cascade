@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08 17:03:36.517051+00:00",
+ "at": "2026-12-08 21:02:32.151913+00:00",
  "checks": {
   "1. Which airports have airline-relevant FAA programs right now?": {
    "collection": "airport_status",
@@ -36,25 +36,11 @@
    ],
    "result": [
     {
-     "_id": "PHX",
-     "programs": [
-      "DEPARTURE_DELAY"
-     ],
-     "updated_at": "2026-12-08 17:02:22"
-    },
-    {
      "_id": "SEA",
      "programs": [
       "DEPARTURE_DELAY"
      ],
-     "updated_at": "2026-12-08 17:02:22"
-    },
-    {
-     "_id": "TEB",
-     "programs": [
-      "GROUND_STOP"
-     ],
-     "updated_at": "2026-12-08 17:02:22"
+     "updated_at": "2026-12-08 21:01:27"
     }
    ]
   },
@@ -80,48 +66,48 @@
    ],
    "result": [
     {
-     "_id": "OO6428-SFO",
-     "dep_local": "10:22",
-     "p_inherit": 0.626,
+     "_id": "WN1362-LGB",
+     "dep_local": "15:35",
+     "p_inherit": 0.184,
      "drivers": [
-      "departure delays at PHX, where the aircraft comes from (~23 min)",
+      "departure delays at SEA, where the aircraft comes from (~23 min)",
       "tight turn: 7 min of slack"
      ]
     },
     {
-     "_id": "MQ4117-SEA",
-     "dep_local": "11:22",
-     "p_inherit": 0.588,
+     "_id": "OO3015-ACV",
+     "dep_local": "15:19",
+     "p_inherit": 0.162,
      "drivers": [
-      "departure delays at PHX, where the aircraft comes from (~23 min)",
-      "tight turn: 4 min of slack"
+      "departure delays at SEA, where the aircraft comes from (~23 min)",
+      "tight turn: 14 min of slack"
      ]
     },
     {
-     "_id": "MQ3893-BFL",
-     "dep_local": "09:18",
-     "p_inherit": 0.486,
+     "_id": "OO3307-IDA",
+     "dep_local": "15:57",
+     "p_inherit": 0.161,
      "drivers": [
-      "departure delays at PHX, where the aircraft comes from (~23 min)",
-      "tight turn: 4 min of slack"
+      "departure delays at SEA, where the aircraft comes from (~23 min)",
+      "tight turn: 14 min of slack"
      ]
     },
     {
-     "_id": "MQ4220-BUR",
-     "dep_local": "10:01",
-     "p_inherit": 0.486,
+     "_id": "OO3115-MFR",
+     "dep_local": "13:34",
+     "p_inherit": 0.159,
      "drivers": [
-      "departure delays at PHX, where the aircraft comes from (~23 min)",
-      "tight turn: 4 min of slack"
+      "departure delays at SEA, where the aircraft comes from (~23 min)",
+      "tight turn: 14 min of slack"
      ]
     },
     {
-     "_id": "MQ4030-SBA",
-     "dep_local": "09:45",
-     "p_inherit": 0.486,
+     "_id": "DL2880-LAS",
+     "dep_local": "15:37",
+     "p_inherit": 0.144,
      "drivers": [
-      "departure delays at PHX, where the aircraft comes from (~23 min)",
-      "tight turn: 6 min of slack"
+      "departure delays at SEA, where the aircraft comes from (~23 min)",
+      "tight turn: 13 min of slack"
      ]
     }
    ]
@@ -148,13 +134,13 @@
    "result": [
     {
      "_id": "SAN",
-     "af": 0.1696,
+     "af": 0.1689,
      "median_turn": 51.0,
      "buffer_roi": 0.2078
     },
     {
      "_id": "FLL",
-     "af": 0.116,
+     "af": 0.1159,
      "median_turn": 65.0,
      "buffer_roi": 0.1989
     },
@@ -172,7 +158,7 @@
     },
     {
      "_id": "IAH",
-     "af": 0.1144,
+     "af": 0.1145,
      "median_turn": 70.0,
      "buffer_roi": 0.186
     }
@@ -222,19 +208,11 @@
    ],
    "result": [
     {
-     "_id": "PHX",
-     "programs": [
-      "DEPARTURE_DELAY"
-     ],
-     "af": 0.2098,
-     "median_turn": 58.0
-    },
-    {
      "_id": "SEA",
      "programs": [
       "DEPARTURE_DELAY"
      ],
-     "af": 0.1867,
+     "af": 0.1853,
      "median_turn": 65.0
     }
    ]
