@@ -1,0 +1,247 @@
+{
+ "query": "q2_hub_af_vs_turn",
+ "seconds": 0.08,
+ "rows": 30,
+ "result": [
+  {
+   "iata": "DAL",
+   "name": "Dallas Love Field",
+   "cascades": 14938,
+   "af": 0.295,
+   "median_turn": 45.0,
+   "share_slack_under_15": 0.709
+  },
+  {
+   "iata": "DCA",
+   "name": "Ronald Reagan Washington Ntl Airport",
+   "cascades": 26164,
+   "af": 0.27,
+   "median_turn": 55.0,
+   "share_slack_under_15": 0.206
+  },
+  {
+   "iata": "CLT",
+   "name": "Charlotte/Douglas International Airport",
+   "cascades": 40653,
+   "af": 0.235,
+   "median_turn": 62.0,
+   "share_slack_under_15": 0.14
+  },
+  {
+   "iata": "DTW",
+   "name": "Detroit Metro Wayne County Airport",
+   "cascades": 20279,
+   "af": 0.225,
+   "median_turn": 65.0,
+   "share_slack_under_15": 0.207
+  },
+  {
+   "iata": "MDW",
+   "name": "Chicago Midway International Airport",
+   "cascades": 14420,
+   "af": 0.218,
+   "median_turn": 50.0,
+   "share_slack_under_15": 0.439
+  },
+  {
+   "iata": "DFW",
+   "name": "Dallas-Fort Worth International Airport",
+   "cascades": 78507,
+   "af": 0.217,
+   "median_turn": 65.0,
+   "share_slack_under_15": 0.137
+  },
+  {
+   "iata": "PHX",
+   "name": "Phoenix Sky Harbor International Airport",
+   "cascades": 33320,
+   "af": 0.21,
+   "median_turn": 58.0,
+   "share_slack_under_15": 0.259
+  },
+  {
+   "iata": "ORD",
+   "name": "Chicago O'Hare International Airport",
+   "cascades": 67570,
+   "af": 0.204,
+   "median_turn": 67.0,
+   "share_slack_under_15": 0.096
+  },
+  {
+   "iata": "BNA",
+   "name": "Nashville International Airport",
+   "cascades": 17973,
+   "af": 0.192,
+   "median_turn": 50.0,
+   "share_slack_under_15": 0.541
+  },
+  {
+   "iata": "MSP",
+   "name": "Minneapolis-St Paul International/Wold-Chamberlain Airport",
+   "cascades": 17816,
+   "af": 0.192,
+   "median_turn": 67.0,
+   "share_slack_under_15": 0.18
+  },
+  {
+   "iata": "PHL",
+   "name": "Philadelphia International Airport",
+   "cascades": 19796,
+   "af": 0.189,
+   "median_turn": 65.0,
+   "share_slack_under_15": 0.147
+  },
+  {
+   "iata": "BWI",
+   "name": "Baltimore/Washington International Thurgood Marshall Airport",
+   "cascades": 20796,
+   "af": 0.188,
+   "median_turn": 55.0,
+   "share_slack_under_15": 0.39
+  },
+  {
+   "iata": "SEA",
+   "name": "Seattle-Tacoma International Airport",
+   "cascades": 30502,
+   "af": 0.187,
+   "median_turn": 65.0,
+   "share_slack_under_15": 0.177
+  },
+  {
+   "iata": "LAS",
+   "name": "Harry Reid International Airport",
+   "cascades": 33092,
+   "af": 0.186,
+   "median_turn": 55.0,
+   "share_slack_under_15": 0.418
+  },
+  {
+   "iata": "BOS",
+   "name": "General Edward Lawrence Logan International Airport",
+   "cascades": 25321,
+   "af": 0.18,
+   "median_turn": 60.0,
+   "share_slack_under_15": 0.252
+  },
+  {
+   "iata": "SLC",
+   "name": "Salt Lake City International Airport",
+   "cascades": 14138,
+   "af": 0.18,
+   "median_turn": 65.0,
+   "share_slack_under_15": 0.204
+  },
+  {
+   "iata": "SAN",
+   "name": "San Diego International Airport",
+   "cascades": 15053,
+   "af": 0.17,
+   "median_turn": 51.0,
+   "share_slack_under_15": 0.377
+  },
+  {
+   "iata": "LGA",
+   "name": "Laguardia Airport",
+   "cascades": 21582,
+   "af": 0.158,
+   "median_turn": 56.0,
+   "share_slack_under_15": 0.179
+  },
+  {
+   "iata": "AUS",
+   "name": "Austin-Bergstrom International Airport",
+   "cascades": 14034,
+   "af": 0.158,
+   "median_turn": 49.0,
+   "share_slack_under_15": 0.565
+  },
+  {
+   "iata": "DEN",
+   "name": "Denver International Airport",
+   "cascades": 66363,
+   "af": 0.155,
+   "median_turn": 64.0,
+   "share_slack_under_15": 0.161
+  },
+  {
+   "iata": "ATL",
+   "name": "Hartsfield/Jackson Atlanta International Airport",
+   "cascades": 64373,
+   "af": 0.154,
+   "median_turn": 67.0,
+   "share_slack_under_15": 0.249
+  },
+  {
+   "iata": "SFO",
+   "name": "San Francisco International Airport",
+   "cascades": 21096,
+   "af": 0.133,
+   "median_turn": 69.0,
+   "share_slack_under_15": 0.131
+  },
+  {
+   "iata": "MCO",
+   "name": "Orlando International Airport",
+   "cascades": 33511,
+   "af": 0.13,
+   "median_turn": 62.0,
+   "share_slack_under_15": 0.316
+  },
+  {
+   "iata": "TPA",
+   "name": "Tampa International Airport",
+   "cascades": 13120,
+   "af": 0.124,
+   "median_turn": 55.0,
+   "share_slack_under_15": 0.414
+  },
+  {
+   "iata": "MIA",
+   "name": "Miami International Airport",
+   "cascades": 25730,
+   "af": 0.12,
+   "median_turn": 66.0,
+   "share_slack_under_15": 0.15
+  },
+  {
+   "iata": "FLL",
+   "name": "Fort Lauderdale/Hollywood International Airport",
+   "cascades": 18986,
+   "af": 0.116,
+   "median_turn": 65.0,
+   "share_slack_under_15": 0.349
+  },
+  {
+   "iata": "IAH",
+   "name": "George Bush Intcntl/Houston Airport",
+   "cascades": 22718,
+   "af": 0.114,
+   "median_turn": 70.0,
+   "share_slack_under_15": 0.169
+  },
+  {
+   "iata": "LAX",
+   "name": "Los Angeles International Airport",
+   "cascades": 29542,
+   "af": 0.114,
+   "median_turn": 67.0,
+   "share_slack_under_15": 0.153
+  },
+  {
+   "iata": "JFK",
+   "name": "John F Kennedy International Airport",
+   "cascades": 19212,
+   "af": 0.1,
+   "median_turn": 70.0,
+   "share_slack_under_15": 0.118
+  },
+  {
+   "iata": "EWR",
+   "name": "Newark Liberty International Airport",
+   "cascades": 21298,
+   "af": 0.1,
+   "median_turn": 69.0,
+   "share_slack_under_15": 0.153
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+iata,name,cascades,af,median_turn,share_slack_under_15
+DAL,Dallas Love Field,14938,0.295,45.0,0.709
+DCA,Ronald Reagan Washington Ntl Airport,26164,0.27,55.0,0.206
+CLT,Charlotte/Douglas International Airport,40653,0.235,62.0,0.14
+DTW,Detroit Metro Wayne County Airport,20279,0.225,65.0,0.207
+MDW,Chicago Midway International Airport,14420,0.218,50.0,0.439
+DFW,Dallas-Fort Worth International Airport,78507,0.217,65.0,0.137
+PHX,Phoenix Sky Harbor International Airport,33320,0.21,58.0,0.259
+ORD,Chicago O'Hare International Airport,67570,0.204,67.0,0.096
+BNA,Nashville International Airport,17973,0.192,50.0,0.541
+MSP,Minneapolis-St Paul International/Wold-Chamberlain Airport,17816,0.192,67.0,0.18
+PHL,Philadelphia International Airport,19796,0.189,65.0,0.147
+BWI,Baltimore/Washington International Thurgood Marshall Airport,20796,0.188,55.0,0.39
+SEA,Seattle-Tacoma International Airport,30502,0.187,65.0,0.177
+LAS,Harry Reid International Airport,33092,0.186,55.0,0.418
+BOS,General Edward Lawrence Logan International Airport,25321,0.18,60.0,0.252
+SLC,Salt Lake City International Airport,14138,0.18,65.0,0.204
+SAN,San Diego International Airport,15053,0.17,51.0,0.377
+LGA,Laguardia Airport,21582,0.158,56.0,0.179
+AUS,Austin-Bergstrom International Airport,14034,0.158,49.0,0.565
+DEN,Denver International Airport,66363,0.155,64.0,0.161
+ATL,Hartsfield/Jackson Atlanta International Airport,64373,0.154,67.0,0.249
+SFO,San Francisco International Airport,21096,0.133,69.0,0.131
+MCO,Orlando International Airport,33511,0.13,62.0,0.316
+TPA,Tampa International Airport,13120,0.124,55.0,0.414
+MIA,Miami International Airport,25730,0.12,66.0,0.15
+FLL,Fort Lauderdale/Hollywood International Airport,18986,0.116,65.0,0.349
+IAH,George Bush Intcntl/Houston Airport,22718,0.114,70.0,0.169
+LAX,Los Angeles International Airport,29542,0.114,67.0,0.153
+JFK,John F Kennedy International Airport,19212,0.1,70.0,0.118
+EWR,Newark Liberty International Airport,21298,0.1,69.0,0.153

@@ -1,0 +1,42 @@
+{
+ "q1_af_by_buffer_and_carrier_type": {
+  "seconds": 1.05,
+  "rows": 18,
+  "title": "Q1. Where does delay propagate? Amplification factor by the next turn's buffer, regional vs mainline."
+ },
+ "q2_hub_af_vs_turn": {
+  "seconds": 0.08,
+  "rows": 30,
+  "title": "Q2. Which hubs amplify most, and is it the schedule? Join cascades to legs (turn times) and dim_airport."
+ },
+ "q3_weather_starts_vs_spreads": {
+  "seconds": 0.16,
+  "rows": 14,
+  "title": "Q3. How much is weather? Join every hub departure to the origin's weather in its scheduled UTC hour."
+ },
+ "q4_trend_by_year": {
+  "seconds": 0.11,
+  "rows": 1,
+  "title": "Q4. 1987-2026: has the network become tighter, and does delay travel further now?"
+ },
+ "q5_longest_cascades": {
+  "seconds": 0.06,
+  "rows": 10,
+  "title": "Q5. The worst cascades on record: longest chains, with each leg listed (window functions over the rotation)."
+ },
+ "q6_check_vs_bts_by_year": {
+  "seconds": 0.04,
+  "rows": 1,
+  "title": "Q6. Results checked against the source, by year: our inherited delay (from rotations) vs the"
+ },
+ "q7_buffer_roi": {
+  "seconds": 0.08,
+  "rows": 25,
+  "title": "Q7. What a good answer changes: if a planner adds 10 minutes to every turn under 60 minutes,"
+ },
+ "q8_ask_it_twice": {
+  "seconds": 0.01,
+  "rows": 1,
+  "title": "Q8. Ask it twice: mean inherited delay per operated ORD departure, Dec 2025."
+ }
+}

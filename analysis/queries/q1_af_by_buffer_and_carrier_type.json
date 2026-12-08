@@ -1,0 +1,133 @@
+{
+ "query": "q1_af_by_buffer_and_carrier_type",
+ "seconds": 1.05,
+ "rows": 18,
+ "result": [
+  {
+   "carrier_type": "low-cost",
+   "buffer": "1: < 45 min",
+   "cascades": 70875,
+   "af": 0.629,
+   "share_reaching_next_leg": 0.502
+  },
+  {
+   "carrier_type": "low-cost",
+   "buffer": "2: 45-60",
+   "cascades": 117742,
+   "af": 0.397,
+   "share_reaching_next_leg": 0.346
+  },
+  {
+   "carrier_type": "low-cost",
+   "buffer": "3: 60-90",
+   "cascades": 49734,
+   "af": 0.214,
+   "share_reaching_next_leg": 0.19
+  },
+  {
+   "carrier_type": "low-cost",
+   "buffer": "4: 90-120",
+   "cascades": 9382,
+   "af": 0.11,
+   "share_reaching_next_leg": 0.087
+  },
+  {
+   "carrier_type": "low-cost",
+   "buffer": "5: 120+",
+   "cascades": 26203,
+   "af": 0.035,
+   "share_reaching_next_leg": 0.026
+  },
+  {
+   "carrier_type": "low-cost",
+   "buffer": "last leg of the day",
+   "cascades": 121587,
+   "af": 0.0,
+   "share_reaching_next_leg": 0.0
+  },
+  {
+   "carrier_type": "mainline",
+   "buffer": "1: < 45 min",
+   "cascades": 14609,
+   "af": 0.581,
+   "share_reaching_next_leg": 0.537
+  },
+  {
+   "carrier_type": "mainline",
+   "buffer": "2: 45-60",
+   "cascades": 75069,
+   "af": 0.538,
+   "share_reaching_next_leg": 0.511
+  },
+  {
+   "carrier_type": "mainline",
+   "buffer": "3: 60-90",
+   "cascades": 144565,
+   "af": 0.217,
+   "share_reaching_next_leg": 0.195
+  },
+  {
+   "carrier_type": "mainline",
+   "buffer": "4: 90-120",
+   "cascades": 31088,
+   "af": 0.115,
+   "share_reaching_next_leg": 0.098
+  },
+  {
+   "carrier_type": "mainline",
+   "buffer": "5: 120+",
+   "cascades": 56912,
+   "af": 0.049,
+   "share_reaching_next_leg": 0.051
+  },
+  {
+   "carrier_type": "mainline",
+   "buffer": "last leg of the day",
+   "cascades": 224397,
+   "af": 0.0,
+   "share_reaching_next_leg": 0.0
+  },
+  {
+   "carrier_type": "regional",
+   "buffer": "1: < 45 min",
+   "cascades": 67532,
+   "af": 0.701,
+   "share_reaching_next_leg": 0.652
+  },
+  {
+   "carrier_type": "regional",
+   "buffer": "2: 45-60",
+   "cascades": 31595,
+   "af": 0.485,
+   "share_reaching_next_leg": 0.426
+  },
+  {
+   "carrier_type": "regional",
+   "buffer": "3: 60-90",
+   "cascades": 24365,
+   "af": 0.339,
+   "share_reaching_next_leg": 0.304
+  },
+  {
+   "carrier_type": "regional",
+   "buffer": "4: 90-120",
+   "cascades": 8275,
+   "af": 0.225,
+   "share_reaching_next_leg": 0.212
+  },
+  {
+   "carrier_type": "regional",
+   "buffer": "5: 120+",
+   "cascades": 19600,
+   "af": 0.094,
+   "share_reaching_next_leg": 0.127
+  },
+  {
+   "carrier_type": "regional",
+   "buffer": "last leg of the day",
+   "cascades": 72825,
+   "af": 0.0,
+   "share_reaching_next_leg": 0.0
+  }
+ ]
+}

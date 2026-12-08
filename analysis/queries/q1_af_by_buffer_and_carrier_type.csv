@@ -1,0 +1,19 @@
+carrier_type,buffer,cascades,af,share_reaching_next_leg
+low-cost,1: < 45 min,70875,0.629,0.502
+low-cost,2: 45-60,117742,0.397,0.346
+low-cost,3: 60-90,49734,0.214,0.19
+low-cost,4: 90-120,9382,0.11,0.087
+low-cost,5: 120+,26203,0.035,0.026
+low-cost,last leg of the day,121587,0.0,0.0
+mainline,1: < 45 min,14609,0.581,0.537
+mainline,2: 45-60,75069,0.538,0.511
+mainline,3: 60-90,144565,0.217,0.195
+mainline,4: 90-120,31088,0.115,0.098
+mainline,5: 120+,56912,0.049,0.051
+mainline,last leg of the day,224397,0.0,0.0
+regional,1: < 45 min,67532,0.701,0.652
+regional,2: 45-60,31595,0.485,0.426
+regional,3: 60-90,24365,0.339,0.304
+regional,4: 90-120,8275,0.225,0.212
+regional,5: 120+,19600,0.094,0.127
+regional,last leg of the day,72825,0.0,0.0

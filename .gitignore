@@ -1,0 +1,13 @@
+.venv/
+data/
+env.sh
+.env
+__pycache__/
+spark-warehouse/
+metastore_db/
+*.log
+checkin/node_modules/
+cloud/env.sh
+*.log
+*.pid
+.DS_Store

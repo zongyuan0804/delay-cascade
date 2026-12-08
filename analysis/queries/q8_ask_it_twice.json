@@ -1,0 +1,11 @@
+{
+ "query": "q8_ask_it_twice",
+ "seconds": 0.01,
+ "rows": 1,
+ "result": [
+  {
+   "departures": 27088,
+   "mean_inherited": 9.4402
+  }
+ ]
+}

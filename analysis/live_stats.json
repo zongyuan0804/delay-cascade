@@ -1,0 +1,76 @@
+{
+ "first_snapshot": "20261116T074215Z",
+ "last_snapshot": "20261117T002358Z",
+ "snapshots": 686,
+ "batches": 674,
+ "distinct_events": 22,
+ "airline_relevant_events": 19,
+ "ga_only_events": 3,
+ "events_by_type": {
+  "CLOSURE": 3,
+  "CLOSURE (GA-only)": 3,
+  "DEPARTURE_DELAY": 9,
+  "GDP": 2,
+  "GROUND_STOP": 5
+ },
+ "airports_seen": 13,
+ "windows": 188,
+ "top_events": [
+  {
+   "airport": "SFO",
+   "type": "GDP",
+   "reason": "low ceilings",
+   "max_delay_min": 324,
+   "n_snapshots": 280
+  },
+  {
+   "airport": "DCA",
+   "type": "DEPARTURE_DELAY",
+   "reason": "TM Initiatives:ESP:VOL",
+   "max_delay_min": 75,
+   "n_snapshots": 68
+  },
+  {
+   "airport": "SAN",
+   "type": "GDP",
+   "reason": "airport volume",
+   "max_delay_min": 72,
+   "n_snapshots": 63
+  },
+  {
+   "airport": "SAN",
+   "type": "DEPARTURE_DELAY",
+   "reason": "VOL:Volume",
+   "max_delay_min": 30,
+   "n_snapshots": 82
+  },
+  {
+   "airport": "LAS",
+   "type": "DEPARTURE_DELAY",
+   "reason": "WX:Wind",
+   "max_delay_min": 30,
+   "n_snapshots": 80
+  },
+  {
+   "airport": "LGA",
+   "type": "DEPARTURE_DELAY",
+   "reason": "WX:Wind",
+   "max_delay_min": 30,
+   "n_snapshots": 44
+  }
+ ],
+ "sample_status": {
+  "_id": "SNA",
+  "active": [
+   {
+    "type": "CLOSURE",
+    "reason": "!SNA 11/020 SNA AD AP CLSD DLY 0730-1415 2611150730-2611211415",
+    "airline_relevant": true,
+    "reopen_text": "Nov 21 at 14:15 UTC."
+   }
+  ],
+  "disrupted": true,
+  "updated_at": "2026-11-17 00:23:58"
+ },
+ "atlas_storage_mb": 4.51
+}

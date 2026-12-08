@@ -1,0 +1,14 @@
+{
+ "query": "q6_check_vs_bts_by_year",
+ "seconds": 0.04,
+ "rows": 1,
+ "result": [
+  {
+   "yr": 2025,
+   "legs_compared": 1171183,
+   "correlation": 0.843,
+   "minutes_ratio_ours_to_bts": 0.981,
+   "same_yes_no_call": 0.859
+  }
+ ]
+}

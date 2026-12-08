@@ -1,0 +1,41 @@
+{
+ "snapshot_utc": "20261116T075200Z",
+ "aircraft": 900,
+ "airborne": 744,
+ "airline_pattern": 664,
+ "mapped_to_bts_carrier": 472,
+ "mapped_share_of_airborne": 0.634,
+ "top_unmapped_prefixes": {
+  "VOI": 15,
+  "ABX": 13,
+  "ATN": 10,
+  "AMX": 8,
+  "ASI": 6,
+  "MXY": 5,
+  "CAL": 5,
+  "GTI": 5
+ },
+ "examples": [
+  [
+   "UAL2330",
+   "UA2330"
+  ],
+  [
+   "SWA2990",
+   "WN2990"
+  ],
+  [
+   "DAL2040",
+   "DL2040"
+  ],
+  [
+   "ASA1389",
+   "AS1389"
+  ],
+  [
+   "AAL2392",
+   "AA2392"
+  ]
+ ],
+ "credits_remaining": "395"
+}

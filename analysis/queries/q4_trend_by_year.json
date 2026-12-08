@@ -1,0 +1,17 @@
+{
+ "query": "q4_trend_by_year",
+ "seconds": 0.11,
+ "rows": 1,
+ "result": [
+  {
+   "yr": 2025,
+   "legs": 7001619,
+   "tail_coverage": 0.998,
+   "mean_sched_turn": 69.9,
+   "share_slack_under_15": 0.333,
+   "inherited_share_ours": 0.273,
+   "late_aircraft_share_bts": 0.392,
+   "af": 0.169
+  }
+ ]
+}
