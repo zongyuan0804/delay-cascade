@@ -1,107 +1,107 @@
 {
  "query": "q5_longest_cascades",
- "seconds": 0.06,
+ "seconds": 0.25,
  "rows": 10,
  "result": [
   {
-   "fl_date": "2025-12-17T00:00:00.000",
-   "carrier": "HA",
-   "tail": "N484HA",
-   "root_delay": 15.0,
-   "n_downstream": 8,
-   "downstream_min": 37.0,
-   "af": 2.47,
-   "chain": "HNL-OGG (15) > OGG-HNL (5) > HNL-LIH (15) > LIH-HNL (22) > HNL-ITO (13) > ITO-HNL (18) > HNL-OGG (27) > OGG-HNL (11) > HNL-OGG (2)"
+   "fl_date": "2013-06-09T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N75995",
+   "root_delay": 18.0,
+   "n_downstream": 15,
+   "downstream_min": 255.0,
+   "af": 14.17,
+   "chain": "OGG-HNL (18) > HNL-OGG (21) > OGG-HNL (30) > HNL-LIH (24) > LIH-HNL (22) > HNL-OGG (17) > OGG-HNL (29) > HNL-LIH (31) > LIH-HNL (32) > HNL-LIH (35) > LIH-HNL (24) > HNL-OGG (22) > OGG-HNL (30) > HNL-LIH (28) > LIH-HNL (15) > HNL-KOA (16)"
   },
   {
-   "fl_date": "2025-08-18T00:00:00.000",
+   "fl_date": "2013-06-06T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N75995",
+   "root_delay": 22.0,
+   "n_downstream": 14,
+   "downstream_min": 289.0,
+   "af": 13.14,
+   "chain": "HNL-OGG (22) > OGG-HNL (32) > HNL-LIH (23) > LIH-HNL (27) > HNL-OGG (27) > OGG-HNL (30) > HNL-LIH (30) > LIH-HNL (35) > HNL-LIH (28) > LIH-HNL (21) > HNL-KOA (20) > KOA-HNL (18) > HNL-OGG (25) > OGG-HNL (27) > HNL-OGG (35)"
+  },
+  {
+   "fl_date": "2009-06-19T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N77278",
+   "root_delay": 25.0,
+   "n_downstream": 14,
+   "downstream_min": 103.0,
+   "af": 4.12,
+   "chain": "HNL-KOA (25) > KOA-HNL (21) > HNL-OGG (18) > OGG-HNL (19) > HNL-LIH (14) > LIH-HNL (5) > HNL-KOA (3) > KOA-HNL (9) > HNL-KOA (15) > KOA-HNL (33) > HNL-OGG (51) > OGG-HNL (51) > HNL-KOA (47) > KOA-HNL (55) > HNL-KOA (50)"
+  },
+  {
+   "fl_date": "2010-02-21T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N77302",
+   "root_delay": 85.0,
+   "n_downstream": 13,
+   "downstream_min": 555.0,
+   "af": 6.53,
+   "chain": "LIH-HNL (85) > HNL-KOA (76) > KOA-HNL (75) > HNL-LIH (69) > LIH-HNL (70) > HNL-KOA (60) > KOA-HNL (65) > HNL-LIH (29) > LIH-HNL (30) > HNL-KOA (26) > KOA-HNL (22) > HNL-OGG (16) > OGG-HNL (16) > HNL-LIH (8)"
+  },
+  {
+   "fl_date": "2006-05-01T00:00:00.000",
    "carrier": "OO",
-   "tail": "N316SY",
-   "root_delay": 562.0,
-   "n_downstream": 7,
-   "downstream_min": 1448.0,
-   "af": 2.58,
-   "chain": "MSP-GFK (562) > GFK-MSP (218) > MSP-MDW (205) > MDW-DTW (254) > DTW-MEM (241) > MEM-DTW (248) > DTW-MDW (222) > MDW-MSP (214)"
-  },
-  {
-   "fl_date": "2025-02-22T00:00:00.000",
-   "carrier": "WN",
-   "tail": "N465WN",
-   "root_delay": 111.0,
-   "n_downstream": 7,
-   "downstream_min": 532.0,
-   "af": 4.79,
-   "chain": "SJC-LGB (111) > LGB-SJC (125) > SJC-BUR (108) > BUR-SMF (89) > SMF-BUR (84) > BUR-RNO (56) > RNO-SAN (42) > SAN-SMF (64)"
-  },
-  {
-   "fl_date": "2025-06-08T00:00:00.000",
-   "carrier": "OO",
-   "tail": "N958SW",
-   "root_delay": 151.0,
-   "n_downstream": 7,
-   "downstream_min": 446.0,
-   "af": 2.95,
-   "chain": "SGU-DEN (151) > DEN-LBL (100) > LBL-DEN (58) > DEN-RKS (83) > RKS-DEN (73) > DEN-PRC (82) > PRC-LAX (57) > LAX-PRC (59)"
-  },
-  {
-   "fl_date": "2025-04-19T00:00:00.000",
-   "carrier": "WN",
-   "tail": "N7869A",
-   "root_delay": 82.0,
-   "n_downstream": 7,
+   "tail": "N580SW",
+   "root_delay": 57.0,
+   "n_downstream": 13,
    "downstream_min": 375.0,
-   "af": 4.57,
-   "chain": "SAT-DAL (82) > DAL-ELP (86) > ELP-LGB (92) > LGB-PHX (77) > PHX-SMF (48) > SMF-SAN (47) > SAN-LAS (34) > LAS-SNA (5)"
+   "af": 6.58,
+   "chain": "LAX-SBP (57) > SBP-LAX (61) > LAX-ONT (45) > ONT-LAX (45) > LAX-SBA (28) > SBA-LAX (35) > LAX-YUM (26) > YUM-IPL (34) > IPL-LAX (47) > LAX-ONT (33) > ONT-LAX (31) > LAX-SAN (14) > SAN-LAX (16) > LAX-CLD (29)"
   },
   {
-   "fl_date": "2025-08-10T00:00:00.000",
-   "carrier": "DL",
-   "tail": "N966AT",
-   "root_delay": 89.0,
-   "n_downstream": 7,
-   "downstream_min": 364.0,
-   "af": 4.09,
-   "chain": "AGS-ATL (89) > ATL-DAY (76) > DAY-ATL (66) > ATL-HSV (71) > HSV-ATL (62) > ATL-CLT (44) > CLT-MSP (36) > MSP-MCI (14)"
+   "fl_date": "2008-10-13T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N77302",
+   "root_delay": 15.0,
+   "n_downstream": 13,
+   "downstream_min": 39.0,
+   "af": 2.6,
+   "chain": "HNL-ITO (15) > ITO-KOA (3) > KOA-HNL (7) > HNL-ITO (15) > ITO-HNL (16) > HNL-ITO (18) > ITO-HNL (12) > HNL-OGG (16) > OGG-HNL (25) > HNL-OGG (22) > OGG-HNL (23) > HNL-LIH (15) > LIH-HNL (16) > HNL-OGG (9)"
   },
   {
-   "fl_date": "2025-04-21T00:00:00.000",
-   "carrier": "WN",
-   "tail": "N465WN",
-   "root_delay": 52.0,
-   "n_downstream": 7,
-   "downstream_min": 330.0,
-   "af": 6.35,
-   "chain": "MDW-BNA (52) > BNA-CMH (56) > CMH-BNA (53) > BNA-MEM (51) > MEM-BNA (54) > BNA-CLT (68) > CLT-MDW (66) > MDW-BHM (22)"
+   "fl_date": "2009-06-04T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N77278",
+   "root_delay": 135.0,
+   "n_downstream": 12,
+   "downstream_min": 1405.0,
+   "af": 10.41,
+   "chain": "ITO-HNL (135) > HNL-LIH (133) > LIH-HNL (129) > HNL-OGG (117) > OGG-HNL (118) > HNL-LIH (119) > LIH-HNL (118) > HNL-LIH (117) > LIH-HNL (114) > HNL-KOA (111) > KOA-HNL (117) > HNL-ITO (113) > ITO-HNL (119)"
   },
   {
-   "fl_date": "2025-11-23T00:00:00.000",
-   "carrier": "WN",
-   "tail": "N7736A",
-   "root_delay": 68.0,
-   "n_downstream": 7,
-   "downstream_min": 327.0,
-   "af": 4.81,
-   "chain": "BUR-PHX (68) > PHX-SNA (63) > SNA-SJC (50) > SJC-LGB (57) > LGB-SMF (60) > SMF-BUR (55) > BUR-LAS (32) > LAS-ABQ (35)"
+   "fl_date": "2008-12-22T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N77278",
+   "root_delay": 145.0,
+   "n_downstream": 12,
+   "downstream_min": 699.0,
+   "af": 4.82,
+   "chain": "HNL-OGG (145) > OGG-HNL (144) > HNL-ITO (144) > ITO-HNL (146) > HNL-OGG (149) > OGG-HNL (24) > HNL-LIH (15) > LIH-HNL (14) > HNL-KOA (14) > KOA-HNL (20) > HNL-KOA (29) > KOA-HNL (40) > HNL-KOA (37)"
   },
   {
-   "fl_date": "2025-02-21T00:00:00.000",
-   "carrier": "WN",
-   "tail": "N7811F",
-   "root_delay": 87.0,
-   "n_downstream": 7,
-   "downstream_min": 260.0,
-   "af": 2.99,
-   "chain": "CMH-BNA (87) > BNA-STL (67) > STL-JAX (48) > JAX-HOU (39) > HOU-MSY (34) > MSY-SAT (30) > SAT-ELP (33) > ELP-SAT (12)"
+   "fl_date": "2007-05-19T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N655BR",
+   "root_delay": 182.0,
+   "n_downstream": 12,
+   "downstream_min": 542.0,
+   "af": 2.98,
+   "chain": "KOA-HNL (182) > HNL-ITO (58) > ITO-HNL (61) > HNL-KOA (68) > KOA-HNL (64) > HNL-KOA (51) > KOA-HNL (60) > HNL-LIH (55) > LIH-HNL (49) > HNL-KOA (35) > KOA-HNL (33) > HNL-LIH (27) > LIH-HNL (13)"
   },
   {
-   "fl_date": "2025-12-02T00:00:00.000",
-   "carrier": "OH",
-   "tail": "N719PS",
-   "root_delay": 38.0,
-   "n_downstream": 7,
-   "downstream_min": 258.0,
-   "af": 6.79,
-   "chain": "CVG-DCA (38) > DCA-HPN (52) > HPN-DCA (48) > DCA-HPN (39) > HPN-DCA (56) > DCA-ILM (52) > ILM-DCA (61) > DCA-GRR (30)"
+   "fl_date": "2009-01-01T00:00:00.000",
+   "carrier": "YV",
+   "tail": "N37342",
+   "root_delay": 45.0,
+   "n_downstream": 12,
+   "downstream_min": 354.0,
+   "af": 7.87,
+   "chain": "HNL-LIH (45) > LIH-HNL (32) > HNL-KOA (33) > KOA-HNL (29) > HNL-KOA (30) > KOA-HNL (40) > HNL-KOA (43) > KOA-HNL (50) > HNL-OGG (45) > OGG-HNL (40) > HNL-KOA (36) > KOA-HNL (31) > HNL-KOA (35)"
   }
  ]
 }

@@ -1,0 +1,15 @@
+{
+ "months": 468,
+ "rows_total": 236188991,
+ "prezip_months": 348,
+ "prezip_rows": 183494601,
+ "prezip_zip_gb": 8.33,
+ "prezip_csv_gb": 82.1,
+ "rows_1990s": 52694390,
+ "dataverse_bz2_gb": 0.64,
+ "csv_gb_published": 105.7,
+ "csv_note": "1990s CSV estimated at the PREZIP bytes per row",
+ "bronze_parquet_gb": 2.94,
+ "weather_files": 1193,
+ "weather_gb": 1.11
+}

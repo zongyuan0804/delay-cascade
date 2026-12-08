@@ -11,7 +11,7 @@ snaps = sorted(glob.glob(os.path.join(ROOT, "data/landing/faa/*.json")))
 ev = list(db.nas_events.find({}, {"_id": 0}))
 types = {}
 for e in ev:
-    k = e["type"] + ("" if e.get("airline_relevant", True) else " (GA-only)")
+    k = e["type"] + ("" if e.get("airline_relevant", True) else " (not airline-relevant)")
     types[k] = types.get(k, 0) + 1
 relevant = [e for e in ev if e.get("airline_relevant", True)]
 top = sorted(relevant, key=lambda e: (e.get("max_delay_min") or 0, e.get("n_snapshots", 0)), reverse=True)[:6]

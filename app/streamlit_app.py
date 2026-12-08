@@ -57,7 +57,7 @@ with live:
             risk = pd.DataFrame(list(db.flight_risk.find().sort("p_inherit", -1).limit(50)))
             run = db.scoring_runs.find_one(sort=[("at", -1)])
         except Exception as e:
-            st.warning(f"Atlas not reachable: {e}")
+            st.warning(f"Atlas not reachable ({type(e).__name__}). Check that this IP is on the Atlas Network Access list.")
     else:
         st.info("Set MDB_URI (source env.sh) to see live data.")
     disrupted = {k: v for k, v in status.items() if v.get("disrupted")}
@@ -66,7 +66,11 @@ with live:
     c2.metric("Flights scored (next 3 h)", run["flights_considered"] if run else 0)
     c3.metric("…with a live FAA signal", run["with_live_signal"] if run else 0)
     upd = max((v.get("updated_at") for v in status.values() if v.get("updated_at")), default=None)
-    c4.metric("Feed updated (UTC)", upd.strftime("%H:%M") if upd else "n/a")
+    c4.metric("Feed updated (UTC)", upd.strftime("%b %d %H:%M") if upd else "n/a")
+    if upd and dt.datetime.utcnow() - upd > dt.timedelta(minutes=15):
+        st.warning(f"The FAA feed is stale (last update {upd:%b %d %H:%M} UTC): start stream/faa_poller.py and stream/faa_stream.py.")
+    if run:
+        st.caption(f"Flight risk scored at {run['at']:%b %d %H:%M} UTC.")
 
     if not hubs.empty:
         h = hubs.copy()
@@ -86,7 +90,7 @@ with live:
     a, b = st.columns([1, 1.4])
     with a:
         st.subheader("FAA programs now")
-        rows = [dict(airport=k, type=p["type"], reason=p.get("reason", "")[:60],
+        rows = [dict(airport=k, type=p["type"], reason=(p.get("reason") or "")[:60],
                      delay=p.get("avg_delay_min") or p.get("max_delay_min"))
                 for k, v in disrupted.items() for p in v.get("active", []) if p.get("airline_relevant")]
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
@@ -142,7 +146,7 @@ with planner:
         cut = c3.slider("Apply to turns shorter than (min)", 30, 120, 60, 15)
         r = duck().sql(f"""
           select carrier, count(*) turns, sum(inherited) inherited_now,
-                 sum(least(greatest(dep_delay,0), greatest(coalesce(prev_arr_delay,0) - (slack + {add}), 0))) inherited_after
+                 sum(least(greatest(dep_delay,0), greatest(coalesce(prev_arr_delay,0) - greatest(sched_turn + {add} - mtt, 0), 0))) inherited_after
           from leg where linked and not cancelled and origin = '{hub}' and sched_turn < {cut}
             and fl_date >= date '2025-01-01' and fl_date < date '2026-01-01'
           group by 1 having count(*) >= 300 order by turns desc""").df()

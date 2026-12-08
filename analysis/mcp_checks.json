@@ -1,0 +1,197 @@
+{
+ "at": "2026-12-08 10:25:42.529516+00:00",
+ "checks": {
+  "1. Which airports have airline-relevant FAA programs right now?": {
+   "collection": "airport_status",
+   "pipeline": [
+    {
+     "$match": {
+      "disrupted": true
+     }
+    },
+    {
+     "$unwind": "$active"
+    },
+    {
+     "$match": {
+      "active.airline_relevant": true
+     }
+    },
+    {
+     "$group": {
+      "_id": "$_id",
+      "programs": {
+       "$addToSet": "$active.type"
+      },
+      "updated_at": {
+       "$max": "$updated_at"
+      }
+     }
+    },
+    {
+     "$sort": {
+      "_id": 1
+     }
+    }
+   ],
+   "result": []
+  },
+  "2. Which 5 flights in the next 3 hours are most likely to inherit a delay, and why?": {
+   "collection": "flight_risk",
+   "pipeline": [
+    {
+     "$sort": {
+      "p_inherit": -1
+     }
+    },
+    {
+     "$limit": 5
+    },
+    {
+     "$project": {
+      "_id": 1,
+      "dep_local": 1,
+      "p_inherit": 1,
+      "drivers": 1
+     }
+    }
+   ],
+   "result": [
+    {
+     "_id": "AA1164-DCA",
+     "dep_local": "08:20",
+     "p_inherit": 0.057,
+     "drivers": [
+      "tight turn: 7 min of slack"
+     ]
+    },
+    {
+     "_id": "AA2916-DCA",
+     "dep_local": "08:20",
+     "p_inherit": 0.057,
+     "drivers": [
+      "tight turn: 7 min of slack"
+     ]
+    },
+    {
+     "_id": "YX4666-BOS",
+     "dep_local": "08:15",
+     "p_inherit": 0.051,
+     "drivers": [
+      "tight turn: 9 min of slack"
+     ]
+    },
+    {
+     "_id": "B6768-PSE",
+     "dep_local": "08:55",
+     "p_inherit": 0.051,
+     "drivers": [
+      "tight turn: 11 min of slack"
+     ]
+    },
+    {
+     "_id": "B6905-JFK",
+     "dep_local": "08:10",
+     "p_inherit": 0.05,
+     "drivers": []
+    }
+   ]
+  },
+  "3. Which hub gains most from 10 more minutes on short turns?": {
+   "collection": "hub_profile",
+   "pipeline": [
+    {
+     "$sort": {
+      "buffer_roi": -1
+     }
+    },
+    {
+     "$limit": 5
+    },
+    {
+     "$project": {
+      "buffer_roi": 1,
+      "median_turn": 1,
+      "af": 1
+     }
+    }
+   ],
+   "result": [
+    {
+     "_id": "SAN",
+     "af": 0.1696,
+     "median_turn": 51.0,
+     "buffer_roi": 0.2078
+    },
+    {
+     "_id": "FLL",
+     "af": 0.116,
+     "median_turn": 65.0,
+     "buffer_roi": 0.1989
+    },
+    {
+     "_id": "AUS",
+     "af": 0.158,
+     "median_turn": 49.0,
+     "buffer_roi": 0.1939
+    },
+    {
+     "_id": "EWR",
+     "af": 0.0997,
+     "median_turn": 69.0,
+     "buffer_roi": 0.1885
+    },
+    {
+     "_id": "IAH",
+     "af": 0.1144,
+     "median_turn": 70.0,
+     "buffer_roi": 0.186
+    }
+   ]
+  },
+  "4. Disrupted hubs now vs their history": {
+   "collection": "airport_status",
+   "pipeline": [
+    {
+     "$match": {
+      "disrupted": true
+     }
+    },
+    {
+     "$lookup": {
+      "from": "hub_profile",
+      "localField": "_id",
+      "foreignField": "_id",
+      "as": "h"
+     }
+    },
+    {
+     "$unwind": "$h"
+    },
+    {
+     "$project": {
+      "programs": {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$active",
+          "cond": "$$this.airline_relevant"
+         }
+        },
+        "in": "$$this.type"
+       }
+      },
+      "af": "$h.af",
+      "median_turn": "$h.median_turn"
+     }
+    },
+    {
+     "$sort": {
+      "af": -1
+     }
+    }
+   ],
+   "result": []
+  }
+ }
+}

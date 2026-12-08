@@ -1,7 +1,7 @@
 {
  "first_snapshot": "20261116T074215Z",
- "last_snapshot": "20261117T002358Z",
- "snapshots": 686,
+ "last_snapshot": "20261208T095103Z",
+ "snapshots": 848,
  "batches": 674,
  "distinct_events": 22,
  "airline_relevant_events": 19,
@@ -72,5 +72,5 @@
   "disrupted": true,
   "updated_at": "2026-11-17 00:23:58"
  },
- "atlas_storage_mb": 4.51
+ "atlas_storage_mb": 4.55
 }

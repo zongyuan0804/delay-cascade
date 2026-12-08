@@ -1,55 +1,47 @@
 {
  "query": "q7_buffer_roi",
- "seconds": 0.08,
+ "seconds": 0.12,
  "rows": 25,
  "result": [
-  {
-   "origin": "ATL",
-   "carrier": "F9",
-   "turns_under_60": 2340,
-   "minutes_saved": 7562.0,
-   "minutes_saved_per_buffer_minute": 0.323,
-   "share_of_inherited_removed": 0.182
-  },
   {
    "origin": "SFO",
    "carrier": "WN",
    "turns_under_60": 5527,
-   "minutes_saved": 17228.0,
-   "minutes_saved_per_buffer_minute": 0.312,
+   "minutes_saved": 17202.0,
+   "minutes_saved_per_buffer_minute": 0.311,
    "share_of_inherited_removed": 0.242
   },
   {
    "origin": "ASE",
    "carrier": "OO",
    "turns_under_60": 4217,
-   "minutes_saved": 11813.0,
-   "minutes_saved_per_buffer_minute": 0.28,
-   "share_of_inherited_removed": 0.152
+   "minutes_saved": 11784.0,
+   "minutes_saved_per_buffer_minute": 0.279,
+   "share_of_inherited_removed": 0.151
   },
   {
    "origin": "IAH",
    "carrier": "AA",
    "turns_under_60": 3284,
-   "minutes_saved": 8888.0,
-   "minutes_saved_per_buffer_minute": 0.271,
+   "minutes_saved": 8875.0,
+   "minutes_saved_per_buffer_minute": 0.27,
    "share_of_inherited_removed": 0.162
+  },
+  {
+   "origin": "ATL",
+   "carrier": "F9",
+   "turns_under_60": 2340,
+   "minutes_saved": 6135.0,
+   "minutes_saved_per_buffer_minute": 0.262,
+   "share_of_inherited_removed": 0.147
   },
   {
    "origin": "BOS",
    "carrier": "WN",
    "turns_under_60": 4437,
-   "minutes_saved": 11581.0,
+   "minutes_saved": 11561.0,
    "minutes_saved_per_buffer_minute": 0.261,
-   "share_of_inherited_removed": 0.19
-  },
-  {
-   "origin": "EWR",
-   "carrier": "AA",
-   "turns_under_60": 2083,
-   "minutes_saved": 5356.0,
-   "minutes_saved_per_buffer_minute": 0.257,
-   "share_of_inherited_removed": 0.161
+   "share_of_inherited_removed": 0.189
   },
   {
    "origin": "ATL",
@@ -63,9 +55,17 @@
    "origin": "CLT",
    "carrier": "WN",
    "turns_under_60": 2288,
-   "minutes_saved": 5866.0,
+   "minutes_saved": 5856.0,
    "minutes_saved_per_buffer_minute": 0.256,
    "share_of_inherited_removed": 0.253
+  },
+  {
+   "origin": "EWR",
+   "carrier": "AA",
+   "turns_under_60": 2083,
+   "minutes_saved": 5291.0,
+   "minutes_saved_per_buffer_minute": 0.254,
+   "share_of_inherited_removed": 0.159
   },
   {
    "origin": "ATL",
@@ -76,60 +76,44 @@
    "share_of_inherited_removed": 0.186
   },
   {
+   "origin": "BNA",
+   "carrier": "AA",
+   "turns_under_60": 4080,
+   "minutes_saved": 10101.0,
+   "minutes_saved_per_buffer_minute": 0.248,
+   "share_of_inherited_removed": 0.168
+  },
+  {
    "origin": "SEA",
    "carrier": "WN",
    "turns_under_60": 5080,
-   "minutes_saved": 12634.0,
-   "minutes_saved_per_buffer_minute": 0.249,
-   "share_of_inherited_removed": 0.282
+   "minutes_saved": 12569.0,
+   "minutes_saved_per_buffer_minute": 0.247,
+   "share_of_inherited_removed": 0.28
   },
   {
    "origin": "PBI",
    "carrier": "B6",
    "turns_under_60": 3593,
-   "minutes_saved": 8940.0,
-   "minutes_saved_per_buffer_minute": 0.249,
-   "share_of_inherited_removed": 0.183
-  },
-  {
-   "origin": "BNA",
-   "carrier": "AA",
-   "turns_under_60": 4080,
-   "minutes_saved": 10119.0,
-   "minutes_saved_per_buffer_minute": 0.248,
-   "share_of_inherited_removed": 0.169
-  },
-  {
-   "origin": "SFB",
-   "carrier": "G4",
-   "turns_under_60": 5688,
-   "minutes_saved": 13974.0,
-   "minutes_saved_per_buffer_minute": 0.246,
-   "share_of_inherited_removed": 0.207
+   "minutes_saved": 8781.0,
+   "minutes_saved_per_buffer_minute": 0.244,
+   "share_of_inherited_removed": 0.18
   },
   {
    "origin": "PIE",
    "carrier": "G4",
    "turns_under_60": 4948,
-   "minutes_saved": 12135.0,
-   "minutes_saved_per_buffer_minute": 0.245,
-   "share_of_inherited_removed": 0.219
+   "minutes_saved": 11997.0,
+   "minutes_saved_per_buffer_minute": 0.242,
+   "share_of_inherited_removed": 0.216
   },
   {
-   "origin": "ORD",
-   "carrier": "DL",
-   "turns_under_60": 3260,
-   "minutes_saved": 7910.0,
-   "minutes_saved_per_buffer_minute": 0.243,
-   "share_of_inherited_removed": 0.161
-  },
-  {
-   "origin": "SAN",
-   "carrier": "WN",
-   "turns_under_60": 26080,
-   "minutes_saved": 63312.0,
-   "minutes_saved_per_buffer_minute": 0.243,
-   "share_of_inherited_removed": 0.257
+   "origin": "SFB",
+   "carrier": "G4",
+   "turns_under_60": 5688,
+   "minutes_saved": 13760.0,
+   "minutes_saved_per_buffer_minute": 0.242,
+   "share_of_inherited_removed": 0.204
   },
   {
    "origin": "MCI",
@@ -143,9 +127,25 @@
    "origin": "TYS",
    "carrier": "G4",
    "turns_under_60": 2113,
-   "minutes_saved": 5075.0,
+   "minutes_saved": 5064.0,
    "minutes_saved_per_buffer_minute": 0.24,
-   "share_of_inherited_removed": 0.188
+   "share_of_inherited_removed": 0.187
+  },
+  {
+   "origin": "ORD",
+   "carrier": "DL",
+   "turns_under_60": 3260,
+   "minutes_saved": 7815.0,
+   "minutes_saved_per_buffer_minute": 0.24,
+   "share_of_inherited_removed": 0.159
+  },
+  {
+   "origin": "SAN",
+   "carrier": "WN",
+   "turns_under_60": 26080,
+   "minutes_saved": 62378.0,
+   "minutes_saved_per_buffer_minute": 0.239,
+   "share_of_inherited_removed": 0.253
   },
   {
    "origin": "SGF",
@@ -156,14 +156,6 @@
    "share_of_inherited_removed": 0.246
   },
   {
-   "origin": "SFO",
-   "carrier": "DL",
-   "turns_under_60": 2625,
-   "minutes_saved": 6256.0,
-   "minutes_saved_per_buffer_minute": 0.238,
-   "share_of_inherited_removed": 0.185
-  },
-  {
    "origin": "MSY",
    "carrier": "AA",
    "turns_under_60": 4435,
@@ -172,26 +164,18 @@
    "share_of_inherited_removed": 0.173
   },
   {
-   "origin": "BOS",
-   "carrier": "AA",
-   "turns_under_60": 6552,
-   "minutes_saved": 15246.0,
-   "minutes_saved_per_buffer_minute": 0.233,
-   "share_of_inherited_removed": 0.179
-  },
-  {
-   "origin": "DCA",
-   "carrier": "B6",
-   "turns_under_60": 3369,
-   "minutes_saved": 7866.0,
-   "minutes_saved_per_buffer_minute": 0.233,
-   "share_of_inherited_removed": 0.162
+   "origin": "SFO",
+   "carrier": "DL",
+   "turns_under_60": 2625,
+   "minutes_saved": 6156.0,
+   "minutes_saved_per_buffer_minute": 0.235,
+   "share_of_inherited_removed": 0.182
   },
   {
    "origin": "DAY",
    "carrier": "OH",
    "turns_under_60": 2152,
-   "minutes_saved": 5012.0,
+   "minutes_saved": 5008.0,
    "minutes_saved_per_buffer_minute": 0.233,
    "share_of_inherited_removed": 0.159
   },
@@ -202,6 +186,22 @@
    "minutes_saved": 10066.0,
    "minutes_saved_per_buffer_minute": 0.232,
    "share_of_inherited_removed": 0.172
+  },
+  {
+   "origin": "BOS",
+   "carrier": "AA",
+   "turns_under_60": 6552,
+   "minutes_saved": 15140.0,
+   "minutes_saved_per_buffer_minute": 0.231,
+   "share_of_inherited_removed": 0.178
+  },
+  {
+   "origin": "RSW",
+   "carrier": "AA",
+   "turns_under_60": 3899,
+   "minutes_saved": 8960.0,
+   "minutes_saved_per_buffer_minute": 0.23,
+   "share_of_inherited_removed": 0.181
   }
  ]
 }

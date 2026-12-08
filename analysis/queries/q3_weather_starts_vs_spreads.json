@@ -1,119 +1,127 @@
 {
  "query": "q3_weather_starts_vs_spreads",
- "seconds": 0.16,
- "rows": 14,
+ "seconds": 5.43,
+ "rows": 15,
  "result": [
   {
    "wx_class": "no significant weather",
    "season": "spring/fall",
-   "departures": 2065497,
-   "share_starting_a_delay": 0.163,
-   "mean_root_delay_min": 58.1,
-   "af_of_those_delays": 0.182
+   "departures": 56109354,
+   "share_starting_a_delay": 0.131,
+   "mean_root_delay_min": 47.7,
+   "af_of_those_delays": 0.2
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
    "season": "spring/fall",
-   "departures": 100280,
-   "share_starting_a_delay": 0.208,
-   "mean_root_delay_min": 66.7,
-   "af_of_those_delays": 0.193
-  },
-  {
-   "wx_class": "strong gusts",
-   "season": "spring/fall",
-   "departures": 54824,
-   "share_starting_a_delay": 0.219,
-   "mean_root_delay_min": 61.2,
-   "af_of_those_delays": 0.219
-  },
-  {
-   "wx_class": "thunderstorm",
-   "season": "spring/fall",
-   "departures": 23950,
-   "share_starting_a_delay": 0.507,
-   "mean_root_delay_min": 90.6,
-   "af_of_those_delays": 0.192
-  },
-  {
-   "wx_class": "snow/ice",
-   "season": "spring/fall",
-   "departures": 10876,
-   "share_starting_a_delay": 0.301,
-   "mean_root_delay_min": 73.9,
+   "departures": 3629164,
+   "share_starting_a_delay": 0.183,
+   "mean_root_delay_min": 49.7,
    "af_of_those_delays": 0.23
   },
   {
+   "wx_class": "strong gusts",
+   "season": "spring/fall",
+   "departures": 790095,
+   "share_starting_a_delay": 0.201,
+   "mean_root_delay_min": 51.2,
+   "af_of_those_delays": 0.237
+  },
+  {
+   "wx_class": "thunderstorm",
+   "season": "spring/fall",
+   "departures": 516684,
+   "share_starting_a_delay": 0.424,
+   "mean_root_delay_min": 75.4,
+   "af_of_those_delays": 0.207
+  },
+  {
+   "wx_class": "snow/ice",
+   "season": "spring/fall",
+   "departures": 472458,
+   "share_starting_a_delay": 0.295,
+   "mean_root_delay_min": 56.3,
+   "af_of_those_delays": 0.239
+  },
+  {
    "wx_class": "no significant weather",
    "season": "summer",
-   "departures": 1080629,
-   "share_starting_a_delay": 0.231,
-   "mean_root_delay_min": 62.6,
-   "af_of_those_delays": 0.162
+   "departures": 30105215,
+   "share_starting_a_delay": 0.183,
+   "mean_root_delay_min": 51.0,
+   "af_of_those_delays": 0.186
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
    "season": "summer",
-   "departures": 43523,
+   "departures": 1288313,
    "share_starting_a_delay": 0.187,
-   "mean_root_delay_min": 61.9,
-   "af_of_those_delays": 0.201
+   "mean_root_delay_min": 52.3,
+   "af_of_those_delays": 0.206
   },
   {
    "wx_class": "thunderstorm",
    "season": "summer",
-   "departures": 33092,
-   "share_starting_a_delay": 0.541,
-   "mean_root_delay_min": 94.7,
-   "af_of_those_delays": 0.168
+   "departures": 827397,
+   "share_starting_a_delay": 0.462,
+   "mean_root_delay_min": 75.1,
+   "af_of_those_delays": 0.197
   },
   {
    "wx_class": "strong gusts",
    "season": "summer",
-   "departures": 7224,
-   "share_starting_a_delay": 0.284,
-   "mean_root_delay_min": 72.7,
-   "af_of_those_delays": 0.148
+   "departures": 125611,
+   "share_starting_a_delay": 0.243,
+   "mean_root_delay_min": 56.1,
+   "af_of_those_delays": 0.211
+  },
+  {
+   "wx_class": "snow/ice",
+   "season": "summer",
+   "departures": 322,
+   "share_starting_a_delay": 0.311,
+   "mean_root_delay_min": 47.4,
+   "af_of_those_delays": 0.065
   },
   {
    "wx_class": "no significant weather",
    "season": "winter",
-   "departures": 888110,
-   "share_starting_a_delay": 0.179,
-   "mean_root_delay_min": 57.0,
-   "af_of_those_delays": 0.173
+   "departures": 25327531,
+   "share_starting_a_delay": 0.157,
+   "mean_root_delay_min": 46.8,
+   "af_of_those_delays": 0.191
   },
   {
    "wx_class": "low ceiling/vis (IFR)",
    "season": "winter",
-   "departures": 74999,
-   "share_starting_a_delay": 0.225,
-   "mean_root_delay_min": 66.1,
-   "af_of_those_delays": 0.214
+   "departures": 2428934,
+   "share_starting_a_delay": 0.22,
+   "mean_root_delay_min": 49.9,
+   "af_of_those_delays": 0.226
   },
   {
    "wx_class": "snow/ice",
    "season": "winter",
-   "departures": 40798,
-   "share_starting_a_delay": 0.328,
-   "mean_root_delay_min": 76.7,
-   "af_of_those_delays": 0.208
+   "departures": 1112767,
+   "share_starting_a_delay": 0.332,
+   "mean_root_delay_min": 58.1,
+   "af_of_those_delays": 0.213
   },
   {
    "wx_class": "strong gusts",
    "season": "winter",
-   "departures": 30207,
-   "share_starting_a_delay": 0.249,
-   "mean_root_delay_min": 62.0,
-   "af_of_those_delays": 0.172
+   "departures": 384287,
+   "share_starting_a_delay": 0.235,
+   "mean_root_delay_min": 52.3,
+   "af_of_those_delays": 0.21
   },
   {
    "wx_class": "thunderstorm",
    "season": "winter",
-   "departures": 1198,
-   "share_starting_a_delay": 0.572,
-   "mean_root_delay_min": 86.4,
-   "af_of_those_delays": 0.111
+   "departures": 65675,
+   "share_starting_a_delay": 0.442,
+   "mean_root_delay_min": 70.8,
+   "af_of_those_delays": 0.218
   }
  ]
 }

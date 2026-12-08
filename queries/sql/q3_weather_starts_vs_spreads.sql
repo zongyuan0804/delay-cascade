@@ -1,4 +1,4 @@
--- Q3. How much is weather? Join every hub departure to the origin's weather in its scheduled UTC hour.
+-- Q3. How much is weather? Join every hub departure (1995 on, when rotations exist) to the origin's weather in its scheduled UTC hour.
 -- "starts": share of departures that become a root delay; "spreads": AF of the roots that did start.
 with x as (
   select l.leg_id, l.own, l.is_root, w.wx_class,
@@ -6,7 +6,7 @@ with x as (
               else 'spring/fall' end as season
   from leg l
   join wx w on w.iata = l.origin and w.hour_utc = date_trunc('hour', l.crs_dep_utc)
-  where not l.cancelled and l.dep_delay is not null)
+  where not l.cancelled and l.dep_delay is not null and l.fl_date >= date '1995-01-01')
 select x.wx_class, x.season,
        count(*)                                        as departures,
        round(avg(x.is_root::int), 3)                   as share_starting_a_delay,

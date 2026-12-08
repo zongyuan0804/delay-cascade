@@ -26,10 +26,10 @@ _cache = {}
 
 def _wx_from_reason(text):
     t = (text or "").upper()
-    if re.search(r"THUNDER|TSTM|\bTS\b", t): return "thunderstorm"
-    if re.search(r"SNOW|ICE|DEICING|FREEZ", t): return "snow/ice"
-    if re.search(r"CEILING|VISIB|FOG|LOW CIG", t): return "low ceiling/vis (IFR)"
-    if re.search(r"WIND", t): return "strong gusts"
+    if re.search(r"\bTHUNDER|\bTSTMS?\b|\bTS\b", t): return "thunderstorm"
+    if re.search(r"\bSNOW|\bICE\b|\bICING\b|\bDEICING\b|\bFREEZ", t): return "snow/ice"
+    if re.search(r"\bCEILINGS?\b|\bVISIB|\bFOG\b|\bLOW CIG", t): return "low ceiling/vis (IFR)"
+    if re.search(r"\bWINDS?\b", t): return "strong gusts"
     return None
 
 
@@ -63,12 +63,14 @@ def score(spark, db, hours=3, now=None, top=300):
     rows = []
     for tz, g in sched.groupby("origin_tz"):
         loc = now.astimezone(ZoneInfo(tz))
-        wd = (loc.isoweekday() % 7) + 1  # schedule weekday is DuckDB style (Sunday = 0); the model was trained on Spark style (Sunday = 1)
-        g = g[g.weekday == loc.isoweekday() % 7]
-        hhmm_now, hhmm_end = loc.strftime("%H:%M"), (loc + dt.timedelta(hours=hours)).strftime("%H:%M")
-        g = g[(g.dep_hhmm >= hhmm_now) & (g.dep_hhmm < hhmm_end)] if hhmm_end > hhmm_now else \
-            g[(g.dep_hhmm >= hhmm_now) | (g.dep_hhmm < hhmm_end)]
-        rows.append(g.assign(spark_weekday=wd, month=loc.month))
+        end = loc + dt.timedelta(hours=hours)
+        # a window past local midnight takes the rest of today, then the start of tomorrow (its own weekday and month)
+        for day, lo, hi in ((loc, loc.strftime("%H:%M"), end.strftime("%H:%M") if end.date() == loc.date() else "24:00"),
+                            (end, "00:00", end.strftime("%H:%M") if end.date() != loc.date() else "00:00")):
+            # schedule weekday is DuckDB style (Sunday = 0); the model was trained on Spark style (Sunday = 1)
+            d = g[(g.weekday == day.isoweekday() % 7) & (g.dep_hhmm >= lo) & (g.dep_hhmm < hi)]
+            if len(d):
+                rows.append(d.assign(spark_weekday=(day.isoweekday() % 7) + 1, month=day.month))
     f = pd.concat(rows) if rows else sched.head(0)
     if f.empty:
         return 0
@@ -83,7 +85,9 @@ def score(spark, db, hours=3, now=None, top=300):
         for p in status.get(r.inbound_from, []) if r.inbound_from else []:
             m, label = _program_delay(p, "inbound")
             if label and m: why.append(f"{label} at {r.inbound_from}, where the aircraft comes from (~{int(m)} min)"); best = max(best, m)
-        w = next((_wx_from_reason(p.get("reason")) for p in status.get(r.origin, []) if _wx_from_reason(p.get("reason"))), None)
+        # the model only saw weather classes at the weather hubs; elsewhere it was always "unknown (not a hub)"
+        w = next((x for p in status.get(r.origin, []) if p.get("airline_relevant", True)
+                  for x in [_wx_from_reason(p.get("reason"))] if x), None) if r.origin in hubs else None
         if r.slack is not None and r.slack < 15: why.append(f"tight turn: {int(r.slack)} min of slack")
         est.append(best); drivers.append(why)
         wx.append(w or ("no significant weather" if r.origin in hubs else "unknown (not a hub)"))

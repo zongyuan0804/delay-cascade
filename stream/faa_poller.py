@@ -78,6 +78,8 @@ def main():
             with gzip.open(os.path.join(RAW, f"{stamp}.xml.gz"), "wt") as f:
                 f.write(r.text)
             ev = parse(r.text, snap)
+            if not ev:  # nothing active: one heartbeat row, so the stream still clears airport_status
+                ev = [dict(snapshot_ts=snap, airport=None, event_type="NONE", reason=None)]
             tmp = os.path.join(LAND, f".{stamp}.tmp")
             with open(tmp, "w") as f:
                 f.write("\n".join(json.dumps(e) for e in ev) + ("\n" if ev else ""))

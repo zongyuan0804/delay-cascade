@@ -20,7 +20,7 @@ with c as (select origin, count(*) cascades, sum(downstream_min) / sum(root_dela
            from cas where fl_date >= date '2025-01-01' and fl_date < date '2026-01-01' group by 1),
 t as (select origin, median(sched_turn) median_turn, avg((slack < 15)::int) share_slack_under_15,
              sum(inherited) inherited_min,
-             sum(inherited - least(greatest(dep_delay, 0), greatest(coalesce(prev_arr_delay, 0) - (slack + 10), 0)))
+             sum(inherited - least(greatest(dep_delay, 0), greatest(coalesce(prev_arr_delay, 0) - greatest(sched_turn + 10 - mtt, 0), 0)))
                filter (where sched_turn < 60) saved_min,
              count(*) filter (where sched_turn < 60) short_turns
       from leg where linked and not cancelled and fl_date >= date '2025-01-01' and fl_date < date '2026-01-01' group by 1),

@@ -22,11 +22,12 @@ with recent as (
          strftime(l.crs_dep_local, '%H:%M') as dep_hhmm
   from leg l left join leg p on p.leg_id = l.prev_leg_id
   where l.fl_date > date '{last}' - interval 28 day and not l.cancelled and l.linked),
-ranked as (
+agg as (
   select carrier, flight_num, origin, dest, weekday, dep_hhmm, origin_tz, inbound_from,
-         count(*) as n_weeks, median(leg_seq) leg_seq, median(sched_turn) sched_turn, median(slack) slack,
-         row_number() over (partition by carrier, flight_num, origin, weekday order by count(*) desc) as rk
-  from recent group by all)
+         count(*) as n_weeks, median(leg_seq) leg_seq, median(sched_turn) sched_turn, median(slack) slack
+  from recent group by carrier, flight_num, origin, dest, weekday, dep_hhmm, origin_tz, inbound_from),
+ranked as (
+  select *, row_number() over (partition by carrier, flight_num, origin, weekday order by n_weeks desc) as rk from agg)
 select * exclude (rk) from ranked where rk = 1 and n_weeks >= 2
 """)
 con.sql(f"copy sched to '{P('data/gold/expected_schedule.parquet')}' (format parquet)")

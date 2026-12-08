@@ -11,3 +11,7 @@ cloud/env.sh
 *.log
 *.pid
 .DS_Store
+
+# demo videos are large; they go in the submission zip, not git
+final/demo_clips/
+.claude/launch.json

@@ -22,7 +22,8 @@ Q = {
       {"$match": {"disrupted": True}},
       {"$lookup": {"from": "hub_profile", "localField": "_id", "foreignField": "_id", "as": "h"}},
       {"$unwind": "$h"},
-      {"$project": {"programs": "$active.type", "af": "$h.af", "median_turn": "$h.median_turn"}},
+      {"$project": {"programs": {"$map": {"input": {"$filter": {"input": "$active", "cond": "$$this.airline_relevant"}},
+                                          "in": "$$this.type"}}, "af": "$h.af", "median_turn": "$h.median_turn"}},
       {"$sort": {"af": -1}}]),
 }
 out = {}

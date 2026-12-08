@@ -1,0 +1,14 @@
+{
+ "bts_airports": 443,
+ "with_tz": 443,
+ "tz_from_state": 4,
+ "legs_without_tz": 0,
+ "isd_matched": 437,
+ "matched_by_icao": 435,
+ "isd_2025_all_files": 12815,
+ "isd_2025_all_gb": 34.18,
+ "all_bts_airport_station_mb": 2054.5,
+ "weather_set_airports": 30,
+ "weather_set_mb": 154.4,
+ "weather_set_share_of_departures": 0.647
+}

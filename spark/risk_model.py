@@ -3,7 +3,7 @@
 Unit: one linked leg (silver fact_leg row with a previous leg on the same aircraft).
 Label: inherited >= 15.
 Two models, two audiences:
-  plan  - schedule-only features, known weeks ahead (for schedule planners):
+  plan  - schedule features plus the hour's weather at the origin (observed here; a forecast would stand in ahead of time):
           slack, scheduled turn, local hour, month, weekday, leg number in the day, carrier, hub, origin weather
   live  - plan features + the inbound leg's departure delay, known once the inbound takes off
           (for operations control; live, the FAA program delay at the inbound's origin stands in for it)

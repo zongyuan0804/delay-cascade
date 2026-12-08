@@ -1,0 +1,105 @@
+{
+ "local_2025": {
+  "master": "local[8]",
+  "seconds": 228.2,
+  "legs": 7001619
+ },
+ "cloud_full": {
+  "seconds": 1762.2,
+  "legs": 236195445,
+  "cores": 24,
+  "executors": 6,
+  "cascades": 26191159
+ },
+ "batches": [
+  {
+   "batch": "dc-legs-1208-0059",
+   "state": "SUCCEEDED",
+   "args": [
+    "--bronze",
+    "gs://adsp32030-w3-scale-delay-cascade/bronze",
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver",
+    "--gold",
+    "gs://adsp32030-w3-scale-delay-cascade/gold",
+    "--shuffle",
+    "400",
+    "--glob",
+    "bts_2025_*.parquet",
+    "--shuffle",
+    "100"
+   ],
+   "minutes": 5.4,
+   "executors": "2",
+   "executor_cores": "4",
+   "dcu_hours": 0.8,
+   "shuffle_gb_hours": 81.44
+  },
+  {
+   "batch": "dc-legs-1208-0109",
+   "state": "SUCCEEDED",
+   "args": [
+    "--bronze",
+    "gs://adsp32030-w3-scale-delay-cascade/bronze",
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver",
+    "--gold",
+    "gs://adsp32030-w3-scale-delay-cascade/gold",
+    "--shuffle",
+    "400"
+   ],
+   "minutes": 30.7,
+   "executors": "6",
+   "executor_cores": "4",
+   "dcu_hours": 13.68,
+   "shuffle_gb_hours": 1385.22
+  },
+  {
+   "batch": "dc-model-1208-0145",
+   "state": "FAILED",
+   "args": [
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver",
+    "--gold",
+    "gs://adsp32030-w3-scale-delay-cascade/gold"
+   ],
+   "minutes": 0.0,
+   "executors": "6",
+   "executor_cores": "4",
+   "dcu_hours": 0.0,
+   "shuffle_gb_hours": 0.0
+  },
+  {
+   "batch": "dc-model-1208-0147",
+   "state": "RUNNING",
+   "args": [
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver",
+    "--gold",
+    "gs://adsp32030-w3-scale-delay-cascade/gold"
+   ],
+   "minutes": 1.1,
+   "executors": "6",
+   "executor_cores": "4",
+   "dcu_hours": 0.0,
+   "shuffle_gb_hours": 0.0
+  },
+  {
+   "batch": "dc-weather-1208-0141",
+   "state": "SUCCEEDED",
+   "args": [
+    "--bronze",
+    "gs://adsp32030-w3-scale-delay-cascade/bronze",
+    "--silver",
+    "gs://adsp32030-w3-scale-delay-cascade/silver"
+   ],
+   "minutes": 3.8,
+   "executors": "2",
+   "executor_cores": "4",
+   "dcu_hours": 0.64,
+   "shuffle_gb_hours": 64.33
+  }
+ ],
+ "dcu_hours_total": 15.12,
+ "price_note": "Dataproc Serverless standard tier list price about $0.06 per DCU-hour plus shuffle storage"
+}

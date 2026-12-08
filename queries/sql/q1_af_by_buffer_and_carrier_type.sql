@@ -12,10 +12,12 @@ with c as (
               when next_turn_buffer < 120 then '4: 90-120'
               else '5: 120+' end as buffer
   from cas)
-select carrier_type, buffer,
+select coalesce(carrier_type, 'all carriers') as carrier_type, buffer,
        count(*)                                          as cascades,
        round(sum(downstream_min) / sum(root_delay), 3)   as af,
+       round(sum(root_delay))                            as root_min,
+       round(sum(downstream_min))                        as downstream_min,
        round(avg((n_downstream > 0)::int), 3)             as share_reaching_next_leg
 from c
-group by all
-order by carrier_type, buffer;
+group by grouping sets ((carrier_type, buffer), (buffer))
+order by 1, buffer;
