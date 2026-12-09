@@ -1,152 +1,101 @@
 # Speaker notes: final recording (about 10 minutes)
 
-> 19 页，约 1,300 词，加上演示大约 10–11 分钟（老师要求约 10 分钟、不超过 15 分钟）。
-> 时间分配：问题 + 方法（1–3）1.5 分钟；数据 + 架构（4–7）2.5 分钟；EDA + 查询（8–10）2 分钟；结论（11–16）2.5 分钟；演示（17）2 分钟；最后（18–19）1 分钟。
-> 以 ">" 开头的行不会写进 PPTX 备注。改完运行 `bash final/rebuild.sh`。
+> 12 页，口语版。第 10 页（demo，1 分 53 秒）和第 11 页（GitHub，1 分 13 秒）是边放视频边讲。
+> 每页大约：1 页 15 秒；2 页 45 秒；3 页 40 秒；4–6 页各 30 秒；7–8 页各 35 秒；9 页 25 秒；10 页 2 分钟；11 页 1 分 15 秒；12 页 40 秒。
+> 最后一页是结论，按 Canvas 要求以结论收尾。以 ">" 开头的行不会写进 PPTX 备注。改完运行 `bash final/rebuild.sh`。
 
 ## Slide 1: Title
-> ~25 秒
+> ~15 秒
 
-Hi, I'm Mike. My project is Delay Cascade: how one late aircraft ripples through the U.S. flight network, and which flights it will hit next.
+Hi, I'm Mike, and my project is called Delay Cascade. It's about what happens when one plane is late, and how that delay spreads to the next flights. I used every U.S. flight since 1987, that's 236 million flights, and I ran it all in the cloud.
 
-In one sentence: I rebuilt every U.S. flight since 1987, 236 million legs, into aircraft rotations on Dataproc Serverless, measured how far delay travels, trained a model to predict it, and scored tonight's flights live.
-
-## Slide 2: The problem
-> ~40 秒
-
-Here's the problem. When a plane is late, the next flight on that same plane is often late too. Airlines themselves say late-arriving aircraft is the biggest single cause of delay, about 39% of delay minutes in 2025.
-
-Who cares? Network planners, who decide how much ground time each turn gets, and ops control, who decide which flights to protect on a bad day.
-
-Buffer is expensive, because a plane on the ground isn't making money. So a good answer tells planners where a minute of buffer actually stops a cascade. That's what I set out to find, with three questions.
-
-## Slide 3: How I measure it
-> ~40 秒
-
-Here's the method on a real plane. SkyWest N150SY, December 2nd last year. Chicago to Tulsa left 50 minutes late, with an on-time inbound, so that's the root delay.
-
-Tulsa had 17 minutes of slack, so 35 minutes carried over. BTS's own record says 38, which is close. Then 7 more carried to Jackson, and then it was absorbed.
-
-So the amplification factor, AF, is 42 over 50, 0.84. Every leg in the data gets this split into inherited and own delay.
-
-## Slide 4: Data sources
-> ~40 秒
-
-The data. The main source is BTS on-time performance: 236 million legs, 468 months, about 106 gigabytes of CSV as published. I keep only 27 of the 110 columns and convert each month straight to Parquet.
-
-The hard parts: BTS's bulk folder has no 1990s files, so I got those years from the Harvard Dataverse copy and mapped them onto one schema. NOAA froze its old weather dataset, so I switched to GHCNh, and I only download the 30 hub stations.
-
-And there are two live feeds: FAA airport status every minute, and OpenSky aircraft positions. So it's big data in both senses: history bigger than a laptop, and a live stream.
-
-## Slide 5: Architecture
-> ~40 秒
-
-This is the architecture. On top is the batch lane. Sources land in bronze on Cloud Storage. Spark on Dataproc Serverless builds silver, the cleaned legs and weather, and gold, the cascades and the models. DuckDB runs the analysis queries over the Parquet.
-
-On the bottom is the live lane. The FAA feed lands as files, Spark Structured Streaming upserts it into MongoDB Atlas and rescores flights every few minutes. Then Claude, through the MongoDB MCP server, and a Streamlit dashboard read from Atlas.
-
-Each class tool has one job, outlined in blue.
-
-## Slide 6: Layers and data model
-> ~35 秒
-
-Here are the layers in medallion terms. Bronze is the data exactly as downloaded, never edited. Silver has fact_leg, one row per scheduled flight, with the rotation fields Spark adds, plus hourly weather and the airport and carrier dimensions.
-
-Gold has fact_cascade, one row per root delay plus everything it causes, about 27 million of them, plus the models and the expected schedule.
-
-Only small, live, changing data goes into Atlas.
-
-## Slide 7: Scale out
-> ~40 秒
-
-Why the cloud? The rotation rebuild has to sort every leg of every aircraft by time. That's a full shuffle of 236 million rows, more than my laptop's memory.
-
-On Dataproc Serverless it took 44 minutes on 24 cores, and cost about a dollar. And there's no cluster to forget: in October a cluster I forgot cost me 77 dollars, so now every batch releases its workers and has a two-hour cap.
-
-The key check: the ORD number is 9.4438 on my laptop with one year, and exactly the same in the cloud with all 39 years.
-
-## Slide 8: EDA over the years
-> ~35 秒
-
-Some EDA across 39 years. Volume is between five and seven million legs a year, with the COVID dip.
-
-The missing values shaped the design. Tail numbers only start in 1995, so rotations start there. BTS's delay causes only start in 2003, so that's where validation starts. And 2001's tail numbers arrive garbled by a source encoding problem, but each garbled code is still one aircraft, so I keep them.
-
-## Slide 9: Distributions and outliers
-> ~30 秒
-
-The distributions. Most flights leave on time, but there's a long tail. There are almost 97,000 delays over ten hours. I keep them, because AF is a ratio of sums, so one extreme flight can't blow up the average.
-
-Two surprises: about a third of root delays happen on the plane's last flight of the day, so they can't spread. And the longest chains in history are Hawaii inter-island hops, 15 legs in one day.
-
-## Slide 10: Queries and checks
+## Slide 2: The problem, and how I measure it
 > ~45 秒
 
-These are the nine queries in the repo: joins across sources, grouping sets, window functions, a what-if, and the quality profile. Each one runs in seconds in DuckDB, because Parquet lets it read only the columns it needs.
+So here's the problem. If a plane shows up late, its next flight usually leaves late too. Airlines say this is the number one cause of delay. It's about 39% of all delay minutes in 2025.
 
-The most important check is on the right. I never use BTS's late-aircraft field to compute inherited delay. I compute my own and then compare. The correlation is between 0.81 and 0.94 every year since 2003.
+The fix is to add more time on the ground between flights. But that costs money. So the real question is: where does that extra time actually help?
 
-And the "ask it twice" number agrees in Spark local, Spark cloud, DuckDB and MongoDB.
+Here's how I measure it, with a real plane. This flight from Chicago to Tulsa left 50 minutes late. That's where the delay starts. In Tulsa it had 17 minutes to spare, so 35 minutes got passed on. Then 7 more got passed on to Jackson. So 50 minutes at the start caused 42 more later. I call that ratio the amplification factor, or AF. Here it's 0.84.
 
-## Slide 11: Finding 1, buffer
+## Slide 3: Data and scale
+> ~40 秒
+
+Now the data. The main source is the government's on-time data, called BTS. It's 236 million flights over 39 years, about 106 gigabytes. The 1990s files were missing, so I got those years from a Harvard copy. I also added hourly weather for 30 major airports, and two live feeds: FAA airport status, and live plane positions.
+
+This is too big for my laptop. So I ran it on Google Cloud with Dataproc Serverless. The full run took 44 minutes and cost about a dollar. And I got the exact same answer on my laptop and in the cloud.
+
+## Slide 4: Architecture
 > ~30 秒
 
-Finding one. When the next turn is under 45 minutes, every minute of delay creates 0.63 more minutes downstream. At two hours or more, only 0.04.
+Here's how it fits together. The top row is the batch part. Raw data goes into bronze. Spark cleans it into silver. Then it builds the results and the models in gold. DuckDB runs my queries on top.
 
-So the curve is steep below an hour and flat after two. Buffer matters a lot on short turns, and almost nothing on long ones. Same shape for every type of airline.
+The bottom row is the live part. Every minute I grab the FAA status. Spark Streaming writes it into MongoDB Atlas, and it re-scores the upcoming flights. Then a dashboard, and Claude, read from Atlas.
 
-## Slide 12: Finding 2, the trend
+## Slide 5: EDA
+> ~30 秒
+
+Some quick data exploration. It's about five to seven million flights a year, with a big drop during COVID.
+
+The missing data changed my plan. Plane numbers only start in 1995, so that's where my analysis starts. A few flights are delayed more than ten hours. I kept them, they don't throw off the results. And one surprise: about a third of delays happen on the plane's last flight of the day, so they can't spread anywhere.
+
+## Slide 6: Queries and checks
+> ~30 秒
+
+I wrote nine queries in DuckDB, and each one runs in a few seconds. Two of them run live in the demo.
+
+The big question is: can I trust my numbers? So I checked them against BTS's own delay data. They match well every year, with a correlation between 0.81 and 0.94. And I asked the same question four different ways, and got the same answer every time.
+
+## Slide 7: Findings 1 and 2
 > ~35 秒
 
-Finding two, the 30-year view. From 1995 to 2007, airlines squeezed their schedules: tight turns went from 23% to 43%, and AF went from 0.17 to 0.24.
+Now the findings. Number one: when the next flight leaves in under 45 minutes, each minute of delay causes 0.63 more minutes later on. With two hours or more, it's only 0.04. So extra time really helps on short turns. On long turns, it barely does anything.
 
-Then from 2014 to 2019 they padded turns by about nine minutes, and AF fell.
+Number two: from 1995 to 2007, airlines kept cutting ground time, and delays spread more. Later they added time back, and it got better. But since COVID, it's slowly getting worse again.
 
-Since COVID, turns are long and AF is low, but look at the right end: tight turns and AF are both creeping back up.
+## Slide 8: Findings 3 and 4
+> ~35 秒
 
-## Slide 13: Finding 3, hubs
+Number three: it depends a lot on the airport. Airports with quick, short flights, like Dallas Love, Midway and Phoenix, spread delay the most. Miami and JFK spread it the least.
+
+Number four: weather. In a thunderstorm, 45% of flights start a delay, compared to 15% in calm weather. But once a delay starts, it spreads about the same either way. So weather starts the delay, but the schedule decides how far it goes. And the schedule is something airlines can change.
+
+## Slide 9: Risk model
 > ~25 秒
 
-Finding three: where delay spreads is mostly about how the hub is scheduled. Dallas Love, Midway and Phoenix, short-haul quick turns, amplify the most. Miami and JFK, with long turns, amplify the least.
+I also built a model with Spark to predict which flights will pick up a delay. I trained it on 2022 to 2024 and tested it on 2025 and 2026. It scores 0.73 AUC, which beats a simple rule at 0.64. And once you know how late the incoming plane is, that one number tells you almost everything.
 
-## Slide 14: Finding 4, weather
-> ~30 秒
+## Slide 10: Demo
+> ~2 分钟：点视频开始播放（1 分 53 秒），方括号是视频里的时间；跟不上就按 K 暂停
 
-Finding four, weather. In a thunderstorm hour, 45% of departures start a delay, compared to 15% in calm weather. That's three times as many.
+[0:00] OK, let's look at the live system. Every minute, it saves the FAA airport status. Spark picks up each new file and updates the database. And every few minutes, it re-scores the next three hours of flights.
 
-But once a delay starts, it spreads about the same either way, 0.20 versus 0.19. So weather is the trigger, but the schedule is the amplifier. And planners can change the schedule.
+[0:27] This is the dashboard. I recorded it while Seattle had a delay from low clouds, so Seattle shows up orange. The riskiest flight here is a Southwest flight from Long Beach to Phoenix. Its plane is coming from Seattle with only seven minutes to spare.
 
-## Slide 15: Risk model
-> ~40 秒
+[0:54] This is the planner. I pick San Diego and add 10, then 20 extra minutes on short turns. It shows how much delay that saves, and for which airlines.
 
-The model, in Spark MLlib. I predict whether a leg will inherit 15 minutes or more, training on 2022 to 2024 and testing on 2025 and 2026, so nothing from the future leaks in.
+[1:19] Here I ask Claude a question in plain English. It looks up the answer in the live database. Then I double-check it with my own query, and the numbers match.
 
-The plan model uses the schedule and the weather at the origin, which a forecast can stand in for ahead of time. It gets an AUC of 0.73, against 0.64 for a slack-only rule. The riskiest tenth of turns inherit 29% of the time, the safest about 1%.
+[1:43] And here are two of my queries running live, on all 236 million flights.
 
-The live model adds the inbound's delay, and that one feature dominates. It's useful, but the honest finding is that a simple rule is almost as good.
+## Slide 11: Repository, and how I built it
+> ~1 分 15 秒：点视频开始播放（73 秒），画面切到哪个文件就讲哪句
 
-## Slide 16: Conclusions
-> ~40 秒
+[README] Here's my GitHub repo. The README explains the project and how to run it. And there are no passwords or keys in here.
 
-So, the answers. Q1: delay spreads on short turns, at quick-turn hubs, and in the middle of the day, and tighter schedules raise it. Q2: weather triples how often delays start, but doesn't change how far they spread. Q3: the live system ranks the next few hours of flights by risk.
+[CLAUDE.md, skills.md] I built this with Claude Code as my coding assistant. These files are the rules it had to follow, like never typing a number by hand, and always asking me before spending money in the cloud.
 
-My recommendation to planners: add buffer only to turns under an hour, starting at hubs like San Diego and Fort Lauderdale where a buffer minute removes the most delay, and take it back from turns over two hours.
+[cloud-cost-guard] This one is about cloud cost. Every cloud job shuts itself down after two hours at most.
 
-## Slide 17: Demo
-> ~2 分钟：播放 final/demo_clips/demo_all.mp4，按 final/recording_script.md 的表格配音
+[build_legs.py] This is the main Spark code. It lines up each plane's flights in order.
 
-Now let me show you the live system. Every minute the FAA status feed lands in bronze, Spark Structured Streaming upserts the airport state into Atlas, and every fifth batch rescores the next three hours of flights. The dashboard shows the hubs and the flights most likely to inherit a delay. The buffer planner is the what-if: DuckDB recomputes inherited delay as I move the slider. Claude answers a live question through the read-only MongoDB MCP server, and a script replays the same question as MQL to check it. Last, two of the nine queries run live over 236 million legs.
+[run_batch.sh] This one script sends every job to the cloud. [queries] And here are my nine queries.
 
-## Slide 18: How I built it, and limits
-> ~35 秒
+## Slide 12: Conclusions
+> ~40 秒，最后一页
 
-I built this with Claude Code as a coding agent, but a controlled one. CLAUDE.md sets the rules for every session, and five skills cover running the pipeline, cloud cost, verifying numbers, MCP queries and the deck. Every plan was approved before work started, and the checks caught real bugs along the way.
+So, to wrap up. Delay spreads the most on short turns, and at airports with quick turns. Weather starts more delays, but it doesn't make them spread further. And the live system shows which flights are most at risk right now.
 
-The limits: there's no live schedule, because BTS is three months behind, so I use an expected schedule. Live scores can't be graded until BTS publishes. And the streaming job runs on my laptop, while everything else is in the cloud.
+My advice to airlines: add extra time only where the ground time is under an hour. Start with airports like San Diego and Fort Lauderdale, where it helps the most. And take time away from turns over two hours, where it does almost nothing.
 
-## Slide 19: Repository
-> ~30 秒，然后切到 GitHub 过一遍仓库
-
-Finally, the repo. Ingest, Spark, cloud scripts, streaming, the queries, analysis, the app, and the agent files. The README explains how to run all of it. There are no secrets in the repo.
-
-Let me show it quickly: the README, the agent rules in CLAUDE.md and skills.md, the cost-guard skill, the window function that rebuilds rotations, the one script that submits every cloud stage, and the nine queries. Thanks for watching!
+One limit: the government data is about three months behind, so for live flights I use a typical schedule. That's it. Thanks for watching!

@@ -1,14 +1,14 @@
-# Recording script (target about 11 minutes, hard limit 15)
+# Recording script (target about 10 minutes)
 
-> 演示部分已经录好了（`final/demo_clips/`，没有声音，1080p）。你只需要：放幻灯片、讲话，到第 17 页播放演示视频并配音，
-> 最后播放 GitHub 视频。讲稿在 `final/speaker_notes.md`（也在 PPTX 备注里）。
+> 演示部分已经录好了（`final/demo_clips/`，没有声音，1080p）。你只需要：放幻灯片、讲话，到第 10 页播放演示视频并配音，
+> 第 11 页播放 GitHub 视频，第 12 页（最后一页）是结论。讲稿在 `final/speaker_notes.md`（也在 PPTX 备注里）。
 > **安全：** 录屏时不要打开 `env.sh`，不要 `echo $MDB_URI`，不要打开 Atlas 的 Connect 对话框。视频里没有任何密钥。
 
 ## The clips
 
 | File | Length | What it shows |
 |---|---|---|
-| `demo_all.mp4` | clips 1–5 joined | the whole live demo, play it on slide 17 |
+| `demo_all.mp4` | clips 1–5 joined | the whole live demo, play it on slide 10 |
 | `1_stream.mp4` | ~30 s | FAA polls land in bronze; each Structured Streaming batch upserts Atlas; every 5th batch rescores `flight_risk` |
 | `2_live.mp4` | ~30 s | Streamlit **Live now**: hub map, FAA programs, flights most likely to inherit a delay |
 | `3_planner.mp4` | ~24 s | **Buffer planner**: SAN, "Minutes added" 10 → 20, DuckDB what-if |
@@ -22,42 +22,39 @@ claude_mcp, queries, github, shots). The poller, stream and dashboard must be ru
 
 ## How to record (Keynote)
 
-1. Open `final/Delay_Cascade_Final_video.key` in Keynote (slide 17 plays `demo_all.mp4`, slide 20 plays `6_github.mp4`).
+1. Open `final/Delay_Cascade_Final_video.key` in Keynote (12 slides: slide 10 plays `demo_all.mp4`, slide 11 plays `6_github.mp4`, slide 12 is the conclusions).
    It is `Delay_Cascade_Final_video.pptx` saved by Keynote; rebuild it with `DECK_VIDEO=1 node final/build_deck.js`.
 2. Play ▸ Record Slideshow. Allow the microphone the first time. Talk through each slide; click to move on.
    On a video slide, click the video to start it and talk over it. Pause recording at any time and resume.
 3. File ▸ Export To ▸ Movie, "Slideshow Recording", 1080p.
 
-(Or record the screen with QuickTime ▸ New Screen Recording while you present; play the mp4 files full screen at slide 17.)
+(Or record the screen with QuickTime ▸ New Screen Recording while you present; play the mp4 files full screen at slides 10 and 11.)
 
-## Slides 1–16 (about 7.5 minutes)
+## Slides 1–9 (about 5.5 minutes)
 
-Follow `final/speaker_notes.md`. On slide 10, say that two of these queries will run live in the demo.
+Follow `final/speaker_notes.md`. On slide 6, say that two of these queries will run live in the demo.
 
-## Demo, slide 17 (about 2 minutes, over `demo_all.mp4`)
+## Demo, slide 10 (about 2 minutes, over `demo_all.mp4`)
 
-| Clip | Say (short) |
-|---|---|
-| 1 stream | "Every minute the FAA status feed lands in bronze. Spark Structured Streaming picks up the new file and upserts the airport state into Atlas. Every fifth batch it rescores the next three hours of flights." |
-| 2 live | "This is the dashboard. The map shows the hubs, sized by how much a delay starting there amplifies; orange means an airline-relevant FAA program right now. Below are the flights most likely to inherit a delay, with the reason: mostly tight turns." Point at the *scored at* time. If the FAA is quiet, say so: the risks are low because nothing is disrupted. |
-| 3 planner | "This is the what-if. DuckDB recomputes inherited delay over the Parquet files as I move the slider from 10 to 20 minutes: here is how much inherited delay that removes at SAN, and for which carriers." |
-| 4 claude_mcp | "Claude answers a live question through the MongoDB MCP server, which is read-only. You can see the queries it ran. I don't trust the answer on its own: `mcp_checks.py` replays the same questions as MQL." |
-| 5 queries | "Two of the nine queries: Q1 with a CTE and grouping sets over 236 million legs, Q5 with window functions over each aircraft's day. Each finishes in a second or two." |
+Click the video to start it and read the timed lines in the slide 10 speaker notes ([0:00] stream, [0:27] dashboard,
+[0:54] buffer planner, [1:19] Claude + MQL check, [1:43] queries).
 
 Pause the video if you need more time on a clip.
 
-## Slides 18–19 (about 1 minute)
+## Repository, slide 11 (about 1.2 minutes, over `6_github.mp4`)
 
-Follow the speaker notes.
-
-## Repository walkthrough (about 1.2 minutes, over `6_github.mp4`)
+Click the video to start it and talk over it (the slide 11 speaker notes have the lines):
 
 1. **README.md**: "the problem, the findings table, the architecture and how to run it."
 2. **CLAUDE.md** and **skills.md**: "the rules the coding agent works under."
 3. **cloud-cost-guard/SKILL.md**: "serverless batches only, a 2-hour cap, ask before every submit."
 4. **spark/build_legs.py**: "the window function that rebuilds each aircraft's rotation."
 5. **cloud/run_batch.sh**: "one script submits every stage; only `--master` and the paths differ from local."
-6. **queries/sql/**: "the nine queries." End: "Thanks for watching."
+6. **queries/sql/**: "the nine queries."
+
+## Conclusions, slide 12 (about 40 seconds)
+
+Follow the speaker notes, and end with "Thanks for watching."
 
 ## After recording
 

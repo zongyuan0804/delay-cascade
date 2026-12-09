@@ -233,7 +233,7 @@ old = json.load(open(os.path.join(OUT, "clips.json"))) if os.path.exists(os.path
 keep = {c["name"]: c for c in old.get("clips", [])}
 keep.update({c["name"]: c for c in clips})
 
-# ---------------------------------------------------------------- one demo video for slide 17 (clips 1-5)
+# ---------------------------------------------------------------- one demo video for slide 10 (clips 1-5)
 parts = [os.path.join(ROOT, c["file"]) for c in sorted(keep.values(), key=lambda c: c["n"])
          if c["n"] <= 5 and os.path.exists(os.path.join(ROOT, c["file"]))]
 if len(parts) > 1:

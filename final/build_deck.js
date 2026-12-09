@@ -22,7 +22,7 @@ const OS = J("analysis/opensky_snapshot.json");
 const BM = J("analysis/bronze_manifest.json");
 const FIG = (f) => path.join(ROOT, "figures", f);
 const SHOT = (f) => path.join(ROOT, "final", "shots", f);
-// DECK_VIDEO=1 builds a copy with the recorded demo clips embedded (slide 17 and a last slide), for Keynote's Record Slideshow
+// DECK_VIDEO=1 builds a copy with the recorded demo clips embedded (demo on slide 10, repo walkthrough on slide 11), for Keynote's Record Slideshow
 const VIDEO = !!process.env.DECK_VIDEO;
 const CLIP = (f) => path.join(ROOT, "final", "demo_clips", f);
 const OUT = path.join(__dirname, VIDEO ? "Delay_Cascade_Final_video.pptx" : "Delay_Cascade_Final.pptx");
@@ -154,89 +154,66 @@ pres.addSection({ title: "Problem" });
   notes(s);
 }
 
-// 2. Problem and audience
+// 2. Problem and method (a real rotation)
 {
-  const s = content("The problem: one late aircraft makes the next flights late", "Problem");
-  stat(s, 0.6, 1.35, 3.6, p0(yr(2025).late_aircraft_share_bts), "of 2025 delay minutes that airlines themselves attribute to a late-arriving aircraft: the largest single cause", { h: 1.9, size: 44, color: RUST });
-  stat(s, 0.6, 3.4, 3.6, p0(yr(2025).share_slack_under_15), "of 2025 turns have under 15 minutes of slack above the carrier's minimum turn time", { h: 1.6, size: 36 });
-  const cards = [
-    ["Who has the problem", ["Network planners decide how much ground time each turn gets.", "Operations control decides which flights to protect on a bad day."]],
-    ["Why it matters", ["Buffer is expensive: a minute on the ground is a minute not flying.", "But too little buffer turns one delay into a chain across the aircraft's day."]],
-    ["What a good answer changes", ["Planners move buffer to the turns where it stops cascades, away from turns where it does nothing.", "Ops control sees, live, which of the next flights will inherit a delay."]],
-  ];
-  cards.forEach(([h, items], i) => {
-    const y = 1.35 + i * 1.22;
-    card(s, 4.5, y, 8.2, 1.1, { fill: "FFFFFF", line: LINE, name: h });
-    txt(s, h, 4.7, y + 0.1, 2.3, 0.9, { fontSize: 15, bold: true, color: C.text2, valign: "middle" });
-    s.addText(bullets(items, { fontSize: 12.5, color: C.text1 }), { x: 7.0, y: y + 0.1, w: 5.55, h: 0.9, margin: 0, valign: "middle", isTextBox: true, paraSpaceAfter: 2 });
-  });
-  card(s, 4.5, 5.15, 8.2, 1.65, { fill: TINT, name: "questions" });
-  txt(s, "Three questions", 4.7, 5.25, 4, 0.3, { fontSize: 15, bold: true, color: C.text2 });
+  const s = content("The problem: one late aircraft makes its next flights late", "Problem");
+  stat(s, 0.6, 1.3, 3.9, p0(yr(2025).late_aircraft_share_bts), "of 2025 delay minutes that airlines themselves blame on a late-arriving aircraft: the largest single cause", { h: 1.95, size: 44, color: RUST });
+  card(s, 0.6, 3.45, 3.9, 3.3, { fill: TINT, name: "questions" });
+  txt(s, "For network planners: where does a minute of buffer stop a cascade?", 0.8, 3.57, 3.5, 0.6, { fontSize: 13.5, bold: true, color: C.text2 });
   s.addText(bullets([[B("Q1 "), T("Where and when does delay propagate, and how much does turn buffer matter?")],
-    [B("Q2 "), T("How much is weather, compared with the schedule?")], [B("Q3 "), T("Which flights are at risk right now?")]], { fontSize: 13, color: C.text1 }),
-    { x: 4.7, y: 5.6, w: 7.9, h: 1.15, margin: 0, valign: "top", isTextBox: true, paraSpaceAfter: 2 });
-  notes(s);
-}
-
-// 3. Approach: a real rotation
-{
-  const s = content("How I measure it: split every delay into inherited and own", "Problem");
-  txt(s, "A real rotation from silver fact_leg: SkyWest N150SY, Tuesday Dec 2, 2025 (scheduled local times, minutes late at departure)", 0.6, 1.25, 12.1, 0.35, { fontSize: 14, color: INK2 });
-  const legs = [["MKE → ORD", "06:03", "−3", "on time", "", "plain"], ["ORD → TUL", "08:45", "+50", "root · own 50", "", "root"],
-    ["TUL → DEN", "11:47", "+40", "inherited 35 · own 5", "slack 17 min", "down"], ["DEN → JAC", "13:40", "+17", "inherited 7 · own 10", "slack 31 min", "down"],
-    ["JAC → DEN", "16:25", "−9", "absorbed", "slack 37 min", "plain"], ["DEN → RAP", "19:15", "−4", "on time", "", "plain"]];
+    [B("Q2 "), T("How much is weather, compared with the schedule?")], [B("Q3 "), T("Which flights are at risk right now?")]], { fontSize: 12.5, color: C.text1 }),
+    { x: 0.8, y: 4.3, w: 3.5, h: 2.35, margin: 0, valign: "top", isTextBox: true, paraSpaceAfter: 6 });
+  txt(s, "How I measure it, on a real rotation: SkyWest N150SY, Dec 2, 2025 (minutes late at departure)", 4.8, 1.3, 7.9, 0.3, { fontSize: 13, color: INK2 });
+  const legs = [["MKE→ORD", "06:03", "−3", "on time", "", "plain"], ["ORD→TUL", "08:45", "+50", "root · own 50", "", "root"],
+    ["TUL→DEN", "11:47", "+40", "inherited 35 · own 5", "slack 17", "down"], ["DEN→JAC", "13:40", "+17", "inherited 7 · own 10", "slack 31", "down"],
+    ["JAC→DEN", "16:25", "−9", "absorbed", "slack 37", "plain"], ["DEN→RAP", "19:15", "−4", "on time", "", "plain"]];
+  const cw = 1.17, gap = 0.176;
   legs.forEach(([r, t, d, split, sl, kind], i) => {
-    const x = 0.6 + i * 2.05, y = 1.75;
-    card(s, x, y, 1.85, 1.65, { fill: kind === "root" ? "FCE3D6" : kind === "down" ? "FDF0E4" : TINT, line: kind === "root" ? "EB6834" : undefined, lineW: 1.5, name: "leg " + (i + 1) });
-    txt(s, r, x + 0.12, y + 0.1, 1.65, 0.3, { fontSize: 14, bold: true, color: C.text2 });
-    txt(s, t, x + 0.12, y + 0.42, 1.65, 0.25, { fontSize: 11.5, color: MUTED });
-    txt(s, d, x + 0.12, y + 0.65, 1.65, 0.45, { fontSize: 24, bold: true, color: kind === "plain" ? INK2 : RUST, fontFace: "Cambria" });
-    txt(s, split, x + 0.12, y + 1.15, 1.65, 0.45, { fontSize: 11.5, color: C.text1 });
-    if (i > 0 && sl) txt(s, sl, x - 0.2, y + 1.72, 1.8, 0.3, { fontSize: 11, color: MUTED });
-    if (i < legs.length - 1) arrow(s, x + 1.85, y + 0.82, 0.2);
+    const x = 4.8 + i * (cw + gap), y = 1.7;
+    card(s, x, y, cw, 1.6, { fill: kind === "root" ? "FCE3D6" : kind === "down" ? "FDF0E4" : TINT, line: kind === "root" ? "EB6834" : undefined, lineW: 1.5, name: "leg " + (i + 1) });
+    txt(s, r, x + 0.08, y + 0.08, cw - 0.12, 0.28, { fontSize: 11.5, bold: true, color: C.text2 });
+    txt(s, t, x + 0.08, y + 0.36, cw - 0.12, 0.22, { fontSize: 10, color: MUTED });
+    txt(s, d, x + 0.08, y + 0.58, cw - 0.12, 0.42, { fontSize: 21, bold: true, color: kind === "plain" ? INK2 : RUST, fontFace: "Cambria" });
+    txt(s, split, x + 0.08, y + 1.05, cw - 0.12, 0.5, { fontSize: 10, color: C.text1 });
+    if (sl) txt(s, sl + " min", x, y + 1.66, cw, 0.25, { fontSize: 10, color: MUTED, align: "center" });
+    if (i < legs.length - 1) arrow(s, x + cw, y + 0.8, gap);
   });
-  card(s, 0.6, 3.95, 5.6, 2.85, { fill: "FFFFFF", line: LINE, name: "worked example" });
-  txt(s, "This cascade", 0.85, 4.08, 5, 0.3, { fontSize: 15, bold: true, color: C.text2 });
-  s.addText(bullets(["Root: ORD → TUL left 50 min late with an on-time inbound, so all 50 are its own.",
-    "TUL → DEN had 17 min of slack, so 35 of the 52 inbound minutes carried over. BTS itself attributes 38 min of this leg to the late aircraft.",
-    "DEN → JAC inherited 7; JAC → DEN absorbed the rest."], { fontSize: 13, color: C.text1 }),
-    { x: 0.85, y: 4.45, w: 5.15, h: 1.6, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true });
-  txt(s, "AF = (35 + 7) ÷ 50 = 0.84", 0.85, 6.2, 5.1, 0.45, { fontSize: 20, bold: true, color: RUST, fontFace: "Cambria" });
-  card(s, 6.5, 3.95, 6.2, 2.85, { name: "definitions" });
-  txt(s, "Definitions (minutes; every time converted to UTC)", 6.75, 4.08, 5.8, 0.3, { fontSize: 15, bold: true, color: C.text2 });
-  s.addText(bullets([[B("sched turn"), T(" = this leg's scheduled departure − previous leg's scheduled arrival, same tail")],
-    [B("slack"), T(" = sched turn − minimum turn time (5th percentile of hurried turns, per carrier and year)")],
-    [B("inherited"), T(" = min(departure delay, inbound arrival delay − slack)")], [B("own"), T(" = departure delay − inherited;  root = own ≥ 15")],
-    [B("AF"), T(" (amplification factor) = downstream inherited minutes ÷ root's own delay, capped at every hop")]], { fontSize: 12.5, color: C.text1 }),
-    { x: 6.75, y: 4.45, w: 5.8, h: 2.3, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true });
+  card(s, 4.8, 3.75, 7.9, 3.0, { fill: "FFFFFF", line: LINE, name: "method" });
+  s.addText(bullets([
+    "Root: ORD → TUL left 50 min late with an on-time inbound, so all 50 minutes are its own.",
+    "TUL → DEN had 17 min of slack, so 35 minutes carried over (BTS's own late-aircraft field says 38); 7 more reached JAC, then it was absorbed.",
+    [B("inherited"), T(" = min(departure delay, inbound arrival delay − slack);  "), B("slack"), T(" = scheduled turn − the carrier's minimum turn time")],
+    [B("AF"), T(" (amplification factor) = downstream inherited minutes ÷ the root's own delay")]], { fontSize: 12.5, color: C.text1 }),
+    { x: 5.0, y: 3.88, w: 7.5, h: 2.2, margin: 0, valign: "top", paraSpaceAfter: 5, isTextBox: true });
+  txt(s, "AF = (35 + 7) ÷ 50 = 0.84", 5.0, 6.15, 7.5, 0.45, { fontSize: 20, bold: true, color: RUST, fontFace: "Cambria" });
   notes(s);
 }
 
 // =====================================================================
-// 4. Data sources
+// 3. Data sources and scale
 pres.addSection({ title: "Data and architecture" });
 {
-  const s = content("Data sources: 39 years of flights, hub weather, and two live feeds", "Data and architecture");
+  const s = content("Data: 39 years of flights, too big for a laptop, plus two live feeds", "Data and architecture");
   table(s, [
-    ["Source", "Size or rate", "How I got it", "What made it hard, and the fix"],
-    ["BTS on-time performance", `${n0(SR.legs)} legs, ${BM.months} months (Oct 1987 – Sep 2026); ${Math.round(BM.csv_gb_published)} GB of CSV as published`,
-      "PREZIP monthly zips; 27 of 110 columns read out of each zip into Parquet", "no 1990s files on PREZIP; a flaky server (retries); garbled tails in 2001 (kept: one code per aircraft); repeated records (kept once); local times only (IANA zone per airport)"],
-    ["Harvard Dataverse (CC0)", `the same BTS records for 1990–1999: ${m1(BM.rows_1990s)} legs`, "one bz2 CSV per year, renamed to the PREZIP columns", "different names and types: one fixed bronze schema for all 468 files"],
-    ["NOAA GHCNh hourly", `${n0(BM.weather_files)} station-years, ${BM.weather_gb.toFixed(1)} GB (30 hub airports)`, "per-station Parquet, station list from dim_airport before download",
-      "ISD frozen in Aug 2025 (switched to GHCNh); METAR text parsed for thunderstorms, snow, IFR"],
-    ["FAA NAS status", "one XML snapshot every 60 s", "public API, polled; atomic NDJSON landing files", "variable XML; most “closures” are GA-only notices, filtered"],
-    ["OpenSky ADS-B", `${n0(OS.airborne)} aircraft per U.S. snapshot`, "anonymous REST call", `ICAO callsigns vs BTS IATA codes: dim_carrier joins ${p0(OS.mapped_share_of_airborne)}`],
-  ], 0.6, 1.3, 12.1, [2.1, 3.0, 3.0, 4.0], { fs: 11.5, rowH: 0.62 });
-  card(s, 0.6, 5.55, 12.1, 1.2, { fill: TINT, name: "big data rule" });
-  txt(s, "Big-data rule: both halves", 0.85, 5.65, 4, 0.3, { fontSize: 14.5, bold: true, color: C.text2 });
-  txt(s, `The history is ~${Math.round(BM.csv_gb_published)} GB of raw CSV and ${m0(SR.legs)} rows whose rotation logic needs a full shuffle by aircraft (more than a laptop's 16 GB of memory), and the FAA feed is a live stream processed with Spark Structured Streaming. Data is not in the repo; the ingest scripts re-download it.`,
-    0.85, 5.98, 11.6, 0.75, { fontSize: 12.5, color: C.text1 });
+    ["Source", "Size or rate", "What made it hard, and the fix"],
+    ["BTS on-time performance", `${n0(SR.legs)} legs, ${BM.months} months (Oct 1987 – Sep 2026); ${Math.round(BM.csv_gb_published)} GB of CSV`,
+      "no 1990s files on PREZIP; garbled 2001 tails (kept: one code per aircraft); repeated records (kept once); local times only (IANA zone per airport)"],
+    ["Harvard Dataverse (CC0)", `the 1990s: ${m1(BM.rows_1990s)} legs`, "different names and types: one fixed bronze schema for all 468 files"],
+    ["NOAA GHCNh hourly", `${n0(BM.weather_files)} station-years, ${BM.weather_gb.toFixed(1)} GB (30 hubs)`, "old ISD frozen in Aug 2025, so switched to GHCNh; METAR text parsed"],
+    ["FAA NAS status", "one XML snapshot every 60 s", "most “closures” are notices for small private planes: filtered"],
+    ["OpenSky ADS-B", `${n0(OS.airborne)} aircraft per U.S. snapshot`, `ICAO callsigns vs BTS codes: dim_carrier joins ${p0(OS.mapped_share_of_airborne)}`],
+  ], 0.6, 1.3, 12.1, [2.3, 3.9, 5.9], { fs: 11.5, rowH: 0.5 });
+  txt(s, "Why the cloud: rebuilding rotations sorts every leg of every aircraft by time, a full shuffle of 236M rows, more than a laptop's memory.", 0.6, 4.75, 12.1, 0.35, { fontSize: 13, bold: true, color: C.text2 });
+  stat(s, 0.6, 5.2, 2.9, `${Math.round(full.seconds / 60)} min`, `full history on Dataproc Serverless, ${full.executors} executors × 4 cores (${full.cores} cores)`, { h: 1.55, size: 30 });
+  stat(s, 3.65, 5.2, 2.9, `≈ $${(legsBatch.dcu_hours * 0.06).toFixed(2)}`, `${legsBatch.dcu_hours} DCU-hours at list price; workers released after, 2-hour cap`, { h: 1.55, size: 30 });
+  stat(s, 6.7, 5.2, 2.9, q8.mean_inherited.toFixed(4), "ORD check: identical on the laptop (2025 only) and in the cloud (all years)", { h: 1.55, size: 30, color: RUST });
+  stat(s, 9.75, 5.2, 2.95, `${Math.round(local.seconds * full.legs / local.legs / 3600 * 10) / 10} h`, "the laptop's 2025 speed scaled to the full history, if it fit at all", { h: 1.55, size: 30 });
   notes(s);
 }
 
-// 5. Architecture
+// 4. Architecture (medallion layers)
 {
-  const s = content("Architecture: bronze → silver → gold in the cloud, plus a live lane", "Data and architecture");
+  const s = content("Architecture: medallion bronze → silver → gold in the cloud, plus a live lane", "Data and architecture");
   const box = (x, y, w, h, title, sub, o = {}) => {
     card(s, x, y, w, h, { fill: o.fill || "FFFFFF", line: o.line || LINE, lineW: o.lineW, name: "arch " + title });
     txt(s, title, x + 0.12, y + 0.08, w - 0.24, 0.3, { fontSize: 13, bold: true, color: o.tc || C.text2 });
@@ -266,107 +243,37 @@ pres.addSection({ title: "Data and architecture" });
   notes(s);
 }
 
-// 6. Layers and data model
-{
-  const s = content("Layers and data model: medallion, two fact grains", "Data and architecture");
-  const col = (x, w, title, fill, line, items) => {
-    card(s, x, 1.3, w, 5.45, { fill, line, name: "layer " + title });
-    txt(s, title, x + 0.2, 1.42, w - 0.4, 0.4, { fontSize: 18, bold: true, color: C.text2, fontFace: "Cambria" });
-    let y = 1.95;
-    items.forEach(([name, grain, detail]) => {
-      card(s, x + 0.15, y, w - 0.3, 1.12, { fill: "FFFFFF", line: LINE, name });
-      txt(s, name, x + 0.3, y + 0.07, w - 0.6, 0.28, { fontSize: 13, bold: true, color: C.text2, fontFace: "Consolas" });
-      txt(s, grain, x + 0.3, y + 0.38, w - 0.6, 0.28, { fontSize: 11.5, bold: true, color: C.text1 });
-      txt(s, detail, x + 0.3, y + 0.66, w - 0.6, 0.45, { fontSize: 10.5, color: INK2 });
-      y += 1.2;
-    });
-  };
-  col(0.6, 3.75, "Bronze", "F7EFE6", "E2C9AE", [
-    ["bts_YYYY_MM.parquet", "one BTS record, as published", `468 files · ${m0(SR.legs)} rows · 27 columns, one schema`],
-    ["ghcnh/{year}/*.parquet", "one weather observation", `${n0(BM.weather_files)} station-years, never edited`],
-    ["faa/*.xml.gz + landing/*.json", "one FAA snapshot / event", "replayable: the stream can be rebuilt from here"],
-    ["opensky/*.json", "one state vector", "aircraft position + callsign"]]);
-  col(4.55, 4.1, "Silver", "EEF2F6", "C9D3DE", [
-    ["fact_leg", "one scheduled flight leg", `PK leg_id = hash(date, carrier, flight, origin, sched dep) · FK origin/dest, carrier, (origin, UTC hour) · + rotation_id, leg_seq, prev_leg_id, slack, inherited, own`],
-    ["fact_weather_hour", "airport × UTC hour", "PK (iata, hour_utc) · visibility, ceiling, gusts, thunder/snow/IFR, wx_class"],
-    ["dim_airport", "one airport", `PK iata · ICAO, IANA zone, lat/lon, weather station · ${DS.bts_airports} airports`],
-    ["dim_carrier", "one carrier", "PK iata (UA) · icao (UAL) for ADS-B callsigns"]]);
-  col(8.85, 3.85, "Gold", "FBF3D9", "E8D59A", [
-    ["fact_cascade", "one root delay + what it causes", `PK cascade_id = root leg_id · root_delay, n_downstream, downstream_min, af · ${m1(SR.cascades)} rows`],
-    ["risk_model_plan / _live", "Spark ML pipelines", "GBT + logistic regression, metrics JSON"],
-    ["expected_schedule", "carrier × flight × origin × weekday", `${n0(ES.flights_per_week)} flights/week, from BTS through ${ES.source_through}`],
-    ["Atlas collections", "flight_risk: one flight today; hub_profile: one hub", "only live, small, variable-shape state lives in Atlas"]]);
-  notes(s);
-}
-
-// 7. Scale out
-{
-  const s = content(`Scale out: the full history runs in ${Math.round(full.seconds / 60)} minutes on Dataproc Serverless`, "Data and architecture");
-  stat(s, 0.6, 1.35, 2.85, m0(full.legs), "legs processed in one Spark batch, 1987–2026", { size: 34 });
-  stat(s, 3.6, 1.35, 2.85, `${Math.round(full.seconds / 60)} min`, `on ${full.executors} executors × 4 cores (${full.cores} cores), no cluster to manage`, { size: 34 });
-  stat(s, 6.6, 1.35, 2.85, `${legsBatch.dcu_hours}`, "DCU-hours for the full run (≈ $" + (legsBatch.dcu_hours * 0.06).toFixed(2) + " at list price) + shuffle storage", { size: 34 });
-  stat(s, 9.6, 1.35, 3.1, q8.mean_inherited.toFixed(4), "ORD Dec 2025 mean inherited delay: identical on the laptop (2025 only) and in the cloud (all years)", { size: 34, color: RUST });
-  table(s, [["Run", "Input", "Where", "Spark time", "Result"],
-    ["Local", "2025 (7.0M legs)", local.master + " on a laptop", `${Math.round(local.seconds)} s`, "baseline"],
-    ["Cloud smoke test", "2025 (7.0M legs)", `Dataproc Serverless, ${smoke.executors} executors`, `${smoke.minutes} min wall`, "checked the setup: matched the local run of the same code"],
-    ["Cloud full", `1987–2026 (${m0(full.legs)} legs)`, `Dataproc Serverless, ${full.executors} executors`, `${Math.round(full.seconds)} s`, `${m1(full.cascades)} cascades`]],
-    0.6, 3.1, 7.4, [1.4, 1.65, 2.05, 1.0, 1.3], { fs: 11.5, rowH: 0.42 });
-  card(s, 8.3, 3.1, 4.4, 3.65, { fill: "FFFFFF", line: LINE, name: "why" });
-  txt(s, "Why scale out, not up", 8.55, 3.22, 4, 0.3, { fontSize: 15, bold: true, color: C.text2 });
-  s.addText(bullets([
-    "The rotation rebuild sorts every leg of every aircraft by time: a full shuffle of 236M rows, more than a laptop's memory.",
-    `At the laptop's 2025 speed the full history would take about ${Math.round(local.seconds * full.legs / local.legs / 3600 * 10) / 10} h, if it fit at all.`,
-    "Serverless batches release their workers when done, with a 2-hour cap: no cluster can be left running (that cost me $77 in October).",
-    "Same code on both: only --master and the paths change."], { fontSize: 12, color: C.text1 }),
-    { x: 8.55, y: 3.6, w: 4.0, h: 3.1, margin: 0, valign: "top", paraSpaceAfter: 5, isTextBox: true });
-  txt(s, "Times and usage: analysis/cloud_runs.json (read from the Dataproc API).", 0.6, 6.4, 7.4, 0.3, { fontSize: 11, color: MUTED, italic: true });
-  notes(s);
-}
-
 // =====================================================================
-// 8. EDA over years
-pres.addSection({ title: "EDA" });
+// 5. EDA: years, distributions, outliers
+pres.addSection({ title: "EDA and queries" });
 {
-  const s = content("EDA: 39 years of shape and missing values", "EDA");
-  fitImage(s, FIG("final_eda_years.png"), 0.6, 1.3, 12.1, 3.5, { center: true, alt: "Legs per year and missing values by year" });
-  card(s, 0.6, 4.95, 12.1, 1.85, { fill: TINT, name: "findings that shaped the design" });
-  txt(s, "Findings that shaped the design", 0.85, 5.05, 6, 0.3, { fontSize: 15, bold: true, color: C.text2 });
+  const s = content("EDA: 39 years of shape, missing values and outliers", "EDA and queries");
+  fitImage(s, FIG("final_eda_years.png"), 0.6, 1.3, 6.6, 2.6, { alt: "Legs per year and missing values by year" });
+  fitImage(s, FIG("eda_distributions.png"), 7.4, 1.3, 5.3, 2.6, { alt: "Departure delay and scheduled turn distributions, 2025" });
+  txt(s, "Distributions: 2025 shown; every year has the same shape.", 7.4, 3.5, 5.3, 0.3, { fontSize: 11, color: MUTED, italic: true });
   const y2001 = q4.find((r) => r.yr === 2001);
+  card(s, 0.6, 4.0, 6.6, 2.75, { fill: TINT, name: "missing values" });
+  txt(s, "Missing values shaped the design", 0.8, 4.1, 6.2, 0.3, { fontSize: 15, bold: true, color: C.text2 });
   s.addText(bullets([
-    [B("Tail numbers start in 1995. "), T("Rotations need them, so AF and the model use 1995 onward; 1987–1994 still count in volumes and delays.")],
-    [B("Cause fields start mid-2003. "), T("BTS's late-aircraft minutes are the independent check, so validation runs 2003–2026.")],
-    (() => { const low = q4.filter((r) => r.yr >= 1995 && r.tail_coverage < 0.9).map((r) => r.yr);
-      return [B("2001 tails arrive garbled. "), T(`A source encoding problem ("N631@@"), but each garbled code is still one aircraft, so it is kept: ${p0(y2001.tail_coverage)} of 2001 legs have a tail.` +
-        (low.length ? ` Years under 90% tail coverage (${low.join(", ")}) are left out of the trend lines.` : ""))]; })(),
-    [B("Local times only. "), T(`Every timestamp converted to UTC with the airport's IANA zone (${DS.bts_airports} airports, ${DS.tz_from_state} from the state).`)]],
-    { fontSize: 12.5, color: C.text1 }), { x: 0.85, y: 5.4, w: 11.7, h: 1.35, margin: 0, valign: "top", paraSpaceAfter: 3, isTextBox: true });
+    [B("Tail numbers start in 1995: "), T("rotations, AF and the model use 1995 onward.")],
+    [B("Delay causes start mid-2003: "), T("BTS's late-aircraft minutes are the independent check, so validation runs 2003–2026.")],
+    [B("2001 tails arrive garbled: "), T(`a source encoding problem, but each code is still one aircraft, so kept (${p0(y2001.tail_coverage)} of 2001 legs have a tail).`)],
+    [B("Local times only: "), T(`every time converted to UTC with the airport's IANA zone (${DS.bts_airports} airports).`)]],
+    { fontSize: 12, color: C.text1 }), { x: 0.8, y: 4.48, w: 6.2, h: 2.2, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true });
+  card(s, 7.4, 4.0, 5.3, 2.75, { fill: "FFFFFF", line: LINE, name: "outliers" });
+  txt(s, "Outliers and surprises", 7.6, 4.1, 4.9, 0.3, { fontSize: 15, bold: true, color: C.text2 });
+  s.addText(bullets([
+    `${n0(tot10h)} delays over 10 hours (max ${n0(maxDelay)} min): kept, because AF is a ratio of sums.`,
+    `${n0(BM.rows_total - SR.legs)} repeated BTS records kept once${SR.distinct_leg_ids === SR.legs ? "; every leg_id is unique" : ""}.`,
+    `${p0(lastLegShare)} of root delays are on the aircraft's last leg of the day, so they cannot spread.`,
+    `Longest chain: ${q5[0].n_downstream} Hawaii inter-island legs in one day (${q5[0].carrier} ${q5[0].tail}, ${q5[0].fl_date.slice(0, 10)}).`],
+    { fontSize: 12, color: C.text1 }), { x: 7.6, y: 4.48, w: 4.95, h: 2.2, margin: 0, valign: "top", paraSpaceAfter: 4, isTextBox: true });
   notes(s);
 }
 
-// 9. Distributions and outliers
+// 6. Queries and checks
 {
-  const s = content("EDA: distributions, outliers, and what surprised me", "EDA");
-  fitImage(s, FIG("eda_distributions.png"), 0.6, 1.3, 6.6, 3.6, { alt: "Departure delay and scheduled turn distributions, 2025" });
-  txt(s, "2025 shown; every year has the same shape.", 0.6, 4.95, 6.6, 0.3, { fontSize: 11, color: MUTED, italic: true });
-  table(s, [["Outliers and quality (1987–2026)", "How big", "Decision"],
-    ["Delays over 10 hours", `${n0(tot10h)} legs; max ${n0(maxDelay)} min`, "kept: AF is a ratio of sums, not a mean of ratios"],
-    ["Aircraft not where its next leg starts", `${p0(q9.find((r) => r.yr === 2025).aircraft_swap_or_gap)}–${p0(Math.max(...q9.filter((r) => r.yr >= 1995).map((r) => r.aircraft_swap_or_gap)))} of legs a year`, "a new rotation, never a wrong link"],
-    ["Repeated BTS records", `${n0(BM.rows_total - SR.legs)} rows (${(100 * (BM.rows_total - SR.legs) / BM.rows_total).toFixed(4)}%)`, SR.distinct_leg_ids === SR.legs ? "kept once; every leg_id is now unique" : "kept once"],
-    ["Cancelled / diverted", `${(100 * q9.find((r) => r.yr === 2025).cancelled).toFixed(1)}% / ${(100 * q9.find((r) => r.yr === 2025).diverted).toFixed(1)}% in 2025`, "not operated; a diversion ends the chain"]],
-    7.45, 1.3, 5.25, [1.85, 1.6, 1.8], { fs: 11, rowH: 0.5 });
-  card(s, 7.45, 4.15, 5.25, 2.6, { fill: TINT, name: "surprises" });
-  txt(s, "What surprised me", 7.65, 4.25, 4.8, 0.3, { fontSize: 15, bold: true, color: C.text2 });
-  s.addText(bullets([
-    `${p0(lastLegShare)} of all root delays happen on the aircraft's last leg of the day, so they cannot spread.`,
-    `The longest chains are inter-island Hawaii hops: ${q5[0].n_downstream} legs in one day on ${q5[0].fl_date.slice(0, 10)} (${q5[0].carrier} ${q5[0].tail}).`,
-    "Most FAA “closures” only restrict small private planes."], { fontSize: 12.5, color: C.text1 }),
-    { x: 7.65, y: 4.6, w: 4.9, h: 2.1, margin: 0, valign: "top", paraSpaceAfter: 5, isTextBox: true });
-  notes(s);
-}
-
-// 10. Queries and checks
-{
-  const s = content("Queries and checks: nine queries, checked against the source", "EDA");
+  const s = content("Queries and checks: nine queries, checked against the source", "EDA and queries");
   const rows = [["Query (queries/sql)", "Technique", "Time"]];
   const tech = { q1: "CTE, grouping sets, ratio of sums", q2: "3-way join with dims, median", q3: "join legs ⋈ hourly weather on (airport, UTC hour)",
     q4: "yearly trend, two-source join", q5: "window functions over each rotation, string_agg", q6: "correlation vs BTS causes by year",
@@ -386,67 +293,46 @@ pres.addSection({ title: "EDA" });
 }
 
 // =====================================================================
-// 11. Finding 1: buffer
+// 7. Findings 1-2: buffer and the 30-year trend
 pres.addSection({ title: "Findings" });
 {
-  const s = content("Finding 1: tight turns pass delay on; two-hour turns absorb it", "Findings");
-  fitImage(s, FIG("final_buffer.png"), 0.6, 1.3, 7.2, 4.6, { alt: "AF by next turn buffer, by carrier type" });
-  stat(s, 8.1, 1.3, 4.6, `${f2(bufAF("1").af)} vs ${f2(bufAF("5").af)}`, "downstream minutes per minute of initial delay: next turn under 45 min vs 2 h or more (1995–2026)", { h: 1.6, size: 36, color: RUST });
-  card(s, 8.1, 3.05, 4.6, 3.7, { fill: "FFFFFF", line: LINE, name: "reading" });
-  s.addText(bullets([
-    `${p0(bufAF("1").share_reaching_next_leg)} of delays before a sub-45-minute turn reach the next leg; ${p0(bufAF("5").share_reaching_next_leg)} before a 2-hour turn.`,
-    `The curve is steep below an hour and flat after two: buffer is worth most on short turns.`,
-    `Same shape for every carrier type; regionals run more short turns (${n0(regional("1").cascades)} sub-45 delays vs ${n0(mainline("1").cascades)} for mainline).`,
-    `Overall AF ${f2(AF_ALL)}: conservative, because every hop is capped and a new root ends the chain.`], { fontSize: 12.5, color: C.text1 }),
-    { x: 8.3, y: 3.2, w: 4.25, h: 3.5, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
-  notes(s);
-}
-
-// 12. Finding 2: trend
-{
-  const s = content("Finding 2: 30 years of tighter and looser schedules move AF with them", "Findings");
-  fitImage(s, FIG("final_trend.png"), 0.6, 1.3, 12.1, 3.75, { center: true, alt: "AF and share of tight turns by year" });
+  const s = content("Findings 1–2: tight turns pass delay on, and schedules move AF", "Findings");
+  fitImage(s, FIG("final_buffer.png"), 0.6, 1.3, 5.3, 3.45, { alt: "AF by next turn buffer, by carrier type" });
+  stat(s, 0.6, 4.95, 5.3, `${f2(bufAF("1").af)} vs ${f2(bufAF("5").af)}`, "downstream minutes per minute of delay: next turn under 45 min vs 2 h or more. Steep below an hour, flat after two; same shape for every carrier type.", { h: 1.8, size: 34, color: RUST });
+  fitImage(s, FIG("final_trend.png"), 6.2, 1.3, 6.5, 2.6, { alt: "AF and share of tight turns by year" });
+  txt(s, "Turns with < 15 min slack (tight turns) and AF by year", 6.2, 4.0, 6.5, 0.3, { fontSize: 11, color: MUTED, italic: true });
   const phases = [
-    ["1995 → 2007: squeezed", `turns with < 15 min slack ${p0(yr(1995).share_slack_under_15)} → ${p0(yr(2007).share_slack_under_15)}; AF ${f2(yr(1995).af)} → ${f2(yr(2007).af)}`],
-    ["2014 → 2019: padded", `mean scheduled turn ${Math.round(yr(2014).mean_sched_turn)} → ${Math.round(yr(2019).mean_sched_turn)} min; AF ${f2(yr(2014).af)} → ${f2(yr(2019).af)}`],
+    ["1995 → 2007: squeezed", `tight turns ${p0(yr(1995).share_slack_under_15)} → ${p0(yr(2007).share_slack_under_15)}; AF ${f2(yr(1995).af)} → ${f2(yr(2007).af)}`],
+    ["2014 → 2019: padded", `mean turn ${Math.round(yr(2014).mean_sched_turn)} → ${Math.round(yr(2019).mean_sched_turn)} min; AF ${f2(yr(2014).af)} → ${f2(yr(2019).af)}`],
     ["2021 → 2026: creeping back", `tight turns ${p0(yr(2021).share_slack_under_15)} → ${p0(yr(2026).share_slack_under_15)}; AF ${f2(yr(2021).af)} → ${f2(yr(2026).af)}`]];
   phases.forEach(([h, t], i) => {
-    const x = 0.6 + i * 4.1;
-    card(s, x, 5.2, 3.9, 1.55, { fill: i === 2 ? "FCE3D6" : TINT, name: h });
-    txt(s, h, x + 0.2, 5.3, 3.5, 0.32, { fontSize: 15, bold: true, color: i === 2 ? RUST : C.text2 });
-    txt(s, t, x + 0.2, 5.68, 3.5, 1.0, { fontSize: 12.5, color: C.text1 });
+    const x = 6.2 + i * 2.2;
+    card(s, x, 4.95, 2.1, 1.8, { fill: i === 2 ? "FCE3D6" : TINT, name: h });
+    txt(s, h, x + 0.15, 5.05, 1.85, 0.55, { fontSize: 13, bold: true, color: i === 2 ? RUST : C.text2 });
+    txt(s, t, x + 0.15, 5.65, 1.85, 1.05, { fontSize: 12, color: C.text1 });
   });
   notes(s);
 }
 
-// 13. Finding 3: hubs
+// 8. Findings 3-4: hubs and weather
 {
-  const s = content("Finding 3: where it happens is mostly how the hub is scheduled", "Findings");
-  fitImage(s, FIG("final_hubs.png"), 0.6, 1.3, 6.9, 5.0, { alt: "Hub AF vs median scheduled turn" });
+  const s = content("Findings 3–4: the hub's schedule amplifies; weather only triggers", "Findings");
+  fitImage(s, FIG("final_hubs.png"), 0.6, 1.3, 5.3, 3.5, { alt: "Hub AF vs median scheduled turn" });
   const top = q2.slice(0, 3), bot = q2.slice(-3);
-  card(s, 7.8, 1.3, 4.9, 5.45, { fill: "FFFFFF", line: LINE, name: "hubs" });
-  txt(s, "Most and least amplifying hubs, 1995–2026", 8.0, 1.42, 4.5, 0.3, { fontSize: 14, bold: true, color: C.text2 });
-  table(s, [["Hub", "AF", "Median turn"], ...top.map((h) => [h.iata, f2(h.af), h.median_turn + " min"]), ["…", "", ""], ...bot.map((h) => [h.iata, f2(h.af), h.median_turn + " min"])],
-    8.0, 1.85, 4.5, [1.5, 1.4, 1.6], { fs: 11.5, rowH: 0.34 });
-  s.addText(bullets([
-    `${top[0].iata}, ${top[1].iata} and ${top[2].iata} are short-haul, quick-turn operations; the low end has long turns and connecting banks.`,
-    "Delays that start late morning to mid-afternoon spread most; evening delays have nowhere to go."],
-    { fontSize: 12.5, color: C.text1 }), { x: 8.0, y: 4.75, w: 4.5, h: 1.9, margin: 0, valign: "top", paraSpaceAfter: 5, isTextBox: true });
+  table(s, [["Most amplifying", "AF", "Turn"], ...top.map((h) => [h.iata, f2(h.af), h.median_turn + " min"])],
+    0.6, 5.0, 2.55, [1.25, 0.6, 0.7], { fs: 11, hs: 11, rowH: 0.3, name: "most amplifying" });
+  table(s, [["Least amplifying", "AF", "Turn"], ...bot.map((h) => [h.iata, f2(h.af), h.median_turn + " min"])],
+    3.35, 5.0, 2.55, [1.25, 0.6, 0.7], { fs: 11, hs: 11, rowH: 0.3, name: "least amplifying" });
+  fitImage(s, FIG("final_weather.png"), 6.2, 1.3, 6.5, 2.2, { alt: "Share starting a delay and AF by weather class" });
+  stat(s, 6.2, 3.7, 3.15, `${p0(TS.starts)} vs ${p0(CALM.starts)}`, "of departures start a delay in a thunderstorm hour vs calm weather", { h: 1.5, size: 30, color: RUST });
+  stat(s, 9.55, 3.7, 3.15, `${f2(TS.af)} vs ${f2(CALM.af)}`, "AF of those delays: about the same, so weather doesn't make delay travel further", { h: 1.5, size: 30 });
+  card(s, 6.2, 5.4, 6.5, 1.35, { fill: "FFFFFF", line: LINE, name: "so" });
+  txt(s, `Quick-turn, short-haul hubs (${top[0].iata}, ${top[1].iata}, ${top[2].iata}) amplify most; long-turn hubs least. Weather is the trigger, the schedule is the amplifier, and planners can change the schedule.`,
+    6.4, 5.5, 6.1, 1.2, { fontSize: 12.5, color: C.text1 });
   notes(s);
 }
 
-// 14. Finding 4: weather
-{
-  const s = content("Finding 4: weather starts delays; the schedule decides how far they go", "Findings");
-  fitImage(s, FIG("final_weather.png"), 0.6, 1.3, 12.1, 3.6, { center: true, alt: "Share starting a delay and AF by weather class" });
-  stat(s, 0.6, 5.1, 3.9, `${p0(TS.starts)} vs ${p0(CALM.starts)}`, `of departures start a delay in a thunderstorm hour vs calm weather (${DS.weather_set_airports} hubs, 1995–2026)`, { h: 1.65, size: 32, color: RUST });
-  stat(s, 4.7, 5.1, 3.9, `${f2(TS.af)} vs ${f2(CALM.af)}`, "AF of those delays: about the same, so weather does not make a delay travel further", { h: 1.65, size: 32 });
-  card(s, 8.8, 5.1, 3.9, 1.65, { fill: "FFFFFF", line: LINE, name: "so" });
-  txt(s, "Answer to Q2: weather is the trigger, the schedule is the amplifier. Planners can't change the weather, but they can change the turn behind it.", 9.0, 5.22, 3.55, 1.45, { fontSize: 12.5, color: C.text1 });
-  notes(s);
-}
-
-// 15. Model
+// 9. Model
 {
   const s = content("Risk model (Spark MLlib): which turns will inherit a delay?", "Findings");
   fitImage(s, FIG("final_model.png"), 0.6, 1.3, 7.6, 2.6, { alt: "Actual inherit rate by predicted-risk decile" });
@@ -468,12 +354,65 @@ pres.addSection({ title: "Findings" });
 }
 
 // =====================================================================
-// 16. Conclusions
-pres.addSection({ title: "Conclusions and demo" });
+// 10. Demo
+pres.addSection({ title: "Demo and repository" });
 {
-  const s = content("Conclusions: move buffer to where it stops cascades", "Conclusions and demo");
-  fitImage(s, FIG("final_buffer_roi.png"), 7.4, 1.3, 5.3, 3.9, { alt: "Inherited minutes removed per buffer minute by hub" });
-  txt(s, "If every turn under 60 min at a hub got 10 more minutes (2025, first hop only)", 7.4, 5.25, 5.3, 0.5, { fontSize: 11, color: MUTED, italic: true });
+  const s = content("Demo: the live system", "Demo and repository");
+  const shots = [["dashboard_live.png", "Streamlit: live FAA programs on the hub map, flights most likely to inherit a delay"],
+    ["mcp_answer.png", "Claude over the MongoDB MCP server (read-only), answer re-checked in MQL"]];
+  if (VIDEO && fs.existsSync(CLIP("demo_all.mp4"))) {
+    // 16:9 video in the content area; the dashboard screenshot is the poster frame
+    s.addMedia({ type: "video", path: CLIP("demo_all.mp4"), x: 1.7, y: 1.25, w: 9.9, h: 5.57, cover: poster(SHOT("dashboard_live.png")), objectName: "demo video" });
+  } else {
+    shots.forEach(([f, cap], i) => {
+      const x = 0.6 + i * 6.15;
+      if (fs.existsSync(SHOT(f))) fitImage(s, SHOT(f), x, 1.3, 5.95, 4.3, { center: true, alt: cap });
+      else { card(s, x, 1.3, 5.95, 4.3, { fill: TINT, name: "shot placeholder" }); txt(s, "(screenshot)", x, 3.2, 5.95, 0.4, { align: "center", color: MUTED }); }
+      txt(s, cap, x, 5.7, 5.95, 0.5, { fontSize: 12, color: INK2, align: "center" });
+    });
+    txt(s, "In the recording: FAA snapshot lands → Structured Streaming upserts Atlas → flight_risk rescored → dashboard + Claude answer, checked against MQL.", 0.6, 6.3, 12.1, 0.4, { fontSize: 12.5, color: C.text1, italic: true, align: "center" });
+  }
+  notes(s);
+}
+
+// 11. Repository, and how I built it (the video copy plays the repo walkthrough here)
+{
+  const s = content("The repository, and how I built it with Claude Code", "Demo and repository");
+  if (VIDEO && fs.existsSync(CLIP("6_github.mp4"))) {
+    const gh = SHOT("github_poster.png");
+    s.addMedia(Object.assign({ type: "video", path: CLIP("6_github.mp4"), x: 0.6, y: 1.3, w: 8.0, h: 4.5, objectName: "github video" },
+      fs.existsSync(gh) ? { cover: poster(gh) } : {}));
+  } else {
+    const tree = [["ingest/", "bronze downloads (BTS, Dataverse, GHCNh), dims"], ["spark/", "build_legs · build_weather · risk_model"],
+      ["cloud/", "setup · upload · run_batch (serverless) · status · teardown"], ["stream/", "FAA poller · Structured Streaming · scoring"],
+      ["queries/sql/", "the nine DuckDB queries"], ["analysis/", "EDA, checks, every JSON the slides read"], ["app/", "Streamlit dashboard"],
+      ["CLAUDE.md · skills.md", "how the agent was controlled"], ["README.md", "problem, architecture, how to run, data sources"]];
+    tree.forEach(([p, d], i) => {
+      const y = 1.35 + i * 0.49;
+      txt(s, p, 0.7, y, 3.0, 0.4, { fontSize: 12.5, bold: true, color: C.text2, fontFace: "Consolas" });
+      txt(s, d, 3.75, y, 4.85, 0.4, { fontSize: 12.5, color: C.text1 });
+    });
+  }
+  txt(s, "github.com/zongyuan0804/delay-cascade", 0.6, 5.95, 8.0, 0.35, { fontSize: 15, bold: true, color: C.text2 });
+  txt(s, "No keys or connection strings in the repo: Atlas comes from a git-ignored env.sh; .mcp.json reads it from the environment.", 0.6, 6.35, 8.0, 0.45, { fontSize: 11.5, color: MUTED, italic: true });
+  card(s, 8.9, 1.3, 3.8, 5.45, { fill: TINT, name: "agent" });
+  txt(s, "Claude Code, under control", 9.1, 1.42, 3.4, 0.3, { fontSize: 15, bold: true, color: C.text2 });
+  s.addText(bullets([
+    [B("CLAUDE.md: "), T("rules for every session: layers, no secrets, numbers only from JSON, same code local and cloud.")],
+    [B("Five skills: "), T("run-pipeline, cloud-cost-guard, verify-numbers, atlas-mcp, build-deck.")],
+    [B("Plan, approve, run, check: "), T("every plan approved first; every cloud batch capped at 2 h and followed by a status check.")],
+    [B("The checks caught: "), T("missing 1990s files, frozen weather data, time-zone bugs, repeated records, garbled 2001 tails.")]],
+    { fontSize: 12, color: C.text1 }), { x: 9.1, y: 1.85, w: 3.45, h: 4.8, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
+  notes(s);
+}
+
+// =====================================================================
+// 12. Conclusions: the recording ends on the findings
+pres.addSection({ title: "Conclusions" });
+{
+  const s = content("Conclusions: move buffer to where it stops cascades", "Conclusions");
+  fitImage(s, FIG("final_buffer_roi.png"), 7.4, 1.3, 5.3, 3.5, { alt: "Inherited minutes removed per buffer minute by hub" });
+  txt(s, "If every turn under 60 min at a hub got 10 more minutes (2025, first hop only)", 7.4, 4.85, 5.3, 0.4, { fontSize: 11, color: MUTED, italic: true });
   const ans = [
     ["Q1  Where and when?", `On short turns: AF ${f2(bufAF("1").af)} under 45 min vs ${f2(bufAF("5").af)} past 2 h; at quick-turn hubs (${q2[0].iata}, ${q2[1].iata}); in midday delays. Tighter schedules raised AF from ${f2(yr(1995).af)} to ${f2(yr(2007).af)}; it is rising again.`],
     ["Q2  How much is weather?", `Weather triples the chance a delay starts (${p0(TS.starts)} vs ${p0(CALM.starts)}) but not how far it spreads (AF ${f2(TS.af)} vs ${f2(CALM.af)}).`],
@@ -489,75 +428,11 @@ pres.addSection({ title: "Conclusions and demo" });
   txt(s, "Recommendation for planners", 0.8, 5.4, 6.1, 0.3, { fontSize: 14, bold: true, color: RUST });
   txt(s, `Add buffer only to turns under an hour, starting where a buffer minute removes the most inherited delay (${hpTop[0]._id}: ${f2(hpTop[0].buffer_roi)} min, ${hpTop[1]._id}: ${f2(hpTop[1].buffer_roi)} min); take it back from turns over two hours, where it removes almost nothing.`,
     0.8, 5.72, 6.1, 1.0, { fontSize: 12, color: C.text1 });
+  card(s, 7.4, 5.3, 5.3, 1.45, { fill: "FFFFFF", line: LINE, name: "limits" });
+  txt(s, "Limits", 7.6, 5.4, 4.9, 0.3, { fontSize: 14, bold: true, color: C.text2 });
+  txt(s, `BTS is ~3 months behind, so live flights come from an expected schedule (BTS through ${ES.source_through}) and live scores can't be graded yet; the stream runs on my laptop.`,
+    7.6, 5.72, 4.9, 1.0, { fontSize: 12, color: C.text1 });
   notes(s);
-}
-
-// 17. Demo
-{
-  const s = content("Demo: the live system", "Conclusions and demo");
-  const shots = [["dashboard_live.png", "Streamlit: live FAA programs on the hub map, flights most likely to inherit a delay"],
-    ["mcp_answer.png", "Claude over the MongoDB MCP server (read-only), answer re-checked in MQL"]];
-  if (VIDEO && fs.existsSync(CLIP("demo_all.mp4"))) {
-    // 16:9 video in the content area; the dashboard screenshot is the poster frame
-    s.addMedia({ type: "video", path: CLIP("demo_all.mp4"), x: 1.7, y: 1.25, w: 9.9, h: 5.57, cover: poster(SHOT("dashboard_live.png")), objectName: "demo video" });
-    notes(s);
-  } else shots.forEach(([f, cap], i) => {
-    const x = 0.6 + i * 6.15;
-    if (fs.existsSync(SHOT(f))) fitImage(s, SHOT(f), x, 1.3, 5.95, 4.3, { center: true, alt: cap });
-    else { card(s, x, 1.3, 5.95, 4.3, { fill: TINT, name: "shot placeholder" }); txt(s, "(screenshot)", x, 3.2, 5.95, 0.4, { align: "center", color: MUTED }); }
-    txt(s, cap, x, 5.7, 5.95, 0.5, { fontSize: 12, color: INK2, align: "center" });
-  });
-  if (!VIDEO) {
-    txt(s, "In the recording: FAA snapshot lands → Structured Streaming upserts Atlas → flight_risk rescored → dashboard + Claude answer, checked against MQL.", 0.6, 6.3, 12.1, 0.4, { fontSize: 12.5, color: C.text1, italic: true, align: "center" });
-    notes(s);
-  }
-}
-
-// 18. Agents + limits
-{
-  const s = content("How I built it with Claude, and what is still limited", "Conclusions and demo");
-  card(s, 0.6, 1.3, 6.0, 5.45, { fill: "FFFFFF", line: LINE, name: "agent" });
-  txt(s, "Claude Code as a controlled coding agent", 0.85, 1.42, 5.6, 0.3, { fontSize: 15, bold: true, color: C.text2 });
-  s.addText(bullets([
-    [B("CLAUDE.md: "), T("rules for every session: layers, no secrets, numbers only from JSON, same code local and cloud.")],
-    [B(".claude/skills/: "), T("run-pipeline, cloud-cost-guard, verify-numbers, atlas-mcp, build-deck.")],
-    [B("Plan, approve, run, check: "), T("every plan approved before work; every cloud submit capped at 2 h and followed by cloud/status.sh.")],
-    [B("Caught by the checks: "), T("missing 1990s files, frozen ISD weather, timezone bugs, repeated BTS records, garbled 2001 tails, a UDF on the wrong Python.")],
-    [B("skills.md "), T("explains all of it.")]], { fontSize: 12.5, color: C.text1 }),
-    { x: 0.85, y: 1.85, w: 5.6, h: 4.8, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
-  card(s, 6.9, 1.3, 5.8, 5.45, { fill: TINT, name: "limits" });
-  txt(s, "Limits and next steps", 7.1, 1.42, 5.4, 0.3, { fontSize: 15, bold: true, color: C.text2 });
-  s.addText(bullets([
-    [B("No live schedule: "), T(`BTS is ~3 months behind, so tonight's flights come from an expected schedule (BTS through ${ES.source_through}).`)],
-    [B("Live scores can't be graded yet: "), T("the model is checked on 2025–26 history; live checks wait for BTS to publish.")],
-    [B("AF is conservative: "), T("capped hops, first-hop what-if. A full re-simulation of the chain would show more savings.")],
-    [B(`Weather covers ${DS.weather_set_airports} hubs: `), T(`${p0(DS.weather_set_share_of_departures)} of departures; destination weather is next.`)],
-    [B("The stream runs on my laptop: "), T("Atlas, Spark batch and storage are in the cloud; moving the stream needs a NAT for Atlas.")]], { fontSize: 12.5, color: C.text1 }),
-    { x: 7.1, y: 1.85, w: 5.45, h: 4.8, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
-  notes(s);
-}
-
-// 19. Repo
-{
-  const s = content("The repository: github.com/zongyuan0804/delay-cascade", "Conclusions and demo");
-  const tree = [["ingest/", "bronze downloads (BTS, Dataverse, GHCNh) and dims"], ["spark/", "build_legs.py · build_weather.py · risk_model.py (local or cloud)"],
-    ["cloud/", "setup · upload · run_batch (serverless, --ttl 2h) · status · teardown"], ["stream/", "FAA poller · Structured Streaming · live scoring · OpenSky"],
-    ["queries/sql/", "the nine DuckDB queries; run_all.py saves results + timings"], ["analysis/", "EDA, ask it twice, MCP checks, every JSON the slides read"],
-    ["app/", "Streamlit dashboard"], ["final/ · checkin/", "decks, speaker notes, recording script"],
-    ["CLAUDE.md · skills.md · .claude/skills/", "how the agent was controlled"], ["README.md", "problem, architecture, how to run, data sources"]];
-  tree.forEach(([p, d], i) => {
-    const y = 1.35 + i * 0.5;
-    txt(s, p, 0.8, y, 4.9, 0.4, { fontSize: 13, bold: true, color: C.text2, fontFace: "Consolas" });
-    txt(s, d, 5.8, y, 6.9, 0.4, { fontSize: 13.5, color: C.text1 });
-  });
-  txt(s, "No keys or connection strings in the repo: Atlas comes from a git-ignored env.sh; .mcp.json reads it from the environment.", 0.8, 6.45, 11.9, 0.35, { fontSize: 12, color: MUTED, italic: true });
-  notes(s);
-}
-
-// 20 (video copy only). Repository walkthrough
-if (VIDEO && fs.existsSync(CLIP("6_github.mp4"))) {
-  const s = content("Repository walkthrough", "Conclusions and demo");
-  s.addMedia({ type: "video", path: CLIP("6_github.mp4"), x: 1.7, y: 1.25, w: 9.9, h: 5.57, objectName: "github video" });
 }
 
 (async () => {
